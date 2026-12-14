@@ -1,0 +1,11 @@
+@media (max-width:1023px) {
+  [data-mtc-editorial-sheet="peek"] {height:min(88dvh,clamp(246px,45dvh,370px));}
+  [data-mtc-editorial-sheet="detail"] {height:90dvh;}
+  [data-mtc-editorial-sheet="peek"] [data-mtc-editorial-details] {display:none;}
+}
+@media (max-width:1023px) and (max-height:500px) and (orientation:landscape) {
+  [data-mtc-editorial-sheet] {height:94dvh;}
+  [data-mtc-editorial-sheet="peek"] [data-mtc-editorial-details] {display:block;}
+  [data-mtc-editorial-grip] {display:none;}
+  [data-mtc-editorial-sheet] [data-mtc-sheet-toolbar] {padding-block-start:.75rem;}
+}

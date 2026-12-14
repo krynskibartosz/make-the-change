@@ -11,6 +11,8 @@
 
 import { ChevronUp } from 'lucide-react'
 import { useState } from 'react'
+import { useLocale } from 'next-intl'
+import './mission-editorial-sheet.css'
 import type { MissionPillar } from '@/app/[locale]/(site)/producers/_features/mock-producers'
 import { MobileSheet } from '@/components/ui/mobile-sheet'
 import { producerTypography as typo } from './producer-typography'
@@ -22,6 +24,8 @@ type MissionSectionProps = {
 
 export function MissionSection({ pillars, subtitle }: MissionSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const locale = useLocale()
+  const editorial = locale === 'en' ? { expand:'Show details', collapse:'Show summary' } : locale === 'nl' ? { expand:'Details tonen', collapse:'Samenvatting tonen' } : { expand:'Afficher le détail', collapse:'Afficher le résumé' }
 
   if (!pillars || pillars.length === 0) return null
 
@@ -74,12 +78,14 @@ export function MissionSection({ pillars, subtitle }: MissionSectionProps) {
         isOpen={openIndex !== null}
         onClose={() => setOpenIndex(null)}
         title={activePillar?.title}
+        editorial={editorial}
       >
         {activePillar && (
           <div className="pb-2 pt-1">
             {/* Description */}
             <p className={typo.modalBody}>{activePillar.description}</p>
 
+            <div data-mtc-editorial-details>
             {/* Points clés */}
             {activePillar.keyPoints && activePillar.keyPoints.length > 0 && (
               <div className="mt-5">
@@ -112,6 +118,7 @@ export function MissionSection({ pillars, subtitle }: MissionSectionProps) {
                 {activePillar.sourceLabel}
               </p>
             )}
+            </div>
           </div>
         )}
       </MobileSheet>
