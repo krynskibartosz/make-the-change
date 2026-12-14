@@ -1,0 +1,192 @@
+/* Only the desktop carnet mounts this document. The shared mobile tabs remain untouched. */
+body[data-mtc-surface="support"] [data-mtc-project-desktop-layout] > .project-carnet[data-project-carnet] {
+  --pcc-line: var(--lz-line);
+  --pcc-accent: var(--lz-link);
+  --pcc-text: var(--lz-text);
+  --pcc-muted: var(--lz-muted);
+  --pcc-serif: Georgia, "Times New Roman", serif;
+  display: block;
+  width: min(100%, 81rem);
+  max-width: 81rem;
+  margin: 0 auto;
+  padding: clamp(1.05rem,2.1vw,2rem) 0 3rem;
+  color: var(--pcc-text);
+}
+.project-carnet [id] { scroll-margin-block-start: 1.25rem }
+.project-carnet :is(a,button,summary,h1,h2):focus-visible {
+  outline: 2px solid var(--lz-focus);
+  outline-offset: 4px;
+}
+.project-carnet .pc-hero {
+  display: grid;
+  grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  gap: clamp(1.75rem,4.7vw,4.2rem);
+  align-items: center;
+}
+.project-carnet .pc-kicker {
+  font-size: .73rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--pcc-accent);
+}
+.project-carnet .pc-intro > .pc-kicker { display: flex; align-items: center; gap: .45rem }
+.project-carnet .pc-intro h1 {
+  margin: .8rem 0 1.15rem;
+  font: normal clamp(2.85rem,5.25vw,5.45rem)/.965 var(--pcc-serif);
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  width: fit-content;
+}
+.project-carnet .pc-intro h1 em { display: block; font-weight: 400; color: var(--pcc-accent) }
+.project-carnet .pc-hero .pc-intro h1:has(em) { overflow-wrap: normal }
+.project-carnet .pc-lead { max-width: 40ch; font-size: clamp(1rem,1.32vw,1.16rem); color: var(--pcc-muted); line-height: 1.55 }
+.project-carnet .pc-partner { margin-top: 1.15rem; color: var(--pcc-muted); font-size: .86rem }
+.project-carnet .pc-partner a { color: var(--pcc-text) }
+.project-carnet .pc-partner a, .project-carnet .pc-index a {
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.project-carnet .pc-hero-action { margin-top: 1rem; display: flex; align-items: center; gap: .6rem .8rem; flex-wrap: wrap }
+.project-carnet .pc-hero-action small { color: var(--pcc-muted); font-size: .76rem }
+.project-carnet .pc-cta {
+  display: inline-flex; gap: .7rem; align-items: center; justify-content: center;
+  min-height: 2.8rem; padding: .6rem .95rem; border-radius: .28rem;
+  background: var(--lz-action); color: var(--lz-on-action); font-weight: 720; font-size: .9rem;
+  text-decoration: none; line-height: 1.25;
+}
+.project-carnet .pc-cta:hover { background: var(--lz-hover) }
+.project-carnet .pc-visual { margin: 0; min-width: 0 }
+.project-carnet .pc-frame {
+  position: relative; overflow: hidden;
+  aspect-ratio: 1.82; border-radius: .35rem; background: var(--lz-surface);
+}
+.project-carnet .pc-frame .pc-native-photo { position: absolute; inset: 0; width: 100%; height: 100% }
+body[data-mtc-surface="support"] .project-carnet .pc-native-photo [data-mtc-wide-project-hero],
+body[data-mtc-surface="support"] .project-carnet .pc-native-photo [data-mtc-wide-project-hero] > [data-mtc-media] {
+  display: block; width: 100%; height: 100%; min-height: 0; max-height: none; aspect-ratio: auto; margin: 0; border-radius: 0;
+}
+.project-carnet .pc-native-photo [data-lz-organic-light]::before { display: none }
+.project-carnet .pc-native-photo [data-mtc-wide-project-hero] img { object-position: 50% 43%; transform: none }
+.project-carnet .pc-caption { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 2rem; font-size: .78rem; color: var(--pcc-muted) }
+.project-carnet .pc-index {
+  display: grid; grid-template-columns: 1fr 1.22fr .83fr; gap: 1.4rem;
+  margin: clamp(1.1rem,2.4vw,2rem) 0 0; border-block: 1px solid var(--pcc-line); padding: 1rem 0;
+}
+.project-carnet .pc-index dt { color: var(--pcc-accent); font-size: .7rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; margin-bottom: .35rem }
+.project-carnet .pc-index dd { font-size: .84rem; font-weight: 650; color: var(--pcc-text) }
+.project-carnet .pc-index dd span { display: block; color: var(--pcc-muted); font-size: .8rem; font-weight: 450; margin-top: .2rem }
+.project-carnet .pc-index a { display: inline-flex; gap: .42rem; align-items: center }
+.project-carnet .pc-grid {
+  display: grid; grid-template-columns: clamp(8.7rem,12.4vw,11rem) minmax(0,1fr) clamp(13rem,19vw,17.4rem);
+  gap: clamp(1.25rem,3.55vw,3.15rem); align-items: start; margin-top: clamp(1.5rem,3vw,2.45rem);
+}
+.project-carnet :is(.pc-nav,.pc-funding) { position: sticky; top: 1.15rem; min-width: 0 }
+.project-carnet .pc-nav > .pc-kicker { margin-bottom: .6rem }
+.project-carnet .pc-jump {
+  display: grid; grid-template-columns: 1.15rem minmax(0,1fr); gap: .35rem; align-items: center;
+  border-inline-start: 2px solid transparent; min-height: 2.42rem; padding: .3rem .1rem .3rem .6rem;
+  color: var(--pcc-muted); font-size: .82rem; text-decoration: none;
+}
+.project-carnet .pc-jump span { font-size: .67rem; font-weight: 740; color: var(--pcc-accent) }
+.project-carnet .pc-jump:hover { color: var(--pcc-text); text-decoration: underline; text-underline-offset: .2em }
+.project-carnet .pc-jump[aria-current] { border-color: var(--pcc-accent); color: var(--pcc-text); font-weight: 730 }
+.project-carnet .pc-project-recap {
+  display: flex; align-items: center; gap: .55rem;
+  padding-bottom: .7rem; margin-bottom: .85rem; border-bottom: 1px solid var(--pcc-line);
+  font-size: .76rem; line-height: 1.3; color: var(--pcc-text);
+}
+.project-carnet .pc-project-recap img { width: 40px; height: 32px; object-fit: cover; border-radius: .2rem; flex: none }
+.project-carnet .pc-project-recap span { overflow-wrap: anywhere }
+.project-carnet .pc-sections { min-width: 0 }
+.project-carnet [data-pc-section] {
+  border-top: 1px solid var(--pcc-line); padding-top: 1rem; padding-bottom: clamp(2rem,4.35vw,4.2rem);
+}
+.project-carnet .pc-chapter-title {
+  width: fit-content; max-width: 100%; font: normal clamp(2rem,3.6vw,3.65rem)/1.02 var(--pcc-serif);
+  letter-spacing: -.04em; margin: .5rem 0 .92rem; color: var(--pcc-text); text-wrap: balance;
+}
+.project-carnet [data-project-chapter-heading],
+.project-carnet [data-project-chapter-compact],
+.project-carnet [data-project-brief],
+.project-carnet [data-mtc-project-inline-funding] { display: none !important }
+.project-carnet [data-project-overview-chapter] > section:has([data-project-brief]) { display: none }
+.project-carnet [data-project-overview-chapter] > section:has([data-project-use-cases]) { margin-top: 0 }
+body[data-mtc-surface="support"] .project-carnet [data-pc-content] { padding-block: 0 }
+.project-carnet [data-project-partner-feature] { padding: clamp(.9rem,1.4vw,1.35rem) }
+.project-carnet [data-project-producer-chapter], .project-carnet [data-project-diary-chapter] { padding: 0 }
+.project-carnet .pc-disc { border: 1px solid var(--pcc-line); padding: .55rem .85rem; border-radius: .35rem; margin-top: .95rem }
+.project-carnet .pc-disc summary { cursor: pointer; color: var(--pcc-accent); font-size: .87rem; font-weight: 700; min-height: 1.75rem }
+.project-carnet .pc-disc ol { margin: .55rem 0; padding-inline-start: 1.25rem; list-style: decimal; color: var(--pcc-muted) }
+.project-carnet .pc-project-steps { margin: 1rem 0 .25rem }
+.project-carnet .pc-funding { border: 1px solid var(--pcc-line); border-radius: .5rem; background: var(--lz-surface); padding: 1rem; color: var(--pcc-text) }
+.project-carnet .pc-funding > div { padding: 0 }
+.project-carnet .pc-funding [data-mtc-project-funding-heading="simple"] { display: none }
+.project-carnet .pc-purpose {
+  color: var(--pcc-text); font: normal clamp(1.12rem,1.55vw,1.52rem)/1.13 var(--pcc-serif);
+  margin: .55rem 0 .72rem;
+}
+.project-carnet .pc-funding .pc-cta { width: 100%; margin-top: .15rem }
+[data-carnet-specific-copy] { display: none; }
+.project-carnet [data-carnet-specific-copy] { display: inline; }
+.project-carnet [data-carnet-default-copy]:has(+ [data-carnet-specific-copy]) { display: none }
+@media (max-width: 75rem) {
+  .project-carnet .pc-grid { grid-template-columns: 8rem minmax(0,1fr) 12.35rem; gap: 1.22rem }
+  .project-carnet .pc-funding { padding: .8rem }
+}
+@media (max-height: 36rem) {
+  .project-carnet :is(.pc-nav,.pc-funding) { position: static }
+}
+
+[data-pc-exclusive] { display: none; }
+.project-carnet [data-pc-exclusive] { display: block; }
+.project-carnet .pc-place-detail > div { margin-block-start: .25rem; }
+.project-carnet .pc-place-detail button {
+  min-height: 1.75rem; color: var(--pcc-accent); text-decoration: underline; text-underline-offset: .23em;
+}
+.project-carnet .pc-place-detail button span { color: inherit; margin: 0; font-weight: 650; }
+.project-carnet .pc-hero[data-pc-long-title] .pc-intro h1 {
+  font-size: clamp(2.55rem,4.05vw,3.8rem);
+  line-height: 1;
+}
+
+.project-carnet .pc-project-illustration { margin: 1.3rem 0 0 }
+.project-carnet .pc-project-illustration img { width: 100%; height: auto; display: block; border-radius: .45rem }
+.project-carnet .pc-project-illustration figcaption { margin-top: .5rem; color: var(--pcc-muted); font-size: .8rem }
+
+
+/* Keep the existing phone/tablet sheet. Desktop gets the details in the page,
+   even on projects that use the standard tab layout instead of the carnet. */
+[data-project-inline-follow-up], [data-project-inline-actions] { display: none; }
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  body[data-mtc-surface="support"] [data-mtc-project-desktop-layout] :is([data-project-original-summary="replaced"], [data-project-legacy-use-cases]) { display: none; }
+  body[data-mtc-surface="support"] [data-mtc-project-desktop-layout] :is([data-project-inline-follow-up], [data-project-inline-actions]) {
+    --project-inline-line: var(--pcc-line, var(--lz-line));
+    --project-inline-accent: var(--pcc-accent, var(--lz-link));
+    --project-inline-text: var(--pcc-text, var(--lz-text));
+    --project-inline-muted: var(--pcc-muted, var(--lz-muted));
+    display: grid;
+    gap: 1.15rem;
+    padding: clamp(1rem, 2.2vw, 1.55rem);
+    border-block: 1px solid var(--project-inline-line);
+  }
+  body[data-mtc-surface="support"] [data-mtc-project-desktop-layout] [data-project-inline-actions] { border-block-end: 0; }
+}
+:is([data-project-inline-follow-up], [data-project-inline-actions]) .pc-follow-up-summary h3,
+[data-project-inline-follow-up] .pc-follow-up-species h4 { margin: 0 0 .45rem; color: var(--project-inline-text); }
+:is([data-project-inline-follow-up], [data-project-inline-actions]) .pc-follow-up-summary h3 { font-family: var(--lz-editorial-serif, Georgia, serif); font-size: clamp(1.45rem, 2.1vw, 1.9rem); }
+:is([data-project-inline-follow-up], [data-project-inline-actions]) .pc-follow-up-summary p { margin: 0; max-width: 62ch; color: var(--project-inline-muted); font-size: .9rem; line-height: 1.55; }
+[data-project-inline-follow-up] .pc-follow-up-summary a {
+  display: inline-flex; min-height: 2.75rem; align-items: center; gap: .45rem;
+  color: var(--project-inline-accent); text-decoration: underline; text-underline-offset: .23em;
+  font-size: .85rem; font-weight: 650;
+}
+[data-project-inline-follow-up] .pc-follow-up-summary a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+[data-project-inline-follow-up] .pc-follow-up-species ul { display: grid; gap: .6rem; list-style: none; margin: 0; padding: 0; }
+[data-project-inline-follow-up] .pc-follow-up-species .pc-disc { margin-top: .65rem; }
+.pc-inline-actions-list { margin: .55rem 0 0; padding: 0; list-style: none; }
+.pc-inline-actions-list li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .55rem; padding: .8rem 0; border-top: 1px solid var(--project-inline-line); }
+.pc-inline-actions-list li:last-child { padding-bottom: 0; }
+.pc-inline-actions-list h4 { margin: 0 0 .2rem; color: var(--project-inline-text); font-size: .95rem; font-weight: 680; }
+.pc-inline-action-number { padding-block-start: .16rem; color: var(--project-inline-accent); font-size: .75rem; font-variant-numeric: tabular-nums; font-weight: 700; }

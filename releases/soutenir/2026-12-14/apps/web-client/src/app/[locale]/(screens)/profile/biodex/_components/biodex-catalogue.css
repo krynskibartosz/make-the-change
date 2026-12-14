@@ -1,0 +1,180 @@
+.lz-biodex-desktop { display: none; }
+
+@media (min-width: 48rem) {
+  html[data-lisiaro="support"] .lz-biodex-shell > [data-mtc-wide-screen-header] { display: none; }
+}
+
+@media (min-width: 56rem) {
+  html[data-lisiaro="support"] .lz-biodex-shell :is(.lz-biodex-intro, .lz-biodex-catalogue) {
+    max-inline-size: 80rem;
+    padding-inline: clamp(1.25rem, 3.2vw, 2.6rem);
+  }
+
+  .lz-biodex-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: .85rem;
+    padding-block: clamp(1.55rem, 3.65vw, 3rem) 1.15rem;
+  }
+
+  .lz-biodex-intro h1 {
+    font: 400 clamp(3.2rem, 6vw, 6rem)/.97 var(--font-lisiaro-editorial, Georgia), Georgia, serif;
+    letter-spacing: -.05em;
+  }
+
+  .lz-biodex-mobile-intro { display: none; }
+
+  .lz-biodex-desktop-intro {
+    display: block;
+    color: hsl(var(--muted-foreground));
+    max-width: 55ch;
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+
+  .lz-biodex-kicker {
+    display: block;
+    margin-block-end: .75rem;
+    color: hsl(var(--primary));
+    font-size: .73rem;
+    font-weight: 720;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .lz-biodex-image-note {
+    margin: 0;
+    padding: .38rem .55rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: .35rem;
+  }
+  .lz-biodex-catalogue { padding-block-start: 0; }
+
+  .lz-biodex-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: .9rem clamp(1.25rem, 3vw, 2.75rem);
+    padding-block: 1.1rem .75rem;
+    border-block: 1px solid hsl(var(--border));
+    margin-block-end: 1.1rem;
+  }
+  .lz-biodex-controls h2 {
+    color: hsl(var(--foreground));
+    font: 400 clamp(1.5rem, 2.4vw, 2.2rem)/1.08 var(--font-lisiaro-editorial, Georgia), Georgia, serif;
+    letter-spacing: -.03em;
+    margin-block-end: .35rem;
+  }
+  .lz-biodex-controls p { font-size: .83rem; color: hsl(var(--muted-foreground)); line-height: 1.5; }
+  .lz-biodex-controls header p + p { margin-block-start: .2rem; }
+  .lz-biodex-controls-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .65rem; }
+  .lz-biodex-controls-fields label {
+    display: grid;
+    align-self: start;
+    gap: .35rem;
+    color: hsl(var(--foreground));
+    font-size: .8rem;
+    font-weight: 690;
+    min-inline-size: 0;
+  }
+  .lz-biodex-controls-fields :is(input, select) {
+    min-height: 2.75rem;
+    min-inline-size: 0;
+    width: 100%;
+    padding: .5rem .65rem;
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--border));
+    border-radius: .45rem;
+    font-size: .87rem;
+  }
+  .lz-biodex-controls-fields input::placeholder { color: hsl(var(--muted-foreground)); opacity: 1; }
+  .lz-biodex-select { position: relative; display: block; min-inline-size: 0; }
+  .lz-biodex-select select { appearance: none; padding-inline-end: 2rem; }
+  .lz-biodex-select > svg {
+    position: absolute;
+    inset-inline-end: .65rem;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: hsl(var(--muted-foreground));
+  }
+  .lz-biodex-controls-fields select option { color: hsl(var(--foreground)); background: hsl(var(--card)); }
+  .lz-biodex-filter-summary { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .lz-biodex-filter-summary > a,
+  .lz-biodex-no-results > button {
+    display: inline-flex;
+    align-items: center;
+    gap: .33rem;
+    min-height: 2.75rem;
+    color: hsl(var(--primary));
+    font-size: .84rem;
+    font-weight: 680;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .lz-biodex-no-results { display: block; padding-block: .9rem 2rem; color: hsl(var(--foreground)); }
+  .lz-biodex-no-results > p { font-weight: 650; }
+
+  body[data-mtc-surface="support"] .lz-biodex-catalogue .lz-biodex-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    column-gap: clamp(.7rem, 1.25vw, 1.05rem);
+    row-gap: 1.05rem;
+  }
+
+  .lz-biodex-grid [data-biodex-filtered="true"],
+  .lz-biodex-published[data-biodex-filtered="true"] { display: none; }
+  .lz-biodex-published:has(> section):not([data-biodex-filtered="true"]) {
+    display: block;
+    margin-block-start: 2rem;
+    border-block-start: 1px solid hsl(var(--border));
+  }
+  .lz-biodex-published > section { max-width: none; padding-inline: 0; }
+  .lz-biodex-grid > div { min-inline-size: 0; }
+  .lz-biodex-card {
+    height: 100%;
+    border: 1px solid hsl(var(--border));
+    border-radius: .58rem;
+    color: hsl(var(--foreground));
+    background: hsl(var(--card));
+  }
+  .lz-biodex-card:hover { border-color: hsl(var(--primary)); }
+  .lz-biodex-card-body { display: grid; align-items: start; gap: 0; }
+  .lz-biodex-card [data-mtc-species-plate] {
+    aspect-ratio: 1.32;
+    border-radius: .52rem .52rem 0 0;
+    border-bottom: 1px solid hsl(var(--border));
+    background: hsl(var(--muted));
+  }
+  .lz-biodex-card [data-mtc-species-plate] img { display: block; object-fit: contain; }
+  .lz-biodex-card-caption { position: relative; min-inline-size: 0; padding: .58rem 1.55rem .65rem .66rem; }
+  .lz-biodex-card h3 {
+    color: hsl(var(--foreground));
+    font-weight: 690;
+    text-align: start;
+    font-size: .87rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .lz-biodex-latin,
+  .lz-biodex-related { display: block; color: hsl(var(--muted-foreground)); font-size: .74rem; margin-block-start: .26rem; overflow-wrap: anywhere; }
+  .lz-biodex-latin { font-style: italic; }
+  .lz-biodex-related { font-size: .71rem; }
+  .lz-biodex-card-arrow { display: block; position: absolute; inset-inline-end: .5rem; inset-block-start: .62rem; color: hsl(var(--primary)); }
+  .lz-biodex-shell :is(a, button, input, select):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+}
+
+@media (min-width:64rem) {
+  html[data-lisiaro="support"] .lz-biodex-controls-fields :is(input,select) { border-color: var(--lz-control); }
+  html[data-lisiaro="support"] .lz-biodex-controls-fields :is(input,select):focus-visible {
+    outline: 2px solid var(--lz-focus); outline-offset: 2px;
+  }
+  html[data-lisiaro="support"] .lz-biodex-no-results {
+    max-width: 46rem; margin-block: 1rem 2rem; padding: 1.25rem;
+    background: var(--lz-surface); border-inline-start: 3px solid var(--lz-action);
+  }
+  html[data-lisiaro="support"] .lz-biodex-card:focus-visible { outline: 2px solid var(--lz-focus); outline-offset: 3px; }
+}

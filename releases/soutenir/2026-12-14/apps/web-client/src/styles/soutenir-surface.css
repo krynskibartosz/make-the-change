@@ -1,0 +1,170 @@
+/* App canvases, not photographs or the basemap. Source-of-truth dark colors
+   live in the Soutenir brand tokens; the surface roles apply at any width. */
+html.dark[data-lisiaro="support"] body[data-mtc-surface="support"] > #lisiaro-page-layer
+  :is([data-mtc-wide-tabs],[data-mtc-wide-tab-screen],[data-mtc-wide-screen],[data-lisiaro-settings])
+  :where([data-mtc-catalogue], [data-mtc-wide-tab-scroll]) {
+  background-color:var(--lz-canvas);
+}
+html.dark[data-lisiaro="support"] body[data-mtc-surface="support"]
+  :is([data-mtc-wide-tabs],[data-mtc-wide-tab-screen],[data-mtc-wide-screen],[data-lisiaro-settings]):not(:has([data-mtc-map-active])) {
+  background-color:var(--lz-canvas);
+}
+html.dark[data-lisiaro="support"] [data-mtc-catalogue] [data-project-map-trigger] {
+  background:var(--lz-action);color:var(--lz-on-action);
+}
+html.dark[data-lisiaro="support"] [data-mtc-catalogue] [data-mtc-discovery-filter]>button {
+  background:transparent;border-color:var(--lz-control);color:var(--lz-text);
+}
+html.dark[data-lisiaro="support"] [data-mtc-catalogue] [data-mtc-discovery-filter]>button[aria-pressed="true"] {
+  background:var(--lz-raised);border-color:var(--lz-action);color:var(--lz-text);
+}
+html.dark[data-lisiaro="support"] [data-mtc-catalogue]
+  :is([data-project-map-trigger],[data-mtc-discovery-filter]>button):focus-visible {
+  outline:2px solid var(--lz-focus);outline-offset:3px;
+}
+html.dark[data-lisiaro="support"] [data-mtc-catalogue]
+  :is(.mtc-field-index-note,[data-mtc-project-section] h2 + p) {color:var(--lz-muted)}
+.profile-utility {
+  display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;
+  padding:1rem 0 1.15rem;
+}
+.profile-utility a {
+  display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;
+  color:hsl(var(--muted-foreground));font-size:.86rem;font-weight:650;
+  text-decoration:underline;text-underline-offset:.2em;
+}
+.profile-utility a:hover {color:hsl(var(--foreground))}
+.profile-utility a:focus-visible {outline:2px solid hsl(var(--ring));outline-offset:3px}
+
+/* One static reflection from the main visual, never a layer over a control. */
+html.dark[data-lisiaro="support"] [data-project-atmosphere] {
+  --field-reflection:rgb(164 112 50 / .32);
+  position:relative;isolation:isolate;
+}
+html.dark[data-lisiaro="support"] [data-project-atmosphere="green"] {--field-reflection:rgb(71 174 124 / .40)}
+html.dark[data-lisiaro="support"] [data-project-atmosphere="blue"] {--field-reflection:rgb(44 145 185 / .38)}
+html.dark[data-lisiaro="support"] [data-project-atmosphere]::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 30% 35%,var(--field-reflection) 0%,transparent 72%);
+}
+html[data-lisiaro="support"] [data-mtc-checkout-glow]{display:none}
+@media (prefers-contrast:more), (forced-colors:active){
+  html.dark[data-lisiaro="support"] [data-project-atmosphere]::before{display:none}
+}
+@media (width < 48rem) {
+  html.dark[data-lisiaro="support"] .mtc-wide-project-cta {
+    background:color-mix(in srgb,var(--lz-surface) 94%,transparent);
+    border-color:var(--lz-line);
+  }
+  html.dark[data-lisiaro="support"] .mtc-wide-project-cta>button:not(:disabled) {
+    background:var(--lz-action);color:var(--lz-on-action);
+  }
+}
+
+/* App chrome on phones: canvas, solid reading bars and a lifted sheet.
+   The dynamic header stays transparent over its photo until content scrolls. */
+@media (width < 48rem) {
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] {
+    --support-phone-canvas: var(--lz-canvas, var(--color-background));
+    --support-phone-surface: var(--lz-surface, var(--color-popover));
+    --support-phone-line: var(--lz-line, var(--color-border));
+    --support-phone-control: var(--lz-control, var(--color-input));
+    --support-phone-ink: var(--lz-text, var(--color-foreground));
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] :is(
+    [data-mtc-detail-surface], [data-mtc-settings-layout], [data-lisiaro-product-detail],
+    [data-lisiaro-experience], [data-lisiaro-discount], [data-mtc-wide-info="faq"],
+    .lz-privacy, .lz-producer, [data-mtc-wide-screen-scroll]
+  ) { background-color: var(--support-phone-canvas); }
+
+  /* The legacy full-screen preset forces bg-[--mtc-modal-bg]; retarget its token, not the override. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-detail-surface] {
+    --mtc-modal-bg: var(--support-phone-canvas) !important;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] :is(
+    [data-mtc-wide-tab-header], [data-mtc-wide-screen-header], [data-lisiaro-settings] [data-mtc-sheet-header],
+    [data-mtc-mobile-header="solid"], [data-mtc-mobile-header="elevated"],
+    [data-mtc-purchase-actions], [data-mtc-wide-info="faq"] > header, .lz-privacy-bar
+  ) {
+    background-color: var(--support-phone-surface);
+    border-color: var(--support-phone-line);
+    color: var(--support-phone-ink);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-mtc-mobile-header="elevated"][data-mtc-header-borderless] { border-color: transparent; }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-mobile-header] {
+    transition: background-color 160ms ease-out, border-color 160ms ease-out;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] :is(
+    [data-mtc-mobile-header="solid"], [data-mtc-mobile-header="elevated"]
+  ) :where(p, button > svg) { color: var(--support-phone-ink); }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-mtc-mobile-header="media"] [data-mtc-floating-media] {
+    background-color: rgb(18 31 25 / 82%);
+    border-color: rgb(241 245 233 / 45%);
+    backdrop-filter: none;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-mtc-mobile-header="media"] [data-mtc-floating-media] svg { color: #f1f5e9; }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-sheet-backdrop] {
+    background-color: rgb(7 20 14 / 58%);
+    backdrop-filter: none;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-project-sheet][data-mtc-ui] {
+    display: flex;
+    flex-direction: column;
+    max-block-size: calc(100dvh - max(1rem, env(safe-area-inset-top)));
+    border-color: var(--support-phone-line);
+    border-radius: 1.4rem 1.4rem 0 0;
+    background-color: var(--support-phone-surface);
+    color: var(--support-phone-ink);
+    box-shadow: 0 -.5rem 2rem rgb(7 20 14 / 21%);
+    backdrop-filter: none;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-project-sheet] [data-mtc-sheet-toolbar] {
+    flex: none;
+    gap: .75rem;
+    border-bottom: 1px solid var(--support-phone-line);
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-project-sheet] [data-mtc-sheet-scroll] {
+    min-block-size: 0;
+    max-block-size: none;
+    padding-block-start: .625rem;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-project-sheet] :is([data-mtc-sheet-title], [data-mtc-sheet-close]) {
+    color: var(--support-phone-ink);
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-project-sheet] [data-mtc-sheet-close] {
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    background-color: transparent;
+    border: 1px solid var(--support-phone-control);
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-project-sheet] [data-mtc-sheet-grip] {
+    background: var(--support-phone-control);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-lisiaro="support"] body[data-mtc-surface="support"] :is(
+      [data-mtc-mobile-header], [data-mtc-mobile-header] p,
+      [data-mtc-project-sheet], [data-mtc-sheet-backdrop]
+    ) { transition: none; }
+  }
+}

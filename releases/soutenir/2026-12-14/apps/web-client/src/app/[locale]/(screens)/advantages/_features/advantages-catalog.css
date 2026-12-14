@@ -1,0 +1,39 @@
+[data-lz-benefit-catalog] { display: none; }
+
+@media (min-width: 64rem) {
+  html[data-lisiaro="support"] [data-lz-benefit-catalog] + [data-mtc-wide-benefit-archive] { display: none; }
+  html[data-lisiaro="support"] [data-lz-benefit-catalog][data-mtc-advantages] {
+    display: block;
+    padding-block: clamp(1.7rem, 3.2vw, 2.85rem) 4rem;
+    min-block-size: 100%;
+  }
+  html[data-lisiaro="support"] :is([data-mtc-desktop-screen], [data-mtc-desktop-detail]):has([data-lz-benefit-catalog]) {
+    background: #f5f2e7;
+  }
+  html[data-lisiaro="support"] [data-lz-benefit-catalog] [data-mtc-advantage-grid] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-lisiaro="support"] [data-lz-benefit-catalog] [data-mtc-advantage-grid] > li { min-width: 0; }
+  html[data-lisiaro="support"] [data-lz-benefit-catalog] .lz-benefit-catalog-strip {
+    display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between;
+    gap: .4rem 1rem;
+    margin-block-end: .8rem;
+  }
+  html[data-lisiaro="support"] [data-lz-benefit-catalog] .lz-benefit-catalog-strip p { margin: 0; }
+  html[data-lisiaro="support"] [data-lz-benefit-catalog] .lz-benefit-catalog-strip a {
+    display: inline-flex; min-height: 2rem; align-items: center;
+    color: var(--benefit-link); font-weight: 720; font-size: .86rem; text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+}
+@media (min-width: 48rem) {
+  html[data-lisiaro="support"] [data-mtc-desktop-screen]:has([data-lz-benefit-catalog]) > [data-mtc-wide-screen-header] {
+    display: none;
+  }
+}
+@media (min-width: 64rem) {
+  html.dark[data-lisiaro="support"] :is([data-mtc-desktop-screen], [data-mtc-desktop-detail]):has([data-lz-benefit-catalog]) {
+    background: var(--lz-canvas, #131f1a);
+  }
+}

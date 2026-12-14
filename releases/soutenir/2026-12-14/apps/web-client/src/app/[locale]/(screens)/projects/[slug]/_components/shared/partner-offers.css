@@ -1,0 +1,125 @@
+.pc-partner-offers,
+.pc-partner-shop {
+  --po-ink: var(--pc-ink, hsl(var(--foreground)));
+  --po-muted: var(--pc-muted, hsl(var(--muted-foreground)));
+  --po-line: var(--pc-line, hsl(var(--border)));
+  --po-card: var(--pc-surface, hsl(var(--card)));
+  --po-accent: var(--pc-accent, hsl(var(--primary)));
+}
+
+.pc-partner-offers__detail,
+.pc-partner-offers__trial,
+.pc-partner-shop__seller,
+.pc-partner-shop__availability {
+  color: var(--po-muted);
+}
+
+.pc-partner-offers__terms,
+.pc-partner-offers__action {
+  color: var(--po-accent);
+}
+
+.pc-partner-offers__action {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .75rem;
+  line-height: 1.4;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+
+.pc-partner-offers__action svg { flex: none; }
+.pc-partner-shop__card .pc-partner-offers__action { margin-top: .5rem; }
+
+:is(.pc-partner-offers__card,.pc-partner-shop__card):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+}
+
+@media (width < 64rem) {
+  .pc-partner-offers__card { flex-wrap: wrap; }
+  .pc-partner-offers__card .pc-partner-offers__action { flex-basis: 100%; }
+}
+
+@media (min-width: 64rem) {
+  :is(.pc-partner-offers,.pc-partner-shop) > h3 {
+    color: var(--po-ink);
+    font-family: var(--pc-editorial, Georgia, serif);
+    font-size: clamp(1.35rem, 2vw, 2rem);
+    font-weight: 450;
+    line-height: 1.15;
+  }
+
+  .pc-partner-offers__intro { color: var(--po-muted); font-size: .84rem; }
+
+  .pc-partner-offers__card {
+    min-height: 6rem;
+    padding: .65rem;
+    gap: .8rem;
+    border-color: var(--po-line);
+    background: var(--po-card);
+  }
+
+  .pc-partner-offers__media { width: clamp(5rem, 9vw, 7.5rem); height: 6rem; }
+  .pc-partner-offers__tag { color: var(--po-muted); letter-spacing: .06em; }
+  .pc-partner-offers__title,
+  .pc-partner-shop__title,
+  .pc-partner-shop__price { color: var(--po-ink); overflow-wrap: anywhere; }
+  .pc-partner-offers__action { min-height: 2.25rem; }
+  .pc-partner-offers__card .pc-partner-offers__action { margin-inline-end: .25rem; flex-shrink: 0; }
+
+  .pc-partner-offers__card[data-pc-offer-demoted] {
+    min-height: 0;
+    background: transparent;
+    border: 0;
+    border-block-start: 1px solid var(--po-line);
+    border-radius: 0;
+    padding: .72rem .15rem;
+  }
+
+  .pc-partner-offers__card[data-pc-offer-demoted] :is(.pc-partner-offers__media,.pc-partner-offers__tag) { display: none; }
+
+  .pc-partner-shop__items {
+    display: grid;
+    grid-template-columns: repeat(var(--po-cols, 2), minmax(0, 1fr));
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    scroll-snap-type: none;
+    gap: .85rem;
+  }
+
+  .pc-partner-shop__items[data-pc-shop-columns="3"] { --po-cols: 3; }
+  .pc-partner-shop__item { width: auto; min-width: 0; scroll-snap-align: none; }
+  .pc-partner-shop__card {
+    height: 100%;
+    border: 1px solid var(--po-line);
+    border-radius: .6rem;
+    background: var(--po-card);
+  }
+
+  .pc-partner-shop__media {
+    aspect-ratio: 1.16;
+    border: 0;
+    border-block-end: 1px solid var(--po-line);
+    border-radius: .55rem .55rem 0 0;
+  }
+  .pc-partner-shop__content { padding: .6rem .65rem .45rem; }
+  .pc-partner-shop__title { margin: 0; }
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  :is(.pc-partner-offers__card,.pc-partner-shop__card):hover {
+    border-color: var(--po-accent);
+  }
+
+  :is(.pc-partner-offers__card,.pc-partner-shop__card):hover .pc-partner-offers__action {
+    text-decoration-thickness: .14em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.pc-partner-offers__card,.pc-partner-shop__card) { transition: none; }
+}

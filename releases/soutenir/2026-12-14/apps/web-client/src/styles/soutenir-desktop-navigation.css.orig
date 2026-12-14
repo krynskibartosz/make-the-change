@@ -1,0 +1,410 @@
+[data-mtc-desktop-site-nav],
+[data-mtc-desktop-detail-chrome],
+[data-mtc-desktop-breadcrumb],
+[data-lisiaro-tablet-breadcrumb-thumb] {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  html[data-lisiaro="support"] body {
+    --mtc-wide-nav-height: 4rem;
+    --mtc-chrome-paper: #f5f2e7;
+    --mtc-chrome-chapter: #f5f2e7;
+    --mtc-chrome-ink: #172b23;
+    --mtc-chrome-muted: #44574c;
+    --mtc-chrome-active: #e6ecdc;
+    --mtc-chrome-accent: #315329;
+    --mtc-chrome-rule: #c2cbbc;
+  }
+
+  html.dark[data-lisiaro="support"] body {
+    --mtc-chrome-paper: #1d3129;
+    --mtc-chrome-chapter: var(--lz-canvas, #131f1a);
+    --mtc-chrome-ink: #f6f1e4;
+    --mtc-chrome-muted: #c0d0c4;
+    --mtc-chrome-active: #2d4539;
+    --mtc-chrome-accent: #c5e1a9;
+    --mtc-chrome-rule: #425f50;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-site-nav] {
+    display: block;
+    flex: none;
+    block-size: var(--mtc-wide-nav-height);
+    color: var(--mtc-chrome-ink);
+    background: var(--mtc-chrome-paper);
+    border-block-end: 1px solid var(--mtc-chrome-rule);
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-site-nav][data-mtc-nav-dock] {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 70;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-wide-tabs]:has(> [data-mtc-nav-dock]) > [data-mtc-wide-nav],
+  html[data-lisiaro="support"] [data-mtc-wide-tabs]:has([data-mtc-map-active]) > [data-mtc-nav-dock] {
+    display: none;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-site-nav] nav,
+  html[data-lisiaro="support"] [data-mtc-desktop-breadcrumb] {
+    width: 100%;
+    max-inline-size: 84rem;
+    margin-inline: auto;
+    padding-inline: var(--mtc-wide-gutter, 2rem);
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-site-nav] nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(.85rem, 3vw, 2.5rem);
+    block-size: 100%;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-nav-lockup] {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    flex: none;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-nav-lockup] {
+    color: var(--mtc-chrome-ink);
+    --lisiaro-header-mark: var(--mtc-chrome-accent);
+  }
+
+  html[data-lisiaro="support"] [data-mtc-nav-lockup] svg {
+    display: block;
+    inline-size: clamp(7.7rem, 15vw, 9.5rem);
+    block-size: auto;
+    flex: none;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-site-nav] ul,
+  html[data-lisiaro="support"] [data-mtc-desktop-breadcrumb] ol {
+    display: flex;
+    align-items: center;
+    gap: clamp(.25rem, .8vw, .65rem);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-site-nav] li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-block-size: 2.75rem;
+    padding-inline: clamp(.5rem, 1.15vw, .9rem);
+    border-radius: .65rem;
+    font-size: .87rem;
+    font-weight: 650;
+    white-space: nowrap;
+    color: var(--mtc-chrome-muted);
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-site-nav] li a:hover,
+  html[data-lisiaro="support"] [data-mtc-desktop-site-nav] li a[aria-current] {
+    color: var(--mtc-chrome-ink);
+    background: var(--mtc-chrome-active);
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-site-nav] li a[aria-current] {
+    box-shadow: inset 0 -2px 0 var(--mtc-chrome-accent);
+  }
+
+  /* Account identity is visible before hovering; same behaviour as other links. */
+  html[data-lisiaro="support"] [data-mtc-desktop-site-nav] a[data-mtc-profile-nav] {
+    gap: .48rem;
+    padding-inline: .62rem;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-profile-nav] [data-support-profile-avatar] {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    background: var(--mtc-chrome-active);
+    box-shadow: inset 0 0 0 1px var(--mtc-chrome-rule);
+    color: var(--mtc-chrome-ink);
+    font-size: .64rem;
+    font-weight: 720;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-profile-nav] [data-support-profile-avatar] > svg {
+    display: block;
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+  }
+
+
+  html[data-lisiaro="support"] :is([data-mtc-desktop-site-nav], [data-mtc-desktop-breadcrumb]) :is(a,button):focus-visible {
+    outline: 2px solid var(--mtc-chrome-accent);
+    outline-offset: 2px;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-detail-chrome] {
+    display: block;
+    flex: none;
+    background: var(--mtc-chrome-paper);
+  }
+
+  /* Keep the breadcrumb in the same visual surface as its document. The
+     enclosing chrome remains outside the scroll root so text never shows through. */
+  html[data-lisiaro="support"] [data-mtc-desktop-detail-chrome]:has([data-mtc-desktop-breadcrumb]) {
+    background: var(--lz-canvas, var(--mtc-chrome-chapter));
+  }
+
+  html[data-lisiaro="support"] :is([data-mtc-desktop-detail], [data-mtc-desktop-screen]) > [data-mtc-desktop-detail-chrome]:has([data-mtc-desktop-breadcrumb]) {
+    background-color: inherit;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-breadcrumb] {
+    display: block;
+    color: var(--mtc-chrome-muted);
+    font-size: .79rem;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-breadcrumb] li {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    gap: .4rem;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-breadcrumb] :is(button,a) {
+    display: flex;
+    gap: .4rem;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: .25rem;
+    border-radius: .25rem;
+    color: var(--mtc-chrome-ink);
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-breadcrumb] li[aria-current] span:not([data-lisiaro-tablet-breadcrumb-thumb]) {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-breadcrumb] svg { flex: none; }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-detail] > [data-mtc-local-detail-chrome],
+  html[data-lisiaro="support"] [data-mtc-desktop-screen]:has([data-mtc-desktop-breadcrumb]) [data-mtc-floating-media],
+  html[data-lisiaro="support"] .reef-field:has([data-mtc-reef-desktop-nav]) .reef-field-nav {
+    display: none;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-detail="intercepted"] {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-detail] > [data-modal-scroll-root] {
+    position: relative;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-detail]:has([data-mtc-purchase-layout]) [data-mtc-purchase-cover] {
+    max-block-size: 29rem;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-screen] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-screen] > [data-mtc-wide-screen-header] {
+    position: relative;
+    inset: auto;
+    flex: none;
+    padding-block: 0;
+    box-shadow: none;
+  }
+
+  html[data-lisiaro="support"] [data-mtc-desktop-screen] > [data-mtc-wide-screen-scroll] {
+    height: auto;
+    min-height: 0;
+    flex: 1;
+    padding-block-start: 0;
+  }
+}
+
+@media (min-width: 48rem) {
+  html[data-lisiaro="support"] :is([data-mtc-producers-index] > [data-mtc-desktop-site-nav], [data-mtc-reef-desktop-nav]) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+  }
+}
+
+@media (min-width: 48rem) {
+  /* Programmatic reading focus, not a keyboard-stop control. */
+  html[data-lisiaro="support"] [data-mtc-desktop-detail] > [data-modal-scroll-root][tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+/* Partner context occupies the existing breadcrumb row, never a third bar. */
+.lz-origin-project { display: none !important; }
+@media (min-width: 64rem) {
+  html[data-lisiaro="support"] [data-lz-partner-breadcrumb] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: 2.75rem;
+    gap: clamp(.85rem, 3vw, 2rem);
+  }
+  html[data-lisiaro="support"] [data-lz-partner-breadcrumb] ol { min-inline-size: 0; }
+  html[data-lisiaro="support"] [data-lz-partner-breadcrumb] li:first-child { flex: none; }
+  html[data-lisiaro="support"] [data-lz-partner-breadcrumb][data-lz-partner-compact="true"] li[aria-current] {
+    font-weight: 720;
+    color: var(--mtc-chrome-ink);
+  }
+  html[data-lisiaro="support"] [data-lz-partner-breadcrumb]:is([data-lz-partner-compact="true"], :has(.lz-origin-project:focus-visible)) a.lz-origin-project {
+    display: inline-flex !important;
+    min-inline-size: 0;
+    max-inline-size: 54%;
+    color: var(--mtc-chrome-accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  html[data-lisiaro="support"] a.lz-origin-project span { overflow: hidden; text-overflow: ellipsis; }
+}
+
+@media (min-width:48rem) {
+  html[data-lisiaro="support"] [data-lisiaro-account-menu] { position:relative; }
+  html[data-lisiaro="support"] [data-lisiaro-account-menu] > button {
+    display:flex;align-items:center;gap:.45rem;min-height:44px;padding-inline:.62rem;border-radius:.65rem;
+    color:var(--mtc-chrome-muted);font-size:.87rem;font-weight:650;cursor:pointer;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-account-menu] > button:is(:hover,[aria-expanded="true"],[data-account-active]) {
+    color:var(--mtc-chrome-ink);background:var(--mtc-chrome-active);
+  }
+  html[data-lisiaro="support"] [data-lisiaro-account-menu] > button[data-account-active] { box-shadow:inset 0 -2px 0 var(--mtc-chrome-accent); }
+  html[data-lisiaro="support"] [data-account-panel] {
+    position:absolute;z-index:95;inset:auto 0 auto auto;inset-block-start:calc(100% + .55rem);
+    inline-size:min(19rem,calc(100vw - 2rem));max-block-size:calc(100dvh - 5.2rem);overflow:auto;
+    padding:.45rem;border:1px solid var(--mtc-chrome-rule);border-radius:.85rem;
+    color:var(--mtc-chrome-ink);background:var(--mtc-chrome-panel,var(--mtc-chrome-chapter));
+    box-shadow:0 12px 30px #0003;
+  }
+  html[data-lisiaro="support"] [data-account-panel] [data-account-heading] { font-size:.86rem;font-weight:750;padding:.8rem .75rem;overflow-wrap:anywhere; }
+  html[data-lisiaro="support"] [data-account-panel] [data-account-group] { border-block-start:1px solid var(--mtc-chrome-rule);padding-block:.32rem; }
+  html[data-lisiaro="support"] [data-account-panel] :is([data-account-group]>a,[data-account-logout]) {
+    display:flex;align-items:center;justify-content:flex-start;gap:.6rem;min-height:44px;
+    inline-size:100%;padding-inline:.72rem;border-radius:.45rem;color:var(--mtc-chrome-ink);
+    box-shadow:none;text-decoration:none;background:transparent;
+  }
+  html[data-lisiaro="support"] [data-account-panel] :is([data-account-group]>a,[data-account-logout]):hover { background:var(--mtc-chrome-active); }
+  html[data-lisiaro="support"] [data-account-panel] :is(button,a):focus-visible {
+    outline:2px solid var(--mtc-chrome-accent);outline-offset:-2px;
+  }
+  [data-account-theme] { margin:.4rem .72rem .8rem;min-inline-size:0; }
+  [data-account-theme] legend { color:var(--mtc-chrome-muted);font-size:.75rem;font-weight:670;margin-bottom:.3rem; }
+  [data-account-theme] > div { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem; }
+  [data-account-theme] label { position:relative;cursor:pointer;min-width:0; }
+  [data-account-theme] input { position:absolute;inline-size:1px;block-size:1px;opacity:0; }
+  [data-account-theme] label > span {
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.21rem;min-height:42px;
+    padding:.2rem;border:1px solid var(--mtc-chrome-rule);border-radius:.45rem;font-size:.73rem;line-height:1.15;
+  }
+  [data-account-theme] input:checked + span { color:var(--mtc-chrome-ink);background:var(--mtc-chrome-active);border-color:var(--mtc-chrome-accent); }
+  [data-account-theme] label:has(input:focus-visible) > span { outline:2px solid var(--mtc-chrome-accent);outline-offset:2px; }
+}
+
+/* One material, over photo pixels only. The rest of the app keeps the matte
+   navigation and its existing scroll containers. Never tint the account menu. */
+@media (min-width: 48rem) and (min-height: 36rem) and (hover: hover) and (pointer: fine) {
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    html[data-lisiaro="support"] [data-mtc-photo-chrome-layout] > [data-mtc-desktop-detail-chrome] {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 75;
+    }
+
+    html[data-lisiaro="support"] [data-mtc-photo-chrome-layout] [data-mtc-project-desktop-layout] {
+      padding-block-start: calc(var(--mtc-photo-chrome-height, 0px) + 1rem);
+      scroll-padding-block-start: var(--mtc-photo-chrome-height, 0px);
+    }
+
+    html[data-lisiaro="support"] [data-mtc-photo-chrome-layout] :is(.pc-nav, .pc-funding) {
+      top: calc(var(--mtc-photo-chrome-height, 0px) + 1.15rem);
+    }
+
+    html[data-lisiaro="support"] [data-mtc-photo-chrome-layout] :is([data-project-tabs-nav], .mtc-wide-project-cta) {
+      top: calc(var(--mtc-photo-chrome-height, 0px) + 1rem);
+    }
+
+    html[data-lisiaro="support"] [data-mtc-photo-chrome-active] {
+      --mtc-photo-chrome-tint: rgb(245 242 231 / 91%);
+      --mtc-photo-chrome-background: linear-gradient(to right,
+        var(--mtc-chrome-paper) var(--mtc-photo-chrome-start),
+        var(--mtc-photo-chrome-tint) calc(var(--mtc-photo-chrome-start) + 28px),
+        var(--mtc-photo-chrome-tint) calc(var(--mtc-photo-chrome-end) - 28px),
+        var(--mtc-chrome-paper) var(--mtc-photo-chrome-end));
+      -webkit-backdrop-filter: blur(14px) saturate(112%);
+      backdrop-filter: blur(14px) saturate(112%);
+    }
+
+    html.dark[data-lisiaro="support"] [data-mtc-photo-chrome-active] {
+      --mtc-photo-chrome-tint: rgb(29 49 41 / 90%);
+    }
+
+    html[data-lisiaro="support"] [data-mtc-desktop-site-nav][data-mtc-photo-chrome-active],
+    html[data-lisiaro="support"] [data-mtc-desktop-detail] > [data-mtc-desktop-detail-chrome][data-mtc-photo-chrome-active]:has([data-mtc-desktop-breadcrumb]) {
+      background: var(--mtc-photo-chrome-background);
+    }
+
+    html[data-lisiaro="support"] [data-mtc-desktop-detail-chrome][data-mtc-photo-chrome-active] {
+      box-shadow: 0 1px var(--mtc-chrome-rule);
+    }
+
+    html[data-lisiaro="support"] [data-mtc-desktop-detail-chrome][data-mtc-photo-chrome-active] > [data-mtc-desktop-site-nav] {
+      background: transparent;
+      border-block-end-color: transparent;
+    }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  html[data-lisiaro="support"] [data-mtc-photo-chrome-active] {
+    --mtc-photo-chrome-background: var(--mtc-chrome-paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Only the tablet trail reserves this space; mobile/desktop keep their own entity cues. */
+@media (48rem <= width < 64rem) {
+  html[data-lisiaro="support"] [data-lisiaro-tablet-breadcrumb-thumb] {
+    display: block;
+    flex: 0 0 22px;
+    inline-size: 22px;
+    block-size: 22px;
+    overflow: hidden;
+    border-radius: 4px;
+    opacity: 0;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-tablet-breadcrumb-thumb][data-visible="true"] { opacity: 1; }
+  html[data-lisiaro="support"] [data-lisiaro-tablet-breadcrumb-thumb] img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-tablet-breadcrumb-thumb="partner"] img {
+    padding: 1px;
+    object-fit: contain;
+    background: white;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-lisiaro="support"] [data-lisiaro-tablet-breadcrumb-thumb] { transition: opacity 160ms ease-out; }
+  }
+}

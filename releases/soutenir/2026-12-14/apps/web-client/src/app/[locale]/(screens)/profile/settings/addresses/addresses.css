@@ -1,0 +1,134 @@
+.lz-address-heading,
+.lz-address-empty,
+.lz-address-note { display: none; }
+
+.lz-address-country option { background: hsl(var(--card)); color: hsl(var(--foreground)); }
+
+@media (min-width: 64rem) {
+  .lz-address-modal { background: hsl(var(--background)); }
+  .lz-address-pane > div.px-4 { padding-inline: 0; }
+
+  .lz-address-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.15rem;
+    margin-block-end: 1.8rem;
+  }
+
+  .lz-address-heading h1 {
+    font: 400 clamp(2.65rem, 4vw, 3.65rem)/1 Georgia, "Times New Roman", serif;
+    letter-spacing: -.045em;
+    margin-block: .45rem .65rem;
+    color: hsl(var(--foreground));
+  }
+
+  .lz-address-heading p,
+  .lz-address-empty p,
+  .lz-address-note { color: hsl(var(--muted-foreground)); }
+
+  .lz-address-heading p:first-child {
+    font-size: .73rem;
+    font-weight: 720;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .lz-address-primary,
+  .lz-address-modal .lz-address-save:not(:disabled) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 2.85rem;
+    padding: .6rem 1rem;
+    border-radius: .65rem;
+    border: 1px solid hsl(var(--primary));
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    font-size: .875rem;
+    font-weight: 720;
+    box-shadow: none;
+  }
+
+  .lz-address-modal .lz-address-cancel { color: hsl(var(--muted-foreground)); }
+  .lz-address-modal .lz-address-cancel:hover { color: hsl(var(--foreground)); }
+
+  .lz-address-primary:hover,
+  .lz-address-modal .lz-address-save:not(:disabled):hover { filter: brightness(.9); }
+  .lz-address-pane .lz-address-mobile-empty,
+  .lz-address-pane .lz-address-add-mobile,
+  .lz-address-list:empty { display: none; }
+
+  .lz-address-empty {
+    display: grid;
+    grid-template-columns: minmax(5rem, 9.5rem) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border: 1px solid hsl(var(--border));
+    border-radius: 1rem;
+    background: hsl(var(--card));
+  }
+
+  .lz-address-empty h2 {
+    color: hsl(var(--foreground));
+    font-size: clamp(1.15rem, 2vw, 1.42rem);
+    font-weight: 730;
+    margin-block-end: .36rem;
+  }
+  .lz-address-empty p { font-size: .92rem; line-height: 1.6; margin-block-end: 1rem; }
+  .lz-address-illustration { width: 100%; color: hsl(var(--primary)); }
+  .lz-address-map-pin { fill: hsl(var(--card)); }
+  .lz-address-note { display: flex; align-items: center; gap: .5rem; margin-block-start: 1rem; font-size: .8rem; }
+  .lz-address-note svg { flex: none; }
+
+  .lz-address-pane .lz-address-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.15rem;
+    border-color: hsl(var(--border));
+    background: hsl(var(--card));
+  }
+
+  .lz-address-card p { overflow-wrap: anywhere; }
+  .lz-address-card-actions { margin-top: 0; margin-inline-start: auto; }
+  .lz-address-card-actions button { min-height: 2.75rem; min-width: 2.75rem; }
+  .lz-address-card-actions > button { padding-inline: .5rem; }
+  .lz-address-card-actions button:not(:disabled):hover { background: hsl(var(--muted)); }
+
+  .lz-address-editor {
+    border: 1px solid hsl(var(--border));
+    border-radius: 1rem;
+    background: hsl(var(--card));
+    padding: 1.3rem;
+  }
+  .lz-address-editor .lz-address-fields { padding: 0; }
+  .lz-address-editor :is(input, select) {
+    min-height: 2.85rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: .62rem;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+  .lz-address-editor input::placeholder { color: hsl(var(--muted-foreground)); opacity: 1; }
+  .lz-address-editor :is(input, select):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .lz-address-illustration { visibility: hidden; }
+}
+
+@media (min-width:64rem) {
+  html[data-lisiaro="support"] .lz-address-card-actions button { min-block-size: 44px; min-inline-size: 44px; }
+  html[data-lisiaro="support"] .lz-address-card-actions button:focus-visible {
+    outline: 2px solid var(--lz-focus); outline-offset: 2px;
+  }
+}

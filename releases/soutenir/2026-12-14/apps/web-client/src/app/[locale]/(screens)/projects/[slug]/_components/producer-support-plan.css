@@ -1,0 +1,72 @@
+.project-carnet [data-producer-plan-reference] [data-biodex-cycle-preview] { display: none; }
+
+.pc-support-plan {
+  margin: 1.75rem 1rem 0;
+  padding: clamp(1rem, 2.2vw, 1.65rem);
+  border: 1px solid var(--pcc-line, var(--lz-line));
+  border-radius: .65rem;
+  background: var(--lz-surface);
+  color: var(--pcc-text, var(--lz-text));
+}
+.project-carnet .pc-support-plan { margin: 0; }
+.pc-support-plan > .pc-kicker {
+  color: var(--pcc-accent, var(--lz-link));
+  font: 720 .72rem/1.4 system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.pc-support-plan > h3 {
+  margin: .35rem 0 1.15rem;
+  font: normal clamp(1.55rem, 2.1vw, 2.4rem)/1.05 var(--pcc-serif, Georgia, serif);
+  letter-spacing: -.033em;
+  text-wrap: balance;
+}
+.pc-plan-outcome {
+  border-block-start: 1px solid var(--pcc-line, var(--lz-line));
+  margin-block-start: 1rem;
+  padding-block-start: .8rem;
+}
+.pc-plan-outcome p {
+  margin: 0;
+  color: var(--pcc-muted, var(--lz-muted));
+  font-size: .87rem;
+  line-height: 1.46;
+}
+.pc-plan-outcome strong { display: block; color: var(--pcc-text, var(--lz-text)); font-weight: 730; }
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .project-carnet .pc-support-plan {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .project-carnet .pc-support-plan > .pc-kicker { display: none; }
+  .project-carnet .pc-support-plan > h3 { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+  .project-carnet .pc-plan-outcome {
+    margin-block-start: 1.4rem;
+    padding-block-start: .9rem;
+  }
+
+  .project-carnet .pc-plan-outcome strong {
+    display: inline;
+    margin-inline-end: .55em;
+  }
+}
+
+/* The public support card pairs a full-width field plate with an inset reading column. */
+@media (min-width: 64rem) {
+  html[data-lisiaro="support"] .pc-support-plan {
+    --pc-copy-gutter:clamp(1.15rem, 2.2vw, 1.65rem);
+    padding-inline:0;
+  }
+  html[data-lisiaro="support"] .pc-support-plan
+    :is(.pc-kicker, h3, [data-field-plate-caption], [data-field-plate-steps], .pc-plan-outcome) {
+    margin-inline:var(--pc-copy-gutter);
+  }
+  html[data-lisiaro="support"] .pc-support-plan [data-field-triptych] > figure > img {
+    border-radius:0;
+  }
+}

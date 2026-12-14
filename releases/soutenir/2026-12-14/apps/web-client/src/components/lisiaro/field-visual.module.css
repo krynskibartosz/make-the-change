@@ -1,0 +1,19 @@
+.plate { margin: 0; min-width: 0 }
+.plate img { display: block; width: 100%; height: auto; aspect-ratio: 30/19; border-radius: .45rem }
+.plate figcaption, .note { margin-block-start: .55rem; font-size: .82rem; line-height: 1.5; color: hsl(var(--muted-foreground)) }
+.art { display: block; height: auto; max-width: 100%; border-radius: .45rem }
+.naturalist { display: grid; min-width: 0; gap: 1rem; margin-top: 2rem; border-block-start: 1px solid hsl(var(--border)); padding-block: 1rem; align-items: start; color: hsl(var(--foreground)) }
+.naturalist h2 { font-size: 1.15rem; font-weight: 650; line-height: 1.25 }
+.naturalist p { margin-top: .5rem; line-height: 1.55; font-size: .9rem; color: hsl(var(--muted-foreground)) }
+@media(min-width: 58rem) { .naturalist { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr) } }
+.restoration {
+  border-block-start: 1px solid var(--pc-line, var(--lz-line));
+  color: var(--pc-ink, var(--lz-text));
+  margin-block-start: 1.65rem;
+  padding-block-start: 1.1rem;
+  scroll-margin-block-start: 8rem;
+}
+.restoration:focus-visible { outline: 2px solid var(--lz-focus); outline-offset: .3rem }
+.restoration h3 { font: 400 clamp(1.65rem, 3vw, 2.45rem)/1.07 Georgia, serif; margin-block-end: 1rem }
+
+.restoration :is([data-reef-desktop-method-title], [data-reef-method-follow]) { display: none; }

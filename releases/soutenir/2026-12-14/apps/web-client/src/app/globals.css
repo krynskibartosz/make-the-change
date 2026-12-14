@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@import "@make-the-change/core/css";
+@import "@make-the-change/core/css/themes/client";
+@import "../styles/theme-definitions.css";
+@import "../styles/scrollbar.css";
+@import "../styles/soutenir-wide.css";
+@import "../styles/soutenir-checkout.css";
+@import "../styles/soutenir-photos.css";
+@import "../styles/soutenir-organic-light.css";
+@import "../styles/lisiaro-editorial.css";
+@import "../styles/soutenir-interactions.css";
+
+@source "../**/*.{ts,tsx}";
+
+/* Prevent iOS Safari from zooming on input focus (requires font-size >= 16px).
+   Unlayered rules take priority over Tailwind @layer utilities, so this safely
+   overrides text-sm/text-xs on form elements without touching other elements. */
+input,
+select,
+textarea {
+  font-size: max(1rem, 16px);
+}
+
+/* Reset styles to eliminate browser defaults */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: hsl(var(--background));
+  box-shadow: none;
+  border: none;
+  outline: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@theme {
+  --animate-blob: blob 7s infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-gradient: gradient 8s ease infinite;
+  --animate-float: float 3s ease-in-out infinite;
+
+  @keyframes blob {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+}
+
+@supports (view-transition-name: none) {
+  ::view-transition-group(*) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 320ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 1ms;
+  }
+
+  .ecosystem-marquee {
+    animation: none !important;
+  }
+}
+
+@keyframes ecosystem-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ecosystem-marquee {
+  width: max-content;
+  animation: ecosystem-marquee 26s linear infinite;
+}
+
+/* Motion Design: Blur Reveal Animation */
+@keyframes blurReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-blur-reveal {
+  animation: blurReveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
