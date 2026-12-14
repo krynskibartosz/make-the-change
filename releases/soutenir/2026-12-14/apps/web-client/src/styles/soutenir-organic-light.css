@@ -1,0 +1,25 @@
+/* Only the large project photo receives a matte reflection. Other editorial and catalogue photographs keep their original crops, without an external halo. */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-contrast: no-preference) and (forced-colors: none) {
+  html.dark[data-lisiaro="support"] [data-lz-organic-light] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  html.dark[data-lisiaro="support"] [data-project-atmosphere="blue"] { --lz-reflected-ink: 81 141 157; }
+  html.dark[data-lisiaro="support"] [data-project-atmosphere="yellow"] { --lz-reflected-ink: 157 126 79; }
+  html.dark[data-lisiaro="support"] [data-project-atmosphere="green"] { --lz-reflected-ink: 119 142 101; }
+
+  html.dark[data-lisiaro="support"] [data-project-atmosphere] > [data-mtc-wide-project-hero][data-lz-organic-light]::before {
+    content: "";
+    position: absolute;
+    inset: auto 8% -26px 8%;
+    height: 58px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 52% 54% at 54% 49%,
+      rgb(var(--lz-reflected-ink, 105 141 118) / .39) 0%,
+      rgb(var(--lz-reflected-ink, 105 141 118) / .26) 29%,
+      rgb(var(--lz-reflected-ink, 105 141 118) / .09) 62%,
+      transparent 100%);
+  }
+}

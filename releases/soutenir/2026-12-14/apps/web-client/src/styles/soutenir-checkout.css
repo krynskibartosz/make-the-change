@@ -1,0 +1,311 @@
+/* Sharing the forms and state across breakpoints keeps the mobile journey intact. */
+[data-mtc-checkout-choice],
+[data-mtc-checkout-details],
+[data-mtc-checkout-recap],
+[data-mtc-checkout-confirm] { display: contents; }
+
+.mtc-checkout-desktop-header,
+.mtc-checkout-desktop-only,
+.mtc-checkout-inline-action,
+.mtc-checkout-success-visual { display: none; }
+
+@media (min-width: 56rem) {
+  body[data-mtc-surface="support"] [data-mtc-wide-flow][data-mtc-checkout] {
+    --checkout-surface: hsl(var(--card));
+    --checkout-line: hsl(var(--border));
+    --checkout-muted: hsl(var(--muted-foreground));
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 3vw, 3rem) clamp(2rem, 4vw, 4rem) 3rem;
+    overflow: visible;
+  }
+
+  [data-mtc-checkout] [data-mtc-checkout-glow],
+  [data-mtc-checkout] [data-mtc-checkout-page-header] h1,
+  [data-mtc-checkout] .mtc-checkout-mobile-back,
+  [data-mtc-checkout] .mtc-checkout-mobile-action,
+  [data-mtc-checkout] [data-mtc-checkout-context] { display: none; }
+
+  [data-mtc-checkout] [data-mtc-checkout-page-header] { margin: 0 0 .625rem; padding: 0; }
+
+  .mtc-checkout-desktop-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.25rem 2rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    padding-block: .5rem 1.375rem;
+    border-bottom: 1px solid var(--checkout-line);
+  }
+
+  .mtc-checkout-desktop-header p {
+    color: var(--checkout-muted);
+    font-size: .6875rem;
+    letter-spacing: .14em;
+    font-weight: 750;
+    text-transform: uppercase;
+  }
+
+  .mtc-checkout-desktop-header h1 {
+    margin-top: .5rem;
+    font-size: clamp(2.15rem, 3.9vw, 3.75rem);
+    font-weight: 850;
+    line-height: .99;
+    letter-spacing: -.055em;
+    text-wrap: balance;
+    color: hsl(var(--foreground));
+  }
+
+  .mtc-checkout-desktop-header ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    color: var(--checkout-muted);
+    font-size: .8125rem;
+  }
+
+  .mtc-checkout-desktop-header li { display: flex; align-items: center; gap: .375rem; }
+  .mtc-checkout-desktop-header li span {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--checkout-line);
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 100%;
+    font-size: .6875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mtc-checkout-desktop-header li[aria-current="step"] { color: hsl(var(--foreground)); font-weight: 750; }
+  .mtc-checkout-desktop-header li[aria-current="step"] span {
+    color: hsl(var(--primary-foreground));
+    background: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+  }
+
+  [data-mtc-checkout-viewport] { overflow: visible; padding-bottom: 0; }
+  [data-mtc-checkout-track] { display: block; transform: none !important; height: auto; will-change: auto; }
+  [data-mtc-checkout] [data-flow-step] { overflow: visible; padding: 0; }
+  [data-mtc-checkout] [data-flow-step][aria-hidden="true"] { display: none; }
+
+  [data-mtc-checkout-grid],
+  [data-mtc-checkout][data-mtc-checkout-demo] [data-mtc-checkout-review] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, .68fr);
+    gap: 1.25rem clamp(1.75rem, 3.4vw, 3.125rem);
+    align-items: start;
+    padding: 0;
+  }
+  [data-mtc-checkout-grid] { grid-template-areas: "detail amount"; }
+  [data-mtc-checkout-details] { display: grid; grid-area: detail; min-width: 0; gap: 1.375rem; }
+  [data-mtc-checkout-choice] {
+    display: grid;
+    grid-area: amount;
+    gap: 1rem;
+    position: sticky;
+    top: 1.25rem;
+  }
+  [data-mtc-checkout-choice],
+  [data-mtc-checkout][data-mtc-checkout-demo] [data-mtc-checkout-total],
+  [data-mtc-checkout-confirm] {
+    border: 1px solid var(--checkout-line);
+    background: var(--checkout-surface);
+    border-radius: 1.25rem;
+    padding: clamp(1.125rem, 2.35vw, 1.75rem);
+  }
+  [data-mtc-checkout-intro] { align-items: stretch; text-align: left; }
+  [data-mtc-checkout-intro] > div:first-child { text-align: left; margin-bottom: 1rem; }
+  [data-mtc-checkout-intro] h2, [data-mtc-checkout-total] h2 {
+    color: hsl(var(--foreground));
+    display: block;
+    font-size: clamp(1.375rem, 2vw, 1.8rem);
+    letter-spacing: -.04em;
+    line-height: 1.15;
+    font-weight: 850;
+  }
+  [data-mtc-checkout-intro] aside { margin-bottom: 1rem; }
+  [data-mtc-checkout-intro] > div:last-child > div {
+    width: 100%;
+    padding: .8rem 1rem;
+    border: 1px solid var(--checkout-line);
+    border-radius: 1rem;
+  }
+  [data-mtc-checkout-intro] > div:last-child > div:focus-within {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
+  }
+  [data-mtc-checkout-intro] [data-mtc-amount] { font-size: clamp(2.75rem, 5vw, 4.25rem); }
+  [data-mtc-checkout-presets] { justify-content: start; }
+  [data-mtc-checkout-presets] button { flex: 1; min-height: 2.75rem; white-space: nowrap; padding-inline: .5rem; }
+
+  .mtc-checkout-inline-action { display: block; padding-top: .875rem; border-top: 1px solid var(--checkout-line); }
+  .mtc-checkout-inline-action button:first-of-type { min-height: 3.25rem; font-size: .975rem; border-radius: .875rem; }
+  .mtc-checkout-inline-action > button + button {
+    display: block;
+    min-height: 2.75rem;
+    margin: .375rem auto 0;
+    padding-inline: .75rem;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    font-size: .875rem;
+  }
+  [data-mtc-checkout] button:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
+
+  [data-mtc-reward-options] > div:first-child { margin-bottom: 1rem; }
+  [data-mtc-reward-options] > div:first-child > button { display: none; }
+  [data-mtc-reward-options] input[type="checkbox"] { accent-color: hsl(var(--primary)); }
+  [data-mtc-reward-options] > div:first-child > div > p:first-child { font-size: 1.65rem; letter-spacing: -.04em; text-transform: none; line-height: 1.1; color: hsl(var(--foreground)); }
+  [data-mtc-reward-options] > div:first-child > div > p + p { font-size: .875rem; color: var(--checkout-muted); }
+  [data-mtc-reward-options] button[aria-pressed] { padding: .875rem 1rem .875rem 2.75rem; position: relative; }
+  [data-mtc-reward-options] button[aria-pressed]::before {
+    content: "";
+    position: absolute;
+    top: 1.05rem;
+    left: 1rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 100%;
+    border: 1px solid var(--checkout-muted);
+  }
+  [data-mtc-reward-options] button[aria-pressed="true"] { border-color: hsl(var(--primary)); }
+  [data-mtc-reward-options] button[aria-pressed="true"]::before {
+    border: .3rem solid hsl(var(--primary));
+  }
+  [data-mtc-reward-options] button[aria-pressed] > div:first-child > div > p:first-child { font-size: .975rem; }
+  [data-mtc-reward-options] button[aria-pressed] > div:last-child p { font-size: .8rem; }
+  [data-mtc-checkout-estimates] {
+    border: 1px solid var(--checkout-line);
+    border-radius: 1rem;
+    padding: 1rem;
+    margin-inline: 0;
+    min-width: 0;
+    background: var(--checkout-surface);
+  }
+  [data-mtc-checkout-estimates] > div:first-child p:first-child { color: hsl(var(--foreground)); font-size: .875rem; letter-spacing: normal; text-transform: none; }
+  [data-mtc-checkout-estimates] > div:first-child p + p { color: var(--checkout-muted); font-size: .8rem; }
+
+  [data-mtc-checkout][data-mtc-checkout-demo] [data-mtc-checkout-review] { grid-template-areas: "recap total" "recap confirm"; }
+  [data-mtc-checkout][data-mtc-checkout-demo] [data-mtc-checkout-total] { grid-area: total; text-align: left; }
+  [data-mtc-checkout][data-mtc-checkout-demo] [data-mtc-checkout-total] > p:first-of-type { margin-top: 1rem; font-size: .68rem; }
+  [data-mtc-checkout][data-mtc-checkout-demo] [data-mtc-checkout-total] > div { justify-content: flex-start; }
+  [data-mtc-checkout][data-mtc-checkout-demo] [data-mtc-checkout-recap] { display: grid; gap: 1rem; grid-area: recap; }
+  [data-mtc-checkout-confirm] { display: grid; gap: 1rem; grid-area: confirm; }
+  [data-mtc-checkout] [data-mtc-checkout-success] {
+    max-width: none;
+    display: grid;
+    grid-template-areas: "visual status" "visual title" "visual detail" "visual action" "visual note";
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    row-gap: 1rem;
+    border: 1px solid var(--checkout-line);
+    background: var(--checkout-surface);
+    border-radius: 1.5rem;
+    padding: 1rem clamp(1rem, 3vw, 2rem) 1rem 1rem;
+    text-align: left;
+    align-items: center;
+  }
+  [data-mtc-checkout-success] > * { margin-block: 0; }
+  [data-mtc-checkout-success] .mtc-checkout-success-visual {
+    grid-area: visual;
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    position: relative;
+    min-height: 23rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 75% 30%, #507f4d45, transparent 70%),
+      repeating-radial-gradient(ellipse at 15% 120%, transparent 0 1.15rem, #6c966828 1.175rem 1.23rem),
+      hsl(var(--muted));
+  }
+  .mtc-checkout-success-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mtc-checkout-success-visual svg { position: relative; width: 3.25rem; height: 3.25rem; color: #233020; background: #e7f2cd; border-radius: 50%; padding: .7rem; }
+  [data-mtc-checkout-success] > p:nth-of-type(1) { grid-area: status; align-self: end; }
+  [data-mtc-checkout-success] > :is(h1, h2) { grid-area: title; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1; letter-spacing: -.05em; }
+  [data-mtc-checkout-success] > p:nth-of-type(2) { grid-area: detail; max-width: 42ch; }
+  [data-mtc-checkout-success] > a { grid-area: action; justify-self: start; }
+  [data-mtc-checkout-success] > p:nth-of-type(3) { grid-area: note; align-self: start; max-width: 42ch; }
+
+  /* These popups use the same accessible dialog at either width, presented in place on desktop. */
+  .mtc-checkout-route-dialog[data-mtc-ui] {
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: min(74rem, calc(100vw - 3rem));
+    height: min(55rem, calc(100dvh - 3rem));
+    border: 1px solid hsl(var(--border));
+    border-radius: 1.5rem;
+    box-shadow: 0 1.75rem 5rem #0005;
+  }
+  .mtc-checkout-route-dialog[data-mtc-ui] > [data-modal-scroll-root] { overflow-y: auto; overscroll-behavior: contain; }
+  .mtc-checkout-route-dialog[data-mtc-ui] [data-mtc-wide-flow] { height: auto; flex: none; }
+  body[data-mtc-surface="support"] [data-mtc-project-sheet][data-mtc-ui] {
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: min(36rem, calc(100vw - 3rem));
+    border-radius: 1.25rem;
+    background: hsl(var(--background));
+    box-shadow: 0 1.5rem 4rem #0005;
+  }
+  body[data-mtc-surface="support"] [data-mtc-project-sheet] > div:first-child { padding: 1.25rem 1.5rem .75rem; border-bottom: 1px solid hsl(var(--border)); }
+  body[data-mtc-surface="support"] [data-mtc-project-sheet] > div:last-child { padding: 1.25rem 1.5rem; }
+  body[data-mtc-surface="support"] [data-mtc-project-sheet] button { min-width: 2.75rem; min-height: 2.75rem; }
+  body[data-mtc-surface="support"] [data-mtc-project-sheet="side"][data-mtc-ui] {
+    inset: 1rem 1rem 1rem auto;
+    width: min(30rem, calc(100vw - 3rem));
+    transform: none;
+    display: flex;
+    flex-direction: column;
+  }
+  body[data-mtc-surface="support"] [data-mtc-project-sheet="side"] > div:last-child { flex: 1; max-height: none; }
+  body[data-mtc-surface="support"] [data-mtc-project-sheet]:where([data-starting-style], [data-ending-style]) { translate: 0 .625rem; opacity: 0; }
+  body[data-mtc-surface="support"] [data-mtc-project-sheet="side"]:where([data-starting-style], [data-ending-style]) { translate: .625rem 0; }
+}
+
+/* Project-only amount fields intentionally remove their default focus styles
+   in the mobile flow, but desktop keyboard users need a clear focus boundary. */
+@media (min-width: 64rem) {
+  body[data-mtc-surface="support"] [data-mtc-checkout]:is([data-mtc-checkout="contribute"], [data-mtc-checkout="support"])
+    :is(div:has(> input[data-mtc-amount]:focus-visible), input[data-mtc-amount]:focus-visible:not(div > input)) {
+    outline: 2px solid var(--lz-focus, hsl(var(--primary)));
+    outline-offset: 3px;
+  }
+}
+
+/* Move the surface, never the underlying project. Match the place dialog's
+   entrance without animating blur, scroll or layout. */
+@media (min-width: 56rem) {
+  .mtc-checkout-route-dialog[data-mtc-ui] {
+    translate: none;
+    transition: none;
+  }
+}
+@media (min-width: 56rem) and (prefers-reduced-motion: no-preference) {
+  .mtc-checkout-route-dialog[data-mtc-ui] {
+    transition: opacity 160ms ease-out, translate 200ms cubic-bezier(.2, .75, .3, 1);
+  }
+  .mtc-checkout-route-dialog[data-mtc-ui]:where([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+/* An amount suggestion is not selected just because the pointer is over it. */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  body[data-mtc-surface="support"] [data-mtc-checkout-presets]
+    button[aria-pressed="false"]:hover:not(:disabled,[aria-disabled="true"]) {
+    background-color: var(--lz-hover-wash, hsl(var(--accent)));
+    box-shadow: inset 0 0 0 1px var(--lz-hover-edge, hsl(var(--border)));
+  }
+  body[data-mtc-surface="support"] [data-mtc-checkout-presets] button[aria-pressed] {
+    transition-property: background-color, color, box-shadow;
+  }
+}
+@media (min-width: 64rem) and (prefers-reduced-motion: reduce) {
+  body[data-mtc-surface="support"] [data-mtc-checkout-presets] button[aria-pressed] {
+    transition: none;
+    scale: none;
+  }
+}

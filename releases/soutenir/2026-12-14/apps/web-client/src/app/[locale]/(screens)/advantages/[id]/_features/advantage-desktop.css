@@ -1,0 +1,75 @@
+@media (min-width:48rem) {
+  /* Experience and discount lay their content out as one desktop document.
+     The intercepted shell itself clips; its immediate content must scroll. */
+  html[data-lisiaro="support"] [data-mtc-desktop-detail] > [data-modal-scroll-root]:has(> [data-lisiaro-benefit-detail]) {
+    min-block-size:0;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior-y:contain;
+    scroll-padding-block:1rem;
+  }
+}
+
+[data-adv-desktop] { display:none; }
+@media (min-width:64rem) {
+  html[data-lisiaro="support"] [data-lisiaro-benefit-detail] [data-adv-desktop] { display:block; }
+  html[data-lisiaro="support"] [data-lisiaro-benefit-detail] [data-adv-legacy] { display:none!important; }
+  html[data-lisiaro="support"] [data-lisiaro-benefit-detail] [data-mtc-responsive-advantage] {
+    padding-block-start:clamp(1.7rem,2.7vw,3rem);
+  }
+  html[data-lisiaro="support"] [data-lisiaro-experience] [data-mtc-responsive-advantage] {
+    gap:clamp(1rem,1.8vw,1.65rem) clamp(1.65rem,4vw,4rem);
+    grid-template-columns:minmax(0,1.47fr) minmax(19rem,1fr);
+  }
+  html[data-lisiaro="support"] [data-lisiaro-benefit-detail] h1 {
+    font-family:var(--font-lisiaro-serif,Georgia,serif);
+  }
+  html[data-lisiaro="support"] [data-lisiaro-experience] [data-experience-intro] h1 {
+    font-size:clamp(2.6rem,4.35vw,4.85rem); line-height:1;
+    max-width:32ch;margin:.4rem 0 .45rem;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-experience] [data-experience-intro] > [data-adv-lead] {
+    grid-area:4 / 1 / 5 / -1;
+    margin:.55rem 0 0;color:var(--lx-muted);font-size:clamp(.94rem,1.15vw,1.08rem);line-height:1.55;max-width:65ch;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-experience] [data-experience-intro] > p:last-child:not([data-adv-lead]):not([data-experience-detail]):not(.lz-experience-kicker) {
+    grid-row:5;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-experience] [data-mtc-purchase-cover] {
+    position:relative;aspect-ratio:1.76;max-block-size:26rem;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-benefit-detail] [data-adv-image-note] {
+    position:absolute;inset:auto .65rem .65rem auto;margin:0;
+    border-radius:.4rem;padding:.24rem .45rem;background:#172a21ed;color:#f9f4e9;font-size:.74rem;line-height:1.4;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-experience] [data-experience-partner] {
+    min-height:3.85rem;padding:.45rem 0;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-experience] [data-experience-booking] {
+    background:var(--lz-surface,#25362d);
+    padding:clamp(1.05rem,2vw,1.65rem);
+  }
+  html[data-lisiaro="support"] [data-lisiaro-experience] [data-adv-disclaimer] {
+    color:var(--lx-muted);font-size:.84rem;line-height:1.45;margin:.45rem 0 .5rem;
+    border-inline-start:2px solid var(--lx-accent);padding-inline-start:.55rem;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-experience] [data-experience-slot] {
+    min-height:3.22rem;padding:.45rem .68rem;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-experience] [data-experience-slot]:hover:not([data-experience-slot="full"]) {
+    border-color:var(--lx-accent);
+  }
+  html[data-lisiaro="support"] [data-lisiaro-benefit-detail] :is([data-experience-slot-heading],[data-mtc-purchase-description] h2) {
+    font-family:var(--font-lisiaro-serif,Georgia,serif);text-wrap:balance;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-discount] [data-mtc-purchase-cover] {
+    padding:0;background:var(--lz-raised);border-color:var(--lz-line);
+  }
+  html[data-lisiaro="support"] [data-lisiaro-discount] [data-mtc-purchase-cover] img {
+    background:transparent;border-radius:.9rem;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-discount] [data-adv-product] {
+    color:var(--lz-link);font-weight:650;font-size:.875rem;text-decoration:underline;
+    text-underline-offset:.2em;margin-top:.7rem;
+  }
+}

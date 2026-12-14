@@ -1,0 +1,322 @@
+/* Desktop Soutenir only. Mobile layout, actions and validators remain unchanged. */
+@media (min-width: 64rem) {
+  body[data-mtc-surface="support"] [data-mtc-auth-layout] {
+    min-height: 100dvh;
+  }
+
+  body[data-mtc-surface="support"] [data-mtc-auth-story] {
+    width: clamp(24rem, 43vw, 48rem);
+    padding: clamp(2rem,4vw,4.5rem);
+    justify-content: space-between;
+  }
+
+  body[data-mtc-surface="support"] [data-mtc-auth-story] [data-mtc-auth-art-shade] {
+    background: linear-gradient(180deg,#0b17139c 0%,transparent 42%,#0b1713ef 100%);
+  }
+
+  body[data-mtc-surface="support"] [data-mtc-auth-story] [data-mtc-auth-features] {
+    display: none;
+  }
+
+  body[data-mtc-surface="support"] [data-mtc-auth-form-area] {
+    display: grid;
+    place-items: center;
+    align-content: safe center;
+    padding: clamp(2rem,5vw,5rem);
+    background: hsl(var(--background));
+  }
+
+  body[data-mtc-surface="support"] [data-mtc-auth-form-area] > :is([aria-hidden="true"],[data-mtc-auth-glow]) {
+    display: none;
+  }
+
+  body[data-mtc-surface="support"] [data-mtc-auth-layout] [data-mtc-auth-card] {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  body[data-mtc-surface="support"] [data-mtc-auth-layout] [data-mtc-auth-card] > :first-child {
+    text-align: start;
+  }
+
+  body[data-mtc-surface="support"] [data-mtc-auth-layout] [data-mtc-auth-card] > * {
+    padding-inline: 0;
+  }
+
+  body[data-mtc-surface="support"] :is([data-mtc-auth-layout],.mtc-auth-dialog) :is(button,input,a):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+
+  @media (max-height: 48rem) {
+    body[data-mtc-surface="support"] [data-mtc-auth-form-area] {
+      align-content: start;
+      padding-block: 1.5rem;
+    }
+  }
+}
+
+/* A compact two-column dialog works at split-window desktop widths too.
+   These selectors never alter the canonical account routes or touch layouts. */
+.mtc-auth-dialog [data-auth-editorial-plate] { display: none; }
+
+@media (min-width: 48rem) {
+  body[data-mtc-surface="support"] .mtc-auth-dialog {
+    --mtc-auth-panel: #202b25;
+    --mtc-auth-field: #141d18;
+    --mtc-auth-stroke: #778a7e;
+    --mtc-auth-edge: #53665b;
+    --foreground: 54 28% 94%;
+    --muted-foreground: 138 12% 78%;
+    --border: 142 10% 47%;
+    --ring: 110 33% 73%;
+    --primary: 110 34% 75%;
+    --primary-foreground: 147 31% 12%;
+    position: fixed;
+    inset: 50% auto auto 50%;
+    display: flex;
+    width: min(57rem, calc(100vw - 3rem));
+    height: auto;
+    max-height: calc(100dvh - 2rem);
+    transform: translate(-50%, -50%);
+    translate: none;
+    transition: none;
+    animation: none;
+    border-radius: 1.4rem;
+    border: 1px solid var(--mtc-auth-edge);
+    color: hsl(var(--foreground));
+    background: var(--mtc-auth-panel) !important;
+    box-shadow: 0 1.5rem 5rem #0006;
+  }
+
+  html.light body[data-mtc-surface="support"] .mtc-auth-dialog {
+    color-scheme: light;
+    --mtc-auth-panel: #fbf8ef;
+    --mtc-auth-field: #fffdf6;
+    --mtc-auth-stroke: #758176;
+    --mtc-auth-edge: #afbbae;
+    --background: 45 63% 97%;
+    --foreground: 149 29% 14%;
+    --muted: 69 25% 90%;
+    --muted-foreground: 134 14% 30%;
+    --border: 69 15% 65%;
+    --input: 69 15% 65%;
+    --ring: 103 29% 37%;
+    --primary: 144 32% 26%;
+    --primary-foreground: 45 63% 97%;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog > header {
+    position: absolute;
+    inset: .875rem .875rem auto auto;
+    z-index: 20;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog > header > p { display: none; }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog > header button {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--mtc-auth-edge);
+    background: var(--mtc-auth-panel);
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog > header button svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: hsl(var(--foreground));
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog > [data-modal-scroll-root] {
+    display: grid;
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+    min-height: 0;
+    width: 100%;
+    max-width: none;
+    max-height: inherit;
+    overflow: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-auth-editorial-plate] {
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: end;
+    position: sticky;
+    top: 0;
+    align-self: stretch;
+    min-height: 25rem;
+    max-height: calc(100dvh - 2rem);
+    margin: 0;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background: linear-gradient(180deg,transparent 58%,#15231be6),#334c36 url('/images/projects/antsirabe-ruchers-1.jpg') 56% 37% / cover no-repeat;
+    color: #fffdf5;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-auth-editorial-plate] figcaption {
+    position: relative;
+    padding-top: .75rem;
+    border-top: 1px solid #fff9;
+    font-size: .75rem;
+    font-weight: 650;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] {
+    grid-area: 1 / 2;
+    width: 100%;
+    max-width: 33rem;
+    max-height: none;
+    height: auto;
+    align-self: center;
+    padding: clamp(2.5rem,5vw,3.75rem) clamp(1.5rem,4vw,3.75rem) clamp(1.5rem,3vw,2.5rem);
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] > * {
+    overflow: visible;
+    padding-inline: 0;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] > :first-child {
+    text-align: start;
+    background: none;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] > :first-child > [data-lisiaro-brand] {
+    display: none;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] > :first-child :is([data-slot="card-title"],h1,h2,h3) {
+    font-family: var(--font-lisiaro-serif, Georgia, serif);
+    font-size: clamp(2.1rem, 4vw, 3.125rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -.055em;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] form :is(input:not([type="hidden"],[type="checkbox"]),button[type="submit"],button[type="button"].h-14) {
+    min-height: 3rem;
+    border-radius: .65rem;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] form input:not([type="hidden"],[type="checkbox"]) {
+    border: 1px solid var(--mtc-auth-stroke);
+    background: var(--mtc-auth-field);
+    color: hsl(var(--foreground));
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] form input[aria-invalid="true"] { border-color: hsl(var(--destructive)); }
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] form input::placeholder { color: hsl(var(--muted-foreground)); }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] form :is(button[type="submit"],button[type="button"].h-14) {
+    height: auto;
+    padding-block: .7rem;
+    box-shadow: none;
+    text-transform: none;
+    letter-spacing: 0;
+    transform: none;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] > :last-child:not(:first-child) {
+    justify-content: flex-start;
+    background: none;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] > :last-child:not(:first-child) > * { text-align: start; }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] a {
+    text-transform: none;
+    letter-spacing: normal;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog [data-mtc-auth-card] form :is(button[type="submit"],button[type="button"].h-14):disabled {
+    color: hsl(var(--muted-foreground));
+    background: var(--mtc-auth-field);
+    border: 1px solid var(--mtc-auth-stroke);
+    opacity: .8;
+  }
+
+  body[data-mtc-surface="support"] .mtc-auth-dialog :is(button,input,a):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body[data-mtc-surface="support"] .mtc-auth-dialog * { animation: none; transition: none; }
+  }
+
+  @media (forced-colors: active) {
+    body[data-mtc-surface="support"] .mtc-auth-dialog [data-auth-editorial-plate] { background-image: none; }
+    body[data-mtc-surface="support"] .mtc-auth-dialog :is(button,input,a):focus-visible { outline-color: Highlight; }
+  }
+}
+
+body[data-mtc-surface="support"] [data-mtc-auth-glow] { display: none; }
+
+/* Desktop support forms; the same controls apply to account recovery. */
+@media (min-width: 64rem) {
+  body[data-mtc-surface="support"] [data-mtc-auth-layout] [data-mtc-auth-card] > :first-child :is([data-slot="card-title"],h1,h2,h3) {
+    font: 400 clamp(2.15rem, 3.8vw, 3.45rem)/1.05 Georgia, serif;
+    letter-spacing: -.035em; color: var(--lz-text);
+  }
+  body[data-mtc-surface="support"] [data-mtc-auth-layout] [data-mtc-auth-card] form input:not([type="hidden"],[type="checkbox"]) {
+    border: 1px solid var(--lz-control); background: var(--lz-canvas); color: var(--lz-text);
+  }
+  body[data-mtc-surface="support"] [data-mtc-auth-layout] [data-mtc-auth-card] form input[aria-invalid="true"] { border-color: hsl(var(--destructive)); }
+  body[data-mtc-surface="support"] [data-lisiaro-recovery] > :first-child:has(h3) { text-align: start; }
+  body[data-mtc-surface="support"] [data-lisiaro-recovery] > :first-child:has(h3) > div:first-child { margin-inline: 0; }
+}
+@media (min-width: 48rem) and (prefers-reduced-motion: reduce) {
+  body[data-mtc-surface="support"] [data-mtc-auth-form-area] > div { animation: none; }
+}
+
+/* The desktop trial is a short interaction; the account and recovery pages remain documents. */
+[data-lisiaro-trial-entry] h1 {
+  font-family: var(--font-lisiaro-serif, Georgia, serif);
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+.mtc-trial-dialog [data-lisiaro-trial-entry] {
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+}
+@media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+  body[data-mtc-surface="support"] [data-lisiaro-legacy-trial] { visibility: hidden; }
+  body[data-mtc-surface="support"] .mtc-auth-dialog.mtc-trial-dialog {
+    width: min(30rem, calc(100vw - 3rem));
+    max-height: calc(100dvh - 2rem);
+  }
+  body[data-mtc-surface="support"] .mtc-trial-dialog > [data-modal-scroll-root] {
+    display: block;
+    overflow: auto;
+  }
+  body[data-mtc-surface="support"] .mtc-trial-dialog [data-lisiaro-trial-entry] {
+    padding-top: 3.25rem;
+  }
+}

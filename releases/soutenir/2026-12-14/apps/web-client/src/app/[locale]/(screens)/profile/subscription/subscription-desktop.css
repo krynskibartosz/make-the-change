@@ -1,0 +1,10 @@
+@media (min-width:64rem) {
+  html[data-lisiaro="support"] [data-lisiaro-subscription-notice] {
+    margin-block-start: clamp(2rem,7vh,5rem); padding: clamp(1.5rem,4vw,3.2rem);
+    background: var(--lz-surface); border: 1px solid var(--lz-line); border-radius: .55rem;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-subscription-notice] h1 {
+    font: 400 clamp(2.3rem,4.4vw,4rem)/1.02 Georgia,serif; letter-spacing: -.04em;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-subscription-notice] > a { border-radius: .35rem; }
+}

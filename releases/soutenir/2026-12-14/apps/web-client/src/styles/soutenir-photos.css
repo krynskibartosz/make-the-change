@@ -1,0 +1,66 @@
+/* Art direction for named sources. Never filter the photograph or its overlay. */
+[data-mtc-surface="support"] :is([data-mtc-photo-focus="reef"] > img, img[data-mtc-photo-focus="reef"]) {
+  object-position: 43% 57%;
+}
+
+/* Product art is already square and photographed against a neutral backdrop. */
+[data-mtc-surface="support"] img[data-mtc-photo-package] {
+  object-fit: contain;
+}
+
+[data-mtc-surface="support"] img[data-mtc-photo-focus="hedgehog"] {
+  object-position: 50% 50%;
+}
+
+@media (min-width: 48rem) {
+  [data-mtc-surface="support"] :is([data-mtc-photo-focus="reef"] > img, img[data-mtc-photo-focus="reef"]) {
+    object-position: 42% 60%;
+  }
+}
+
+@media (min-width: 64rem) {
+  [data-mtc-surface="support"] :is([data-mtc-photo-focus="reef"] > img, img[data-mtc-photo-focus="reef"]) {
+    object-position: 40% 62%;
+  }
+
+  [data-mtc-surface="support"] img[data-mtc-photo-focus="hedgehog"] {
+    object-position: 50% 55%;
+  }
+}
+
+/* The coral landscape has room for a deeper crop on tablets, before the desktop grids. */
+@media (48rem <= width < 64rem) {
+  [data-mtc-surface="support"] [data-mtc-project-image][data-mtc-photo-focus="reef"] {
+    aspect-ratio: 16 / 9;
+    max-height: 23rem;
+  }
+}
+
+/* Keep the benefit and its title in the first desktop viewport. Text and photo share the rail. */
+@media (min-width: 48rem) {
+  [data-mtc-surface="support"] [data-mtc-responsive-advantage] > :is(div, a):not([data-mtc-floating-media]) {
+    max-inline-size: min(calc(100% - 3rem), 60rem);
+    margin-inline: auto;
+  }
+
+  [data-mtc-surface="support"] [data-mtc-responsive-advantage-cover] {
+    aspect-ratio: 16 / 9;
+    max-block-size: 30rem;
+    border-radius: 1.125rem;
+  }
+}
+
+/* The badge is feedback for the actual photo button, not for the share control. */
+html[data-lisiaro="support"] [data-project-gallery-trigger]:focus-visible ~ [data-project-gallery-label] {
+  border-color: white;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  html[data-lisiaro="support"] [data-project-gallery-trigger]:enabled:hover ~ [data-project-gallery-label] {
+    border-color: white;
+    background-color: rgb(0 0 0 / 88%);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+  }
+}

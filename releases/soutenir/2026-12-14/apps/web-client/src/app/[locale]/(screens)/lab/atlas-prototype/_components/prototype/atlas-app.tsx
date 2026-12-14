@@ -1,0 +1,485 @@
+// @ts-nocheck
+// biome-ignore-all lint: Isolated Claude Design prototype kept close to the handoff for mobile lab testing.
+'use client'
+
+import * as React from 'react'
+import { AtlasBackground } from './atlas-background'
+import { useAtlasViewportProfile } from './atlas-responsive'
+import { VoronoiAtlas } from './atlas-territories'
+
+const loadLevel2Screen = () => import('./atlas-level2')
+const loadLevel3Screen = () => import('./atlas-level3')
+const loadAtlasSheets = () => import('./atlas-sheets')
+
+const Level2Screen = React.lazy(() =>
+  loadLevel2Screen().then((mod) => ({ default: mod.Level2Screen })),
+)
+const Level3Screen = React.lazy(() =>
+  loadLevel3Screen().then((mod) => ({ default: mod.Level3Screen })),
+)
+const SearchPanel = React.lazy(() =>
+  loadAtlasSheets().then((mod) => ({ default: mod.SearchPanel })),
+)
+const GuideOverlay = React.lazy(() =>
+  loadAtlasSheets().then((mod) => ({ default: mod.GuideOverlay })),
+)
+
+const CONFIG = {
+  glow: 1.0,
+  dust: 0.26,
+  vignette: 0.55,
+  animateNodes: true,
+}
+
+function useAtlasMotionEnabled() {
+  const [enabled, setEnabled] = React.useState(true)
+
+  React.useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setEnabled(!mediaQuery.matches)
+
+    update()
+    mediaQuery.addEventListener('change', update)
+    return () => mediaQuery.removeEventListener('change', update)
+  }, [])
+
+  return enabled
+}
+
+function CircleButton({ onClick, children, ariaLabel }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={ariaLabel}
+      style={{
+        width: 44,
+        height: 44,
+        borderRadius: '50%',
+        background: 'rgba(20,22,24,0.55)',
+        border: '1px solid rgba(255,255,255,0.12)',
+        backdropFilter: 'blur(10px) saturate(180%)',
+        WebkitBackdropFilter: 'blur(10px) saturate(180%)',
+        display: 'grid',
+        placeItems: 'center',
+        cursor: 'pointer',
+        color: '#eae3d2',
+        boxShadow: '0 4px 14px rgba(0,0,0,0.4)',
+        flex: '0 0 auto',
+      }}
+    >
+      {children}
+    </button>
+  )
+}
+
+// L1 screen — global Atlas with 6 territories.
+function LazyScreenFallback() {
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        display: 'grid',
+        placeItems: 'center',
+        background: '#04060a',
+      }}
+    >
+      <div
+        style={{
+          width: 36,
+          height: 36,
+          borderRadius: '50%',
+          border: '2px solid rgba(244,216,137,0.9)',
+          borderTopColor: 'transparent',
+          animation: 'atlasSpin 680ms linear infinite',
+        }}
+      />
+    </div>
+  )
+}
+
+function Toast({ text }) {
+  if (!text) return null
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: '50%',
+        top: 80,
+        transform: 'translateX(-50%)',
+        background: 'rgba(20,22,24,0.92)',
+        color: '#eae3d2',
+        padding: '10px 16px',
+        borderRadius: 9999,
+        fontSize: 13,
+        border: '1px solid rgba(255,255,255,0.08)',
+        backdropFilter: 'blur(6px)',
+        WebkitBackdropFilter: 'blur(6px)',
+        zIndex: 50,
+        animation: 'toastIn 240ms ease both',
+        pointerEvents: 'none',
+      }}
+    >
+      {text}
+    </div>
+  )
+}
+
+function Level1Screen({ onPickTerritory, focusedId, transitioningOut, motionEnabled }) {
+  const viewport = useAtlasViewportProfile()
+  const [search, setSearch] = React.useState(false)
+  const [toast, setToast] = React.useState('')
+  const toastTimerRef = React.useRef()
+
+  const showToast = (msg) => {
+    setToast(msg)
+    window.clearTimeout(toastTimerRef.current)
+    toastTimerRef.current = window.setTimeout(() => setToast(''), 1800)
+  }
+
+  React.useEffect(() => () => window.clearTimeout(toastTimerRef.current), [])
+
+  // When a territory is focused, dim everything else and pulse the chosen cell.
+  const styleScope = React.useMemo(() => {
+    if (!focusedId) return null
+    return (
+      <style>{`
+        svg [role="button"][aria-label] { transition: opacity 400ms ease, filter 400ms ease; }
+        svg [role="button"]:not([data-focus="1"]) { opacity: 0.25; filter: saturate(0.7); }
+        svg [role="button"][data-focus="1"] { filter: brightness(1.15) drop-shadow(0 0 18px rgba(244,216,137,0.4)); }
+      `}</style>
+    )
+  }, [focusedId])
+
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width: '100%',
+        height: '100%',
+        overflow: 'hidden',
+        background: '#04060a',
+        opacity: transitioningOut ? 0 : 1,
+        transform: transitioningOut ? 'scale(1.15)' : 'scale(1)',
+        transition: 'opacity 520ms ease, transform 520ms cubic-bezier(.4,.0,.2,1)',
+        transformOrigin: '50% 56%',
+      }}
+    >
+      {styleScope}
+      <AtlasBackground dust={CONFIG.dust} vignette={CONFIG.vignette} />
+
+      {/* Carte — plein écran, occupe tout le viewport */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: 1,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <VoronoiAtlas
+          onPick={onPickTerritory}
+          glow={CONFIG.glow}
+          animate={motionEnabled && CONFIG.animateNodes}
+          focusedId={focusedId}
+        />
+      </div>
+
+      {/* Header — flotte au-dessus de la carte avec un dégradé */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 2,
+          paddingTop: `calc(env(safe-area-inset-top, 0px) + ${viewport.isShort ? 22 : 38}px)`,
+          paddingLeft: 16,
+          paddingRight: 16,
+          paddingBottom: 52,
+          background:
+            'linear-gradient(180deg, rgba(4,6,10,0.92) 0%, rgba(4,6,10,0.62) 55%, transparent 100%)',
+          pointerEvents: 'none',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            gap: 10,
+          }}
+        >
+          <div aria-hidden="true" style={{ width: 44, flex: '0 0 auto' }} />
+          <div style={{ flex: 1, textAlign: 'center', minWidth: 0, padding: '0 4px' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 0 }}>
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <path
+                  d="M5 19 C 5 11, 11 5, 19 5 C 19 13, 13 19, 5 19 Z"
+                  fill="#9ac06e"
+                  opacity="0.95"
+                />
+                <path
+                  d="M5.5 18.5 L 14 10"
+                  stroke="#1d3010"
+                  strokeWidth="1.4"
+                  fill="none"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
+            <h1
+              style={{
+                margin: '2px 0 0',
+                fontFamily: 'var(--atlas-prototype-serif), serif',
+                fontWeight: 500,
+                fontSize: viewport.isNarrow ? 32 : 36,
+                lineHeight: 1.05,
+                color: '#f6efdc',
+                letterSpacing: '-0.3px',
+                textShadow: '0 2px 18px rgba(0,0,0,0.7)',
+              }}
+            >
+              Atlas du vivant
+            </h1>
+            <div
+              style={{
+                margin: '4px auto 0',
+                maxWidth: viewport.isNarrow ? 220 : 280,
+                fontSize: viewport.isNarrow ? 10.5 : 12,
+                lineHeight: 1.55,
+                letterSpacing: viewport.isNarrow ? 1.8 : 2.4,
+                textTransform: 'uppercase',
+                color: '#a89c7c',
+              }}
+            >
+              Explorer · Comprendre · Agir
+            </div>
+            <div
+              style={{
+                margin: '10px auto 0',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                borderRadius: 9999,
+                border: '1px solid rgba(244,216,137,0.18)',
+                background: 'rgba(10,12,14,0.42)',
+                padding: '5px 10px',
+                fontSize: 11,
+                lineHeight: 1,
+                color: '#d8cfae',
+                boxShadow: '0 4px 16px rgba(0,0,0,0.25)',
+              }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: '50%',
+                  background: '#f0c460',
+                  boxShadow: '0 0 10px rgba(240,196,96,0.8)',
+                }}
+              />
+              Choisis un territoire
+            </div>
+          </div>
+          <div style={{ pointerEvents: 'auto' }}>
+            <CircleButton
+              ariaLabel="Rechercher"
+              onClick={() => {
+                void loadAtlasSheets()
+                setSearch(true)
+              }}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </svg>
+            </CircleButton>
+          </div>
+        </div>
+      </div>
+
+
+      {search && (
+        <React.Suspense fallback={null}>
+          <SearchPanel
+            open={search}
+            onClose={() => setSearch(false)}
+            onPickQuery={(s) => {
+              setSearch(false)
+              showToast('Recherche : « ' + s.label + ' »')
+            }}
+          />
+        </React.Suspense>
+      )}
+      <Toast text={toast} />
+    </div>
+  )
+}
+
+// ── Root with view switcher ──
+function AtlasScreen() {
+  const motionEnabled = useAtlasMotionEnabled()
+  const [view, setView] = React.useState('L1') // 'L1' | 'L2' | 'L3'
+  const [focusedId, setFocusedId] = React.useState(null)
+  const [transitioning, setTransitioning] = React.useState(false)
+  const [toast, setToast] = React.useState('')
+  const [activeSubdomain, setActiveSubdomain] = React.useState(null)
+  const toastTimerRef = React.useRef()
+  const transitionTimersRef = React.useRef([])
+
+  const showToast = (msg) => {
+    setToast(msg)
+    window.clearTimeout(toastTimerRef.current)
+    toastTimerRef.current = window.setTimeout(() => setToast(''), 1800)
+  }
+
+  React.useEffect(
+    () => () => {
+      window.clearTimeout(toastTimerRef.current)
+      transitionTimersRef.current.forEach((timer) => window.clearTimeout(timer))
+    },
+    [],
+  )
+
+  const pickTerritory = (t) => {
+    if (t.id !== 'relations') {
+      showToast(`${t.label} arrive bientôt. Essaie Relations du vivant.`)
+      return
+    }
+    transitionTimersRef.current.forEach((timer) => window.clearTimeout(timer))
+    transitionTimersRef.current = []
+    void loadLevel2Screen()
+    setFocusedId(t.id)
+    transitionTimersRef.current.push(window.setTimeout(() => setTransitioning(true), 220))
+    transitionTimersRef.current.push(
+      window.setTimeout(() => {
+        setView('L2')
+      }, 620),
+    )
+    transitionTimersRef.current.push(
+      window.setTimeout(() => {
+        setTransitioning(false)
+        setFocusedId(null)
+      }, 700),
+    )
+  }
+
+  const pickSubdomain = (c) => {
+    if (c.id !== 'pollinisation') {
+      showToast(`${c.name + (c.name2 ? ' ' + c.name2 : '')} arrive bientôt. Essaie Pollinisation.`)
+      return
+    }
+    void loadLevel3Screen()
+    setActiveSubdomain(c)
+    setView('L3')
+  }
+
+  return (
+    <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
+      {view === 'L1' && (
+        <Level1Screen
+          onPickTerritory={pickTerritory}
+          focusedId={focusedId}
+          transitioningOut={transitioning}
+          motionEnabled={motionEnabled}
+        />
+      )}
+      {view === 'L2' && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            animation: motionEnabled ? 'l2enter 520ms cubic-bezier(.2,.7,.2,1) both' : 'none',
+          }}
+        >
+          <React.Suspense fallback={<LazyScreenFallback />}>
+            <Level2Screen
+              onBack={() => setView('L1')}
+              onPickSubdomain={pickSubdomain}
+              animateNodes={motionEnabled}
+            />
+          </React.Suspense>
+        </div>
+      )}
+      {view === 'L3' && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            animation: motionEnabled ? 'l3enter 520ms cubic-bezier(.2,.7,.2,1) both' : 'none',
+          }}
+        >
+          <React.Suspense fallback={<LazyScreenFallback />}>
+            <Level3Screen
+              onBack={() => setView('L2')}
+              subdomain={activeSubdomain || { name: 'Pollinisation' }}
+              animateNodes={motionEnabled}
+            />
+          </React.Suspense>
+        </div>
+      )}
+      <Toast text={toast} />
+    </div>
+  )
+}
+
+function AtlasPrototypeStyles() {
+  return (
+    <style>{`
+      @keyframes toastIn {
+        from { opacity: 0; transform: translate(-50%, -8px); }
+        to { opacity: 1; transform: translate(-50%, 0); }
+      }
+      @keyframes atlasSpin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes l2enter {
+        from { opacity: 0; transform: scale(0.88); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      @keyframes l3enter {
+        from { opacity: 0; transform: scale(0.92); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      svg [role="button"],
+      svg [role="button"]:focus,
+      svg [role="button"]:focus-visible {
+        outline: none;
+      }
+    `}</style>
+  )
+}
+
+export function AtlasPrototypeClient() {
+  return (
+    <div
+      style={{
+        position: 'fixed',
+        inset: 0,
+        minHeight: '100dvh',
+        overflow: 'hidden',
+        background: '#04060a',
+        color: '#eae3d2',
+        fontFamily: 'var(--atlas-prototype-sans), Inter, system-ui, sans-serif',
+        WebkitFontSmoothing: 'antialiased',
+      }}
+    >
+      <AtlasPrototypeStyles />
+      <AtlasScreen />
+    </div>
+  )
+}

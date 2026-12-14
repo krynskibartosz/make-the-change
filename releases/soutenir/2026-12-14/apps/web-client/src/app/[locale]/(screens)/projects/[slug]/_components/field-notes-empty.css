@@ -1,0 +1,25 @@
+[data-mtc-diary-state="empty"][data-field-empty-carnet] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 22vw, 6.5rem);
+  gap: clamp(.55rem, 2.4vw, 1rem);
+  align-items: center;
+}
+
+[data-field-empty-carnet] .lz-empty-carnet__copy { min-inline-size: 0; }
+[data-field-empty-carnet] .lz-empty-carnet__copy p { margin-block-start: .36rem; }
+[data-field-empty-carnet] .lz-empty-carnet__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 154 / 112;
+  justify-self: end;
+  pointer-events: none;
+}
+
+@media (min-width: 64rem) {
+  [data-project-diary-chapter] [data-mtc-diary-state="empty"][data-field-empty-carnet] {
+    grid-template-columns: minmax(0, 1fr) clamp(7rem, 11vw, 9.625rem);
+    gap: clamp(1rem, 2.8vw, 2.35rem);
+    padding-block: clamp(.95rem, 1.65vw, 1.4rem);
+  }
+}

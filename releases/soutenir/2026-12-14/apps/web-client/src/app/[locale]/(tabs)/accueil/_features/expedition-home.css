@@ -1,0 +1,214 @@
+/* A desktop app brief, not the public marketing route. */
+@media (min-width: 64rem) {
+  body[data-mtc-surface="support"] :is([data-mtc-home-existing], .lisiaro-feature-entry) { display: none; }
+  body[data-mtc-surface="support"] [data-mtc-wide-home-tools] .lisiaro-header-credits { display: none; }
+
+  body[data-mtc-surface="support"] [data-app-home-brief] {
+    --expedition-ink: var(--lz-text, hsl(var(--foreground)));
+    --expedition-muted: var(--lz-muted, hsl(var(--muted-foreground)));
+    --expedition-accent: var(--lz-link, hsl(var(--primary)));
+    --expedition-rule: var(--lz-line, hsl(var(--border)));
+    --expedition-plate: var(--lz-surface, hsl(var(--background)));
+    --expedition-serif: Georgia, "Times New Roman", serif;
+    display: block;
+    margin-inline: auto;
+    max-width: var(--mtc-wide-max, 84rem);
+    padding: clamp(1.45rem, 3vw, 2.45rem) var(--mtc-wide-gutter, 2rem) 3.25rem;
+    color: var(--expedition-ink);
+  }
+
+  [data-app-home-brief] :where(h1,h2,p) { margin: 0; }
+  [data-app-home-brief] a:focus-visible {
+    outline: 2px solid var(--lz-focus, hsl(var(--ring)));
+    outline-offset: 4px;
+  }
+  .expedition-edition {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding-bottom: .7rem;
+    border-bottom: 1px solid var(--expedition-rule);
+  }
+  .expedition-edition > p, .expedition-label {
+    color: var(--expedition-accent);
+    font-size: .73rem;
+    font-weight: 720;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+  }
+  .expedition-edition > p {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .expedition-edition > p > span {
+    display: block;
+    width: .43rem;
+    height: .43rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .expedition-balance {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: .45rem;
+    color: var(--expedition-ink);
+    font-size: .82rem;
+    font-weight: 680;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .expedition-balance small { color: var(--expedition-muted); }
+  .expedition-lead {
+    display: grid;
+    grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
+    gap: clamp(1.75rem,4vw,3.8rem);
+    align-items: center;
+    margin-top: 1.35rem;
+  }
+  .expedition-lead:not(:has(.expedition-cover)) { grid-template-columns: 1fr; }
+  .expedition-brief { padding-block: .5rem; }
+  [data-app-home-brief] .expedition-brief :is(h1,h2) {
+    font: normal clamp(2.85rem, 5.3vw, 5.1rem)/.97 var(--expedition-serif);
+    letter-spacing: -.06em;
+    color: var(--expedition-ink);
+    text-wrap: balance;
+  }
+  .expedition-intro {
+    margin-top: .9rem;
+    max-width: 41ch;
+    color: var(--expedition-muted);
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .expedition-photo {
+    display: block;
+    overflow: hidden;
+    background: var(--expedition-plate);
+  }
+  .expedition-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .expedition-cover {
+    display: block;
+    min-width: 0;
+    border-radius: .55rem;
+    background: var(--expedition-plate);
+    border: 1px solid var(--expedition-rule);
+    color: var(--expedition-ink);
+  }
+  .expedition-cover .expedition-photo { aspect-ratio: 16 / 8.5; border-radius: .5rem .5rem 0 0; }
+  .expedition-cover .expedition-photo img { object-position: 52% 34%; }
+  .expedition-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: .6rem 1rem;
+    padding: .8rem 1rem .88rem;
+  }
+  .expedition-caption .expedition-label { letter-spacing: .065em; }
+  [data-app-home-brief] .expedition-caption h2,
+  [data-app-home-brief] .expedition-secondary h2,
+  [data-app-home-brief] .expedition-follow h1 {
+    color: var(--expedition-ink);
+    font: normal clamp(1.45rem,2.38vw,2.28rem)/1.07 var(--expedition-serif);
+    letter-spacing: -.042em;
+  }
+  [data-app-home-brief] .expedition-caption h2 { margin-top: .22rem; }
+  .expedition-cover-action {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    color: var(--expedition-accent);
+    font-size: .83rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .expedition-index {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: clamp(.6rem,1.35vw,1.3rem);
+    margin-top: 1.35rem;
+  }
+  .expedition-shortcut {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    align-items: start;
+    gap: .68rem;
+    min-height: 4.65rem;
+    padding: .68rem .75rem;
+    color: var(--expedition-ink);
+    border: 1px solid var(--expedition-rule);
+    border-radius: .45rem;
+  }
+  .expedition-shortcut > svg { color: var(--expedition-accent); margin-top: .13rem; }
+  .expedition-shortcut[data-home-primary] {
+    background: var(--expedition-plate);
+    border-color: var(--expedition-accent);
+  }
+  [data-app-home-brief] .expedition-shortcut h2 { font-size: clamp(.94rem,1.43vw,1.19rem); font-weight: 740; line-height: 1.2; }
+  [data-app-home-brief] .expedition-shortcut p { margin-top: .23rem; color: var(--expedition-muted); font-size: .79rem; line-height: 1.33; }
+  .expedition-secondary { margin-top: 2.25rem; border-top: 1px solid var(--expedition-rule); padding-top: 1.02rem; }
+  .expedition-secondary > a {
+    display: flex;
+    align-items: center;
+    gap: clamp(.95rem,2.45vw,2.6rem);
+    color: var(--expedition-ink);
+  }
+  .expedition-secondary .expedition-photo {
+    flex: 0 0 clamp(12.5rem,20vw,17rem);
+    aspect-ratio: 16 / 9;
+    border-radius: .5rem;
+  }
+  .expedition-secondary-copy { flex: 1; min-width: 0; }
+  [data-app-home-brief] .expedition-secondary-copy h2 { margin: .28rem 0 .4rem; }
+  .expedition-location, .expedition-secondary-action {
+    color: var(--expedition-muted);
+    font-size: .87rem;
+  }
+  .expedition-location { display: flex; align-items: center; gap: .35rem; }
+  [data-app-home-brief] .expedition-secondary-action { margin-top: .38rem; }
+  .expedition-secondary-arrow { color: var(--expedition-accent); flex: none; }
+
+  .expedition-follow {
+    margin-top: 1rem;
+    padding: .85rem 1rem;
+    border: 1px solid var(--expedition-rule);
+    border-radius: .45rem;
+    background: var(--expedition-plate);
+  }
+  .expedition-follow-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem; }
+  .expedition-follow-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr));
+    gap: .55rem 1rem;
+    margin: .7rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .expedition-follow-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .4rem;
+    min-height: 2.75rem;
+    padding: .3rem 0;
+    border-top: 1px solid var(--expedition-rule);
+    font-size: .87rem;
+    font-weight: 680;
+  }
+  .expedition-follow-list small { display: block; color: var(--expedition-muted); font-weight: 500; }
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  [data-app-home-brief] .expedition-shortcut:hover { background: var(--expedition-plate); border-color: var(--expedition-accent); }
+  [data-app-home-brief] :is(.expedition-cover:hover .expedition-cover-action,.expedition-shortcut:hover h2,.expedition-secondary > a:hover h2,.expedition-follow-list a:hover > span) {
+    text-decoration: underline;
+    text-underline-offset: .18em;
+    text-decoration-thickness: .075em;
+  }
+}

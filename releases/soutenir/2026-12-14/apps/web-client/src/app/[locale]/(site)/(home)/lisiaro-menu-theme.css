@@ -1,0 +1,50 @@
+.lz-menu-theme {
+  min-inline-size: 0;
+  margin: clamp(.85rem, 3vh, 1.4rem) 0 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: 650 .78rem/1.2 Arial, Helvetica, sans-serif;
+}
+.lz-menu-theme legend { margin-block-end: .45rem; padding: 0; }
+.lz-menu-theme > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: .65rem;
+}
+.lz-menu-theme label { position: relative; min-inline-size: 0; cursor: pointer; }
+.lz-menu-theme input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.lz-menu-theme label > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-block-size: 44px;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: .42rem;
+  overflow-wrap: anywhere;
+}
+.lz-menu-theme svg { flex: 0 0 auto; }
+.lz-menu-theme input:checked + span {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border-color: color-mix(in srgb, currentColor 56%, transparent);
+  font-weight: 750;
+}
+.lz-menu-theme input:focus-visible + span { outline: 2px solid currentColor; outline-offset: -2px; }
+.lz-menu-theme:disabled label { cursor: default; }
+@media (forced-colors: active) {
+  .lz-menu-theme input:checked + span { border-color: Highlight; }
+  .lz-menu-theme input:focus-visible + span { outline-color: Highlight; }
+}

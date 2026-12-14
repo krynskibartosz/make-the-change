@@ -1,0 +1,53 @@
+.context { display: none; }
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .context {
+    display: grid;
+    gap: 1.15rem;
+    margin-block: 1.65rem 0;
+    color: var(--lz-text);
+    container-type: inline-size;
+  }
+
+  .uses {
+    display: grid;
+    gap: .45rem;
+    max-inline-size: 58ch;
+  }
+
+  .uses h3 {
+    font: 400 clamp(1.35rem, 2vw, 1.75rem)/1.13 Georgia, "Times New Roman", serif;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+
+  .uses p { font-size: .94rem; line-height: 1.6; color: var(--lz-muted); }
+
+  .note {
+    display: grid;
+    gap: .55rem;
+    min-inline-size: 0;
+    padding: .8rem 1rem;
+    border-inline-start: 2px solid var(--lz-line);
+    background-color: color-mix(in srgb, var(--lz-surface) 94%, var(--lz-text));
+    border-radius: 0 .4rem .4rem 0;
+  }
+
+  .reference { margin: 0; }
+  .reference dt, .disclaimer { color: var(--lz-muted); font-size: .83rem; line-height: 1.5; }
+  .reference dd {
+    margin: .17rem 0 0;
+    font: 400 1.55rem/1.1 Georgia, "Times New Roman", serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -.025em;
+  }
+  .disclaimer { margin: 0; max-inline-size: 40ch; align-self: center; }
+
+  @container (min-width: 29rem) {
+    .note[data-project-budget-reference] {
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: 1rem;
+      align-items: center;
+    }
+  }
+}

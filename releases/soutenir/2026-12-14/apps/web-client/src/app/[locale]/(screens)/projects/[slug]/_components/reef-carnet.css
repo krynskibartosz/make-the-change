@@ -1,0 +1,89 @@
+.project-carnet[data-reef-carnet] [data-reef-legacy-cycle] { display: none; }
+.project-carnet[data-reef-carnet] [data-mtc-project-scope-card] { display: none; }
+.project-carnet[data-reef-carnet] [data-project-overview-chapter] { padding-block-start: 0; }
+.project-carnet[data-reef-carnet] [data-project-overview-chapter] > div:has(> [data-lisiaro-reef-diagram]) { padding-inline: 0; }
+.project-carnet[data-reef-carnet] [data-lisiaro-reef-diagram] {
+  margin-block-start: 0;
+  padding-block-start: .2rem;
+  border-block-start: 0;
+  scroll-margin-block-start: 1.25rem;
+}
+.project-carnet[data-reef-carnet] [data-lisiaro-reef-diagram] > h3 {
+  font: 730 .75rem/1.35 system-ui, sans-serif;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--pcc-accent);
+  margin-block-end: .75rem;
+}
+.project-carnet[data-reef-carnet] [data-reef-notebook] { margin-block-start: 1.2rem; }
+.project-carnet[data-reef-carnet] #reef-field-note {
+  background: var(--lz-surface);
+  border-color: var(--pcc-line);
+  scroll-margin-block-start: 1.25rem;
+}
+.project-carnet[data-reef-carnet] #reef-field-note h3 {
+  font: 400 clamp(1.6rem, 2.4vw, 2.3rem)/1.08 var(--pcc-serif);
+  color: var(--pcc-text);
+}
+.project-carnet[data-reef-carnet] [data-reef-example] {
+  color: var(--pcc-accent);
+  font-size: .73rem;
+  font-weight: 735;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.project-carnet[data-reef-carnet] [data-reef-simulation] {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--pcc-line);
+  border-radius: .45rem;
+  background: var(--lz-surface);
+}
+.project-carnet[data-reef-carnet] [data-reef-simulation] > h3 { display: none; }
+.project-carnet[data-reef-carnet] [data-reef-simulation] > p { margin-block-start: 0; }
+.project-carnet[data-reef-carnet] [data-reef-simulation] > a {
+  background: var(--lz-action);
+  color: var(--lz-on-action);
+  border-radius: .28rem;
+}
+.project-carnet[data-reef-carnet] [data-reef-simulation] > a:hover { background: var(--lz-hover); }
+
+.project-carnet[data-reef-carnet] .pc-reef-method,
+.project-carnet[data-reef-carnet] [data-reef-method-follow] a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-block-size: 2.75rem;
+  color: var(--pcc-accent);
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.project-carnet[data-reef-carnet] .pc-reef-method { margin-block-start: .4rem; }
+.project-carnet[data-reef-carnet] [data-reef-method-mobile-title] { display: none; }
+.project-carnet[data-reef-carnet] [data-reef-desktop-method-title] { display: inline; }
+.project-carnet[data-reef-carnet] [data-reef-method-follow] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.15rem;
+  margin-block-start: 1rem;
+  padding: .8rem 1rem;
+  border-inline-start: 2px solid var(--pcc-accent);
+  background: var(--lz-surface);
+  color: var(--pcc-muted);
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.project-carnet[data-reef-carnet] [data-reef-method-follow] > div { flex: 1 1 16rem; }
+.project-carnet[data-reef-carnet] [data-reef-method-label] { color: var(--pcc-text); font-weight: 700; }
+.project-carnet[data-reef-carnet] [data-mtc-diary-state] { border-block: 0; padding-block-start: 0; }
+.project-carnet[data-reef-carnet] #reef-field-note { background: transparent; }
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .project-carnet[data-reef-carnet] :is(.pc-reef-method, [data-reef-method-follow] a):hover {
+    color: var(--pcc-text);
+    text-decoration-thickness: .14em;
+  }
+}

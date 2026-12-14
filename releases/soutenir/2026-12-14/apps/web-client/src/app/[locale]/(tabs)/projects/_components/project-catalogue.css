@@ -1,0 +1,111 @@
+[data-project-catalog-arrow] { display: none; }
+
+@media (min-width: 64rem) {
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-mtc-wide-projects-heading] {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .38rem 1.5rem;
+    padding-block: clamp(1.55rem, 2.6vw, 2.3rem) .95rem;
+    border-bottom: 0;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-project-catalog-eyebrow] {
+    grid-column: 1;
+    color: var(--lz-link, hsl(var(--foreground)));
+    font-size: .73rem;
+    font-weight: 720;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-mtc-wide-projects-heading] h1 {
+    grid-column: 1;
+    color: var(--lz-text, hsl(var(--foreground)));
+    font: normal clamp(2.85rem, 5.2vw, 5rem)/1 Georgia, "Times New Roman", serif;
+    letter-spacing: -.055em;
+    text-wrap: pretty;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] .mtc-field-index-note {
+    grid-column: 1;
+    margin: .25rem 0 0;
+    max-width: 62ch;
+    color: var(--lz-muted, hsl(var(--muted-foreground)));
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-lisiaro-project-catalogue] [data-project-map-trigger] {
+    position: absolute; inset: 100% 0 auto auto; z-index: 1;
+    border-radius: .45rem;
+    color: var(--lz-text, hsl(var(--foreground)));
+    background: var(--lz-surface, hsl(var(--background)));
+    border: 1px solid var(--lz-control, hsl(var(--border)));
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-mtc-discovery-filter] {
+    max-width: none; margin: 0; padding: 0 10rem .85rem 0;
+    border-bottom: 1px solid var(--lz-line, hsl(var(--border)));
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-project-catalog-count] {
+    margin: .58rem 0 .58rem;
+    color: var(--lz-muted, hsl(var(--muted-foreground)));
+    font-size: .75rem; font-weight: 650;
+    line-height: 1.35;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-project-catalog-results] {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: clamp(1.25rem,2.4vw,2.2rem);
+    padding-block-end: 1rem;
+    align-items: stretch;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] :is([data-mtc-project-section], [data-mtc-project-grid], [data-mtc-preview-card]) {
+    display: contents;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] :is([data-project-catalog-section-heading], [data-project-flag]) {
+    display: none;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-mtc-discovery-empty] { grid-column: 1 / -1; }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] a[data-mtc-project-card] {
+    display: flex; flex-direction: column; align-items: stretch; gap: .65rem;
+    padding: 0; min-width: 0;
+    border-radius: .58rem;
+    box-shadow: none;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] a[data-mtc-project-card] [data-mtc-project-image] {
+    aspect-ratio: 16 / 9;
+    max-height: none; margin: 0;
+    border-radius: .55rem;
+    outline: none; box-shadow: none;
+    background: var(--lz-surface, hsl(var(--muted)));
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-project-slug="recifs-coraux-karimunjawa"] img { object-position: 44% 42%; }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-project-catalog-card-copy] {
+    position: relative; flex: 1; padding: 0 1.6rem .8rem 0;
+    border-bottom: 1px solid var(--lz-line, hsl(var(--border)));
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-mtc-project-type] {
+    color: var(--lz-link, hsl(var(--foreground))); opacity: 1;
+    text-transform: uppercase; letter-spacing: .09em; font-weight: 700;
+    font-size: .66rem;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] a[data-mtc-project-card] h3 {
+    color: var(--lz-text, hsl(var(--foreground)));
+    font: normal clamp(1.4rem, 2.3vw, 2rem)/1.07 Georgia, "Times New Roman", serif;
+    letter-spacing: -.041em; text-wrap: pretty; overflow-wrap: anywhere;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-mtc-project-credit] {
+    margin-top: .5rem; color: var(--lz-muted, hsl(var(--muted-foreground)));
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-mtc-project-location] { opacity: 1; }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-mtc-project-owner] { color: var(--lz-text, hsl(var(--foreground))); }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-project-catalog-action] {
+    margin-top: .4rem; font-size: .85rem; line-height: 1.42; color: var(--lz-muted, hsl(var(--muted-foreground)));
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] [data-project-catalog-arrow] {
+    display: block; position: absolute; inset: .94rem 0 auto auto;
+    color: var(--lz-muted, hsl(var(--muted-foreground)));
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] [data-mtc-ui] [data-lisiaro-project-catalogue] a[data-mtc-project-card]:focus-visible {
+    outline: 2px solid var(--lz-focus, hsl(var(--ring))); outline-offset: 4px;
+  }
+}
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  html[data-lisiaro="support"] [data-lisiaro-project-catalogue] a[data-mtc-project-card]:hover { box-shadow: none; }
+  html[data-lisiaro="support"] [data-lisiaro-project-catalogue] a[data-mtc-project-card]:hover h3 { text-decoration-thickness: .055em; }
+  html[data-lisiaro="support"] [data-lisiaro-project-catalogue] a[data-mtc-project-card]:hover [data-project-catalog-arrow] { color: var(--lz-link, hsl(var(--foreground))); }
+}

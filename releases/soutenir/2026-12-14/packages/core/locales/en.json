@@ -1,0 +1,2299 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "search": "Search",
+    "filter": "Filter",
+    "retry": "Retry",
+    "preview": "Preview",
+    "select_placeholder": "Select...",
+    "breadcrumbs": {
+      "dashboard": "Dashboard",
+      "products": "Products"
+    }
+  },
+  "navigation": {
+    "community": "Community",
+    "home": "Home",
+    "admin": "Administration",
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "projects": "Projects",
+    "shop": "Shop",
+    "invest": "Invest",
+    "subscriptions": "Subscriptions",
+    "users": "Users",
+    "settings": "Settings",
+    "logout": "Logout",
+    "about": "About",
+    "how_it_works": "How it works",
+    "login": "Login",
+    "register": "Sign up",
+    "profile": "Profile",
+    "my_contributions": "My contributions",
+    "my_orders": "My orders",
+    "my_points": "My points",
+    "open_cart": "Open cart",
+    "cart": "Cart",
+    "brand_guidelines": "Brand guidelines",
+    "discover": "Discover",
+    "menu": "Menu",
+    "discover_menu": {
+      "title": "Discover Make the Change",
+      "sections": {
+        "concept": "Concept",
+        "experience": "Experience",
+        "help_resources": "Help & resources"
+      },
+      "items": {
+        "mission": "Our mission",
+        "producers": "Our producers",
+        "pricing": "Pricing",
+        "challenges": "Challenges",
+        "leaderboard": "Leaderboard",
+        "biodex": "BioDex",
+        "blog": "Blog",
+        "faq": "FAQ",
+        "contact": "Contact",
+        "privacy": "Privacy Policy",
+        "terms": "Terms of Service"
+      },
+      "featured": {
+        "title": "Featured Projects",
+        "description": "Explore our flagship projects and invest in a sustainable future.",
+        "cta": "View projects"
+      }
+    },
+    "leaderboard": "Leaderboard",
+    "close_menu": "Close menu",
+    "account_section": "My Account",
+    "explore_section": "Explore",
+    "public_profile": "Public Profile"
+  },
+  "admin": {
+    "common": {
+      "retry": "Retry",
+      "preview": "Preview",
+      "select_placeholder": "Select...",
+      "breadcrumbs": {
+        "dashboard": "Dashboard",
+        "products": "Products"
+      }
+    },
+    "dashboard": {
+      "title": "Admin Dashboard",
+      "welcome": "Welcome to your administration area",
+      "statistics": "Statistics"
+    },
+    "cover": {
+      "add_cover": "Click to add a cover",
+      "edit_cover": "Edit cover",
+      "remove": "Remove",
+      "add_avatar": "Add avatar",
+      "edit_avatar": "Edit avatar"
+    },
+    "crop": {
+      "title_avatar": "Adjust avatar",
+      "title_cover": "Adjust cover",
+      "title_gallery": "Adjust image",
+      "zoom": "Zoom",
+      "rotation": "Rotation",
+      "reset": "Reset",
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    },
+    "products": {
+      "title": "Product Management",
+      "description": "Manage your product catalog",
+      "new_product": "New Product",
+      "product_list": "Product List",
+      "name": "Product Name",
+      "price": "Price",
+      "actions": "Actions",
+      "search_placeholder": "Search products...",
+      "filters": {
+        "all_partners": "All partners",
+        "all_categories": "All categories",
+        "sort_by": "Sort by",
+        "tags_placeholder": "Tags...",
+        "active_only": "Active only",
+        "clear_filters": "Clear filters",
+        "clear_all_filters": "Clear all filters",
+        "reset": "Reset"
+      },
+      "sort": {
+        "newest": "Most recent",
+        "oldest": "Oldest",
+        "name_asc": "Name (A-Z)",
+        "name_desc": "Name (Z-A)",
+        "price_asc": "Price ascending",
+        "price_desc": "Price descending",
+        "featured": "Featured first"
+      },
+      "stock": {
+        "increase": "Increase stock",
+        "decrease": "Decrease stock",
+        "label": "stock",
+        "points_label": "pts"
+      },
+      "visibility": {
+        "hide": "Hide product",
+        "show": "Show product",
+        "visible": "Visible",
+        "hidden": "Hidden"
+      },
+      "filters_tooltip": {
+        "category": "Filter by category: {name}",
+        "subcategory": "Filter by subcategory: {name}",
+        "producer": "Filter by producer: {name}",
+        "tag": "Filter by tag: {tag}",
+        "featured": "Filter by featured products"
+      },
+      "other_tags": "{count} others",
+      "filter_modal": {
+        "partner": "Partner",
+        "category": "Category",
+        "tags": "Tags",
+        "active_only_description": "Show only active items"
+      },
+      "empty_state": {
+        "title": "No products",
+        "description": "No results for these filters."
+      },
+      "error": {
+        "loading_title": "Loading error",
+        "loading_description": "Unable to load products",
+        "retry": "Retry"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive",
+        "changing": "Changing...",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "toggle_tooltip": "Click to {action} the product",
+        "modal": {
+          "title": "{action} product",
+          "description": {
+            "activate": "The product will be visible in the store and available for sale.",
+            "deactivate": "The product will be removed from the store and no longer available for sale."
+          },
+          "cancel": "Cancel"
+        }
+      },
+      "partner": {
+        "none": "No partner",
+        "loading": "Loading...",
+        "not_found": "Partner not found",
+        "view_tooltip": "View partner {name}"
+      },
+      "featured": {
+        "short": "Featured",
+        "full": "Featured"
+      },
+      "details": {
+        "show": "Show details",
+        "hide": "Hide details"
+      },
+      "edit": {
+        "sections": {
+          "general": "General Information",
+          "pricing": "Pricing & Configuration",
+          "images": "Images",
+          "advanced_settings": "Advanced Settings",
+          "status_visibility": "Status & Visibility",
+          "commercial": "Commercial Information",
+          "logistics": "Logistics & Shipping",
+          "categorization": "Categorization & Tags",
+          "lifecycle": "Lifecycle",
+          "seo": "SEO & Referencing",
+          "product_details": "Product Details"
+        },
+        "fields": {
+          "name": "Product Name",
+          "slug": "Slug",
+          "short_description": "Short Description",
+          "description": "Description",
+          "price_points": "Price in Points",
+          "stock_quantity": "Stock Quantity",
+          "min_tier": "Minimum Tier",
+          "fulfillment_method": "Fulfillment Method",
+          "is_active": "Product Active",
+          "featured": "Featured Product",
+          "is_hero_product": "Hero Product",
+          "price_eur_equivalent": "EUR Equivalent Price",
+          "weight_grams": "Weight (grams)",
+          "origin_country": "Origin Country",
+          "partner_source": "Partner Source",
+          "category_id": "Main Category",
+          "secondary_category_id": "Secondary Category",
+          "tags": "Tags",
+          "tags_description": "Separated by commas",
+          "launch_date": "Launch Date",
+          "discontinue_date": "Discontinue Date",
+          "seo_title": "SEO Title",
+          "seo_title_description": "Maximum 60 characters",
+          "seo_description": "SEO Description",
+          "seo_description_description": "Maximum 160 characters",
+          "allergens": "Allergens",
+          "allergens_description": "Separated by commas",
+          "certifications": "Certifications",
+          "certifications_description": "Organic, fair trade, etc. Separated by commas"
+        },
+        "placeholders": {
+          "name": "Product name",
+          "slug": "product-slug",
+          "short_description": "Short product description...",
+          "description": "Detailed product description...",
+          "min_tier": "Select a tier",
+          "fulfillment_method": "Select a method"
+        },
+        "blur_system": {
+          "title": "🚀 Scalable DB Blur System",
+          "images": "Images",
+          "with_blur": "With blur",
+          "missing": "Missing",
+          "coverage": "Coverage",
+          "loading": "Loading blur hashes from DB..."
+        },
+        "images": {
+          "add": "Add images"
+        },
+        "fulfillment": {
+          "dropship": "Dropshipping",
+          "stock": "In Stock",
+          "ondemand": "On Demand"
+        },
+        "tiers": {
+          "all": "All levels",
+          "explorateur": "Explorer",
+          "protecteur": "Protector",
+          "ambassadeur": "Ambassador"
+        },
+        "status": {
+          "active": "Active",
+          "active_description": "The product is visible to users",
+          "featured": "Featured",
+          "featured_description": "Priority display in lists",
+          "hero": "Hero Product",
+          "hero_description": "Special highlight on homepage"
+        },
+        "toast": {
+          "error": {
+            "title": "Save Error",
+            "description": "An unknown error occurred while saving."
+          },
+          "success": {
+            "title": "Product Updated",
+            "description": "Changes have been saved successfully."
+          }
+        },
+        "errors": {
+          "missing_id": {
+            "title": "Missing Product ID",
+            "description": "The product identifier is invalid or missing in the URL."
+          },
+          "not_found": {
+            "title": "Product Not Found",
+            "description": "The requested product does not exist or has been deleted."
+          },
+          "loading": {
+            "title": "Loading Error",
+            "description": "An error occurred while loading the product."
+          }
+        },
+        "loading": {
+          "title": "Loading Product",
+          "description": "Please wait while loading data..."
+        },
+        "subtitle": "Product",
+        "no_slug": "No slug"
+      }
+    },
+    "projects": {
+      "title": "Project Management",
+      "new_project": "New Project",
+      "project_list": "Project List",
+      "map_view": "Map View",
+      "name": "Project Name",
+      "location": "Location",
+      "status": "Status",
+      "investment_goal": "Investment Goal"
+    },
+    "partners": {
+      "title": "Partner Management",
+      "description": "Partner management"
+    },
+    "orders": {
+      "title": "Order Management",
+      "description": "Order tracking"
+    },
+    "sidebar": {
+      "dashboard": {
+        "label": "Dashboard",
+        "description": "Overview and statistics"
+      },
+      "management": {
+        "label": "Management"
+      },
+      "logout": "Logout",
+      "close_menu": "Close navigation menu",
+      "main_navigation": "Main navigation",
+      "mobile_navigation_menu": "Mobile navigation menu"
+    },
+    "subscriptions": {
+      "title": "Subscription Management",
+      "new_subscription": "New Subscription",
+      "subscription_list": "Subscription List",
+      "user": "User",
+      "plan": "Plan",
+      "status": "Status",
+      "start_date": "Start Date",
+      "end_date": "End Date"
+    },
+    "users": {
+      "title": "User Management",
+      "description": "Manage user accounts, their levels and KYC status.",
+      "new_user": "New User",
+      "user_list": "User List",
+      "search_placeholder": "Search by name or email...",
+      "empty_state": {
+        "title": "No users",
+        "description": "No results for these filters."
+      }
+    }
+  },
+  "ui": {
+    "view_modes": {
+      "grid": "Grid",
+      "list": "List",
+      "map": "Map"
+    }
+  },
+  "metadata": {
+    "title": "Make the CHANGE - Ecological Platform",
+    "description": "Invest in ecological projects and discover sustainable products"
+  },
+  "footer": {
+    "tagline": "Invest in biodiversity, reap tangible rewards.",
+    "quick_links": "Quick links",
+    "projects": "Projects",
+    "products": "Products",
+    "about": "About",
+    "how_it_works": "How it works",
+    "support": "Support",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact_us": "Contact us",
+    "rights_reserved": "All rights reserved.",
+    "leaderboard": "Leaderboard",
+    "community": "Community",
+    "community_trending": "Community trends",
+    "community_guilds": "Guilds",
+    "community_hashtags": "Hashtags",
+    "community_publish": "Publish",
+    "account_shopping": "Account & shopping",
+    "blog": "Blog",
+    "biodex": "BioDex",
+    "challenges": "Challenges",
+    "address": "Brussels, Belgium",
+    "brand_guidelines": "Brand guidelines",
+    "menu": "Menu",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "cart": "Cart",
+    "checkout": "Checkout",
+    "login": "Login",
+    "register": "Register",
+    "follow_us": "Follow us"
+  },
+  "home": {
+    "hero": {
+      "title": "Invest in biodiversity",
+      "subtitle": "Support concrete ecological projects and exchange your points for sustainable products",
+      "cta_primary": "Discover projects",
+      "cta_secondary": "How it works",
+      "badge": "Impact Investment 2.0"
+    },
+    "stats": {
+      "projects": "Projects",
+      "members": "Members",
+      "global_impact": "Global Impact"
+    },
+    "universe": {
+      "title": "Explore the Universe",
+      "description": "A holistic approach to transform your environmental impact.",
+      "cards": {
+        "projects": {
+          "badge": "Direct Impact",
+          "title": "Living Projects",
+          "description": "Reforestation, habitat restoration and wild biodiversity protection.",
+          "cta": "Discover projects"
+        },
+        "products": {
+          "badge": "Eco-friendly",
+          "title": "Ethical Shop",
+          "description": "Consume better with our artisanal products.",
+          "cta": "Browse shop"
+        },
+        "community": {
+          "title": "Community",
+          "description": "Join thousands of committed members for a sustainable future.",
+          "cta": "Learn more"
+        }
+      }
+    },
+    "features": {
+      "title": "Why Make the CHANGE?",
+      "explore": "Explore",
+      "invest": {
+        "title": "Invest",
+        "description": "Support verified biodiversity projects and track your impact in real-time."
+      },
+      "earn": {
+        "title": "Earn points",
+        "description": "Each investment earns you bonus points based on your engagement level."
+      },
+      "redeem": {
+        "title": "Redeem",
+        "description": "Use your points to get sustainable products from our partners."
+      }
+    },
+    "stats_section": {
+      "title": "Global Impact",
+      "active_projects": "Active Projects",
+      "engaged_members": "Engaged Members",
+      "ethical_products": "Ethical Products",
+      "points_generated": "Points Generated"
+    },
+    "blog_section": {
+      "title": "Latest News",
+      "view_all": "View all articles"
+    },
+    "featured_projects": "Featured projects",
+    "view_all_projects": "View all projects",
+    "project_card": {
+      "active": "Active",
+      "funded": "funded"
+    },
+    "featured_products": "Popular products",
+    "view_all_products": "View all products",
+    "partners": {
+      "title": "Our Partners",
+      "description": "We collaborate with the best partners to offer you innovative and sustainable solutions"
+    },
+    "empty": {
+      "featured_projects": {
+        "title": "No featured projects yet",
+        "description": "Our curated highlights are coming soon. Explore all available projects right now.",
+        "cta": "Discover projects"
+      },
+      "featured_products": {
+        "title": "No featured products yet",
+        "description": "Popular picks will appear here soon. Browse the full catalog in the meantime.",
+        "cta": "Browse shop"
+      },
+      "blog": {
+        "title": "No published articles yet",
+        "description": "Fresh content is on the way. Check back on the blog very soon.",
+        "cta": "View the blog"
+      },
+      "partners": {
+        "title": "Become our first partner",
+        "description": "We are opening our partner network. Contact us to join Make the Change.",
+        "cta_primary": "Become a partner",
+        "cta_secondary": "Partner space"
+      }
+    },
+    "cta": {
+      "title": "Ready to make a difference?",
+      "description": "Join our community of responsible investors and contribute to biodiversity preservation.",
+      "button": "Create my account",
+      "stats": {
+        "engagement": "Total Engagement",
+        "transparency": "100% Transparency",
+        "community": "Active Community"
+      }
+    },
+    "steps": {
+      "choose": {
+        "title": "Choose a project",
+        "description": "Browse our catalog of verified projects and select the ones you care about.",
+        "badges": {
+          "verified_catalog": "Verified catalog",
+          "advanced_filters": "Advanced filters"
+        }
+      },
+      "invest": {
+        "title": "Invest",
+        "description": "Support projects with one-time investments or a monthly subscription.",
+        "features": {
+          "payment_secure": "100% secure payment",
+          "total_transparency": "Full transaction transparency",
+          "measurable_impact": "Measurable impact from €1"
+        }
+      },
+      "enjoy": {
+        "title": "Enjoy",
+        "description": "Track your investment impact and exchange your points for products.",
+        "metrics": {
+          "points": "Points",
+          "rewards": "Rewards",
+          "badges": "Badges",
+          "impact": "Impact"
+        }
+      },
+      "impact": {
+        "title": "Make an Impact",
+        "description": "Track your contribution in real-time and share your achievements with your community.",
+        "features": {
+          "daily_tracking": "Daily tracking",
+          "reports": "Impact reports",
+          "certificates": "Blockchain certificates"
+        }
+      }
+    }
+  },
+  "about": {
+    "title": "About Make the CHANGE",
+    "intro": "Make the CHANGE is an innovative platform that connects engaged citizens with concrete biodiversity projects.",
+    "mission": {
+      "title": "Our mission",
+      "description": "Democratize biodiversity investment by making it accessible, transparent and rewarding.",
+      "heading": {
+        "line1": "Democratize",
+        "highlight": "environmental impact."
+      },
+      "metrics": {
+        "transparency": "Transparent",
+        "active_projects": "Active Projects"
+      },
+      "image_alt": "Biodiversity project",
+      "community": {
+        "title": "Community",
+        "description": "Committed to tomorrow"
+      }
+    },
+    "values": {
+      "title": "Our values",
+      "transparency": {
+        "title": "Transparency",
+        "description": "Real-time tracking of your investment impact.",
+        "verified_label": "Blockchain Verified"
+      },
+      "impact": {
+        "title": "Impact",
+        "description": "Concrete projects with measurable results.",
+        "metric_label": "Efficiency gain"
+      },
+      "community": {
+        "title": "Community",
+        "description": "An engaged community for biodiversity."
+      },
+      "section_badge": "Our pillars",
+      "section_heading": {
+        "line1": "Values rooted in",
+        "highlight": "concrete action."
+      },
+      "section_description": "We do more than promises. Every platform feature is built to maximize real, measurable impact.",
+      "innovation": {
+        "title": "Innovation",
+        "description": "Tech for Good: AI, satellite, and big data serving nature.",
+        "badges": {
+          "ai": "AI",
+          "iot": "IoT"
+        }
+      }
+    },
+    "hero": {
+      "overline": "THE COLLECTIVE",
+      "title": "Digital in service of life.",
+      "subtitle": "Make the Change is more than an app. It's a citizen collective that turns digital actions into concrete acts for living nature. Reclaim your part in the change.",
+      "imageAlt": "Dark misty forest",
+      "badge": "Our Story",
+      "cards": {
+        "global": {
+          "title": "Global",
+          "subtitle": "Impact"
+        },
+        "nature": "Nature",
+        "social": "Social"
+      }
+    },
+    "genesis": {
+      "title": "From a student thesis to a global ecosystem.",
+      "paragraph1": "More than 5 years ago, the idea of Make the Change was born on school benches. The conviction was simple: protecting living nature generates guilt, when it should generate motivation.",
+      "paragraph2": "After years of research, unfinished prototypes and travels to understand field realities (from Belgium to Madagascar), one truth became clear.",
+      "paragraph3": "To save biodiversity, we had to use the codes of our generation: play, technology and transparency."
+    },
+    "model": {
+      "overline": "A VIRTUOUS CIRCLE, FROM DIGITAL TO REAL",
+      "gamification": {
+        "title": "Play to learn.",
+        "description": "Taking action for the planet should no longer be a chore. We use gamification to turn your daily efforts into an exciting adventure."
+      },
+      "circular": {
+        "title": "Support the land, support its guardians.",
+        "description": "Your digital engagement directly supports on-the-ground biodiversity projects. In return, these restored lands create local wealth (such as honey or crafts). These products are returned to us, and we offer them to you in exchange for your impact credits. The loop is closed."
+      },
+      "transparency": {
+        "title": "Traceable impact.",
+        "description": "Transparency over promises: documented projects, identified partners and educational impact. No greenwashing — you know exactly which olive tree, which hive or which species you helped support today."
+      }
+    },
+    "field_proof": {
+      "title": "Already connected to the field",
+      "description": "For several years, the collective has already been working with producers, beekeepers, associations and local actors between Belgium, Madagascar and other territories committed to living nature.",
+      "projects": {
+        "apiculture": "Beekeeping in Madagascar",
+        "corals": "Coral restoration",
+        "olives": "Centenary olive trees",
+        "partners": "Verified local partners"
+      }
+    },
+    "timeline": {
+      "overline": "OUR STORY",
+      "title": "The long game",
+      "events": {
+        "y2019": "Student idea",
+        "y2021": "First prototypes",
+        "y2023": "Madagascar fieldwork",
+        "y2025": "V1 public launch",
+        "y2026": "European collective"
+      }
+    },
+    "team": {
+      "title": "Those who watch over the collective.",
+      "subtitle": "Two faces, one conviction: make action for biodiversity desirable.",
+      "gregory": {
+        "name": "Grégory Steisel",
+        "badge": "Leadership",
+        "role": "INITIATOR & VISIONARY",
+        "quote": "We want to create a world where protecting nature is no longer a constraint, but a game where everyone wins: living nature, local producers, and you.",
+        "linkedinUrl": "https://www.linkedin.com/in/steisel/",
+        "linkedinLabel": "Grégory Steisel on LinkedIn",
+        "bio": "A passionate entrepreneur, Gregory has spent the last decade building bridges between technological innovation and sustainable impact. His vision: create an ecosystem where every individual action drives concrete biodiversity restoration worldwide."
+      },
+      "bartosz": {
+        "name": "Bartosz Krynski",
+        "badge": "Technology",
+        "role": "ARCHITECT & BUILDER",
+        "quote": "An idea only survives if you give it a body. My role is to forge the engine of this collective, and to create the shortest technological bridge between your phone and nature.",
+        "linkedinUrl": "https://www.linkedin.com/in/bartosz-krynski/",
+        "linkedinLabel": "Bartosz Krynski on LinkedIn",
+        "bio": "An architect of the invisible, Bartosz turns blockchain complexity into a seamless, secure user experience. He ensures every line of code serves the mission: protecting the integrity and impact of every investment."
+      }
+    },
+    "letter": {
+      "body": "Our ambition: to make Make the Change one of the largest citizen collectives in Europe dedicated to living nature. An ecosystem where every swipe on a screen plants a seed, where every challenge completed restores a habitat, and where collective action becomes second nature. The collective only awaits you.",
+      "signature": "— The founders, Grégory & Bartosz"
+    },
+    "cta": {
+      "label": "Back to my Impact",
+      "badge": "Join the movement",
+      "title": {
+        "line1": "Together, let us protect",
+        "line2": "our legacy."
+      },
+      "description": "Every action matters. Turn your commitment into real, measurable biodiversity impact.",
+      "primary": "Get started",
+      "secondary": "View projects",
+      "not_connected": "Join the collective",
+      "no_faction": "Choose my faction",
+      "no_subscription": "Discover subscriptions",
+      "ready": "Access challenges"
+    }
+  },
+  "how_it_works": {
+    "title": "How it works",
+    "subtitle": "Three simple steps to contribute to biodiversity",
+    "steps": {
+      "choose": {
+        "title": "1. Choose a project",
+        "description": "Browse our catalog of verified projects and select the ones you care about.",
+        "badges": {
+          "verified_catalog": "Verified catalog",
+          "advanced_filters": "Advanced filters"
+        }
+      },
+      "invest": {
+        "title": "2. Invest",
+        "description": "Support projects with one-time investments or a monthly subscription.",
+        "features": {
+          "payment_secure": "100% secure payment",
+          "total_transparency": "Full transaction transparency",
+          "measurable_impact": "Measurable impact from €1"
+        }
+      },
+      "enjoy": {
+        "title": "3. Enjoy",
+        "description": "Track your investment impact and exchange your points for products.",
+        "metrics": {
+          "points": "Points",
+          "rewards": "Rewards",
+          "badges": "Badges",
+          "impact": "Impact"
+        }
+      }
+    },
+    "tiers": {
+      "title": "Our plans",
+      "explorer": {
+        "title": "Explorer",
+        "price": "Free",
+        "description": "Discover the platform without commitment",
+        "features": {
+          "access_projects": "Access to all projects",
+          "realtime_tracking": "Real-time impact tracking",
+          "monthly_newsletter": "Exclusive monthly newsletter"
+        },
+        "cta": "Start the journey"
+      },
+      "protector": {
+        "title": "Protector",
+        "price": "From €50",
+        "description": "One-time investments with bonus",
+        "badge": "Most popular",
+        "features": {
+          "all_explorer": "Everything in Explorer",
+          "points_bonus": "Points bonus (30-50%)",
+          "investment_certificate": "Official investment certificate",
+          "priority_access": "Priority project access"
+        },
+        "cta": "Become a Protector"
+      },
+      "ambassador": {
+        "title": "Ambassador",
+        "price": "From €18/month",
+        "description": "Premium subscription with exclusive benefits",
+        "features": {
+          "all_protector": "Everything in Protector",
+          "monthly_points": "Automatic monthly points",
+          "events": "Exclusive events & meetups",
+          "vip_support": "Priority VIP support"
+        },
+        "cta": "Join the elite"
+      },
+      "per_month": "/month"
+    },
+    "interactive_badge": "Interactive guide",
+    "cta": {
+      "title_prefix": "Ready to make",
+      "title_highlight": "the change?",
+      "description": "Join a community of thousands of investors already turning their savings into real impact.",
+      "primary": "Create my account",
+      "secondary": "View projects"
+    },
+    "trust": {
+      "secure": "Secure",
+      "support": "Support",
+      "entry_fee": "Entry fee"
+    }
+  },
+  "projects": {
+    "title": "Our projects",
+    "subtitle": "Discover and support verified biodiversity projects",
+    "filter": {
+      "all": "All",
+      "active": "Active",
+      "completed": "Completed",
+      "search_placeholder": "Search a project...",
+      "reset_filters": "Reset filters",
+      "empty_description": "Try adjusting your filters or come back later to discover new projects.",
+      "featured": "Featured",
+      "status": {
+        "active": "Active",
+        "completed": "Completed",
+        "all": "All"
+      },
+      "location": {
+        "unspecified": "Location unspecified"
+      },
+      "progress": {
+        "label": "Progress",
+        "collected": "collected",
+        "goal": "Goal"
+      },
+      "cta": "View project"
+    },
+    "card": {
+      "funded": "funded",
+      "goal": "Goal",
+      "view_details": "View details"
+    },
+    "detail": {
+      "about": "About the project",
+      "impact": "Impact",
+      "updates": "Updates",
+      "invest_now": "Invest now",
+      "funding_closed": "Funding closed",
+      "share": "Share",
+      "partner_label_contribution": "Field partner",
+      "partner_label_support": "Partner producer",
+      "funding_title_contribution": "Contribution goal",
+      "funding_title_support": "Support goal",
+      "funding_subtext_contribution": "Restoration, field monitoring and equipment. Fees are clearly shown before payment.",
+      "funding_subtext_support": "Equipment, field monitoring, supply chain development and partner product valorisation.",
+      "context_biodiversity": "Biodiversity project",
+      "context_beehive": "Beekeepers supported",
+      "context_marine": "Marine restoration",
+      "context_orchard": "Producers supported",
+      "context_other": "Local supply chain",
+      "proof_monitoring": "Field monitoring",
+      "proof_biodex": "BioDex trace included",
+      "proof_credits": "Impact Credits included",
+      "cta_contribute": "Contribute to this project",
+      "cta_support": "Support this project",
+      "support_finances": "Your support funds",
+      "cta_details": "See full project",
+      "similar_ocean": "Other ocean-related projects",
+      "similar_land": "Other living land projects",
+      "similar_pollinators": "Other pollinator-related projects"
+    },
+    "empty": "No projects found",
+    "detail_page": {
+      "back_to_list": "Back to projects list",
+      "cover": {
+        "status_active": "Funding in progress",
+        "status_closed": "Closed",
+        "launched_on": "Launched on {date}"
+      },
+      "main": {
+        "story_title": "Project story",
+        "gallery_title": "Photo gallery",
+        "gallery_image_alt": "{name} - Image {index}",
+        "impact_title": "Expected impact",
+        "ecological": {
+          "title": "Ecological",
+          "description": "Transition toward sustainable organic agriculture"
+        },
+        "local": {
+          "title": "Local",
+          "description": "Support for local economies and short supply chains"
+        },
+        "durable": {
+          "title": "Sustainable",
+          "description": "Long-term economic viability for the producer"
+        }
+      },
+      "sidebar": {
+        "status_closed": "Closed",
+        "collected": "Collected",
+        "risk_prefix": "Investment involves risk.",
+        "risk_learn_more": "Learn more",
+        "investors": "Investors",
+        "days_remaining": "Days remaining",
+        "share_project": "Share project",
+        "project_owner": "Project owner",
+        "verified": "Verified",
+        "visit_website": "Visit website"
+      }
+    },
+    "support_page": {
+      "back_to_project": "Back to project",
+      "title": "Support this project",
+      "supporting": "You are supporting {project}",
+      "steps": {
+        "invest": "Support",
+        "payment": "Payment",
+        "confirm": "Confirm"
+      },
+      "amount_label": "How much would you like to contribute?",
+      "custom_amount_placeholder": "Custom amount (min. €10)",
+      "impact_title": "Estimated impact",
+      "impact_description": "~{trees} trees planted or protected",
+      "goal_label": "Project goal",
+      "contribution_add": "Your contribution will add +{percent}% to the goal",
+      "secure_payment": "100% secure payment",
+      "verified_project": "Verified project",
+      "processing": "Processing...",
+      "confirm": "Confirm",
+      "confirm_with_amount": "Confirm {amount}",
+      "legal_prefix": "By confirming, you accept our",
+      "legal_terms": "General Support Terms",
+      "legal_suffix": "Your support is final."
+    }
+  },
+  "products": {
+    "title": "Partner Benefits",
+    "subtitle": "Use your Impact Credits to support products from our local producers",
+    "search_placeholder": "Search products...",
+    "featured": "Featured",
+    "product_list": "products",
+    "view": {
+      "grid": "Grid",
+      "list": "List"
+    },
+    "filters": {
+      "title": "Filters",
+      "active_filters": "Active filters",
+      "search_label": "Search",
+      "category_label": "Category",
+      "producer_label": "Producer",
+      "tag_label": "Tag",
+      "sort_label": "Sort",
+      "all_categories": "All categories",
+      "all_producers": "All producers",
+      "all_tags": "All tags",
+      "sort_by": "Sort by",
+      "clear_filters": "Clear filters",
+      "clear_all": "Clear all"
+    },
+    "sort": {
+      "featured": "Featured",
+      "name_asc": "Name (A-Z)",
+      "name_desc": "Name (Z-A)",
+      "price_asc": "Price (Low to High)",
+      "price_desc": "Price (High to Low)"
+    },
+    "empty_state": {
+      "title": "No products found",
+      "description": "Try adjusting your filters or search terms"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page",
+      "of": "of"
+    },
+    "card": {
+      "points": "points",
+      "add_to_cart": "Add to cart",
+      "in_stock": "In stock",
+      "out_of_stock": "Out of stock",
+      "best_seller": "Best Seller",
+      "low_stock": "Low Stock",
+      "sold_out": "Sold Out",
+      "adding": "Adding...",
+      "added_message": "Added to cart",
+      "view_action": "View",
+      "wishlist_action": "Add to wishlist",
+      "default_name": "Product",
+      "default_description": "Product description"
+    },
+    "detail": {
+      "description": "Description",
+      "producer": "Producer",
+      "certifications": "Certifications",
+      "exchange": "Exchange"
+    },
+    "detail_page": {
+      "stock_available": "{count} available",
+      "authentic_badge": "Authentic product",
+      "hero_product_badge": "Hero Product",
+      "or_points": "or {points} pts",
+      "share": "Share",
+      "share_success": "Link copied to clipboard!",
+      "share_error": "Could not copy link",
+      "add_to_favorites": "Add to favorites",
+      "remove_from_favorites": "Remove from favorites",
+      "added_to_favorites": "Added to favorites",
+      "added_to_favorites_desc": "{name} was added to your favorites.",
+      "removed_from_favorites": "Removed from favorites",
+      "removed_from_favorites_desc": "{name} was removed from your favorites.",
+      "visit_website": "Visit website",
+      "back_to_products": "Back to shop",
+      "cta": {
+        "badge": "Sustainable impact",
+        "title_line1": "Support",
+        "title_line2": "local producers.",
+        "description": "Every purchase is a vote for a more sustainable and fair future.",
+        "primary": "Discover more products",
+        "secondary": "Learn more"
+      }
+    }
+  },
+  "checkout": {
+    "title": "Checkout",
+    "hero": {
+      "badge": "Secure checkout",
+      "description": "Complete your order in 3 steps. {count} item(s) ready to confirm.",
+      "security_note": "Protected transactions with real-time server validation.",
+      "shipping_note": "Fast delivery with no extra fees."
+    },
+    "steps": {
+      "cart": "Cart",
+      "address": "Address",
+      "confirm": "Confirm",
+      "hints": {
+        "cart": "Review your items and quantities",
+        "address": "Add your shipping details",
+        "confirm": "Choose your payment method"
+      },
+      "step_indicator": "Step {current}/{total}"
+    },
+    "validation": {
+      "first_name_required": "First name required",
+      "last_name_required": "Last name required",
+      "address_required": "Address required",
+      "city_required": "City required",
+      "postal_code_required": "Postal code required",
+      "country_required": "Country required"
+    },
+    "empty": {
+      "title": "Your cart is empty",
+      "description": "Add products before checking out.",
+      "cta": "Browse shop"
+    },
+    "header": {
+      "items_count": "{count} item(s)",
+      "back": "Back",
+      "edit": "Edit"
+    },
+    "errors": {
+      "stale_cart": {
+        "title": "Update required",
+        "description": "Some items in your cart have outdated prices. Please clear your cart and add items again to pay in euros.",
+        "action": "Clear cart and return to shop"
+      },
+      "insufficient_points_server": "Your balance was checked server-side and is insufficient to confirm this order.",
+      "insufficient_points": "Insufficient points to confirm this order.",
+      "generic": "An error occurred. Please try again."
+    },
+    "actions": {
+      "earn_points": "Earn points",
+      "view_balance": "View balance",
+      "continue": "Continue",
+      "confirm_points": "Confirm (Points)",
+      "pay_simulation": "Pay (Simulation)"
+    },
+    "summary": {
+      "title": "Summary",
+      "other_items": "+{count} other item(s)",
+      "total": "Total",
+      "total_order": "Order Total",
+      "items_label": "{count} item(s)",
+      "shipping": "Shipping",
+      "shipping_free": "Free",
+      "payment_method": "Payment method",
+      "saved_address": "Shipping address",
+      "no_address": "No address provided",
+      "points_method": "Points payment",
+      "card_method": "Card (simulation)",
+      "sticky_note": "You can still update details before final confirmation."
+    },
+    "address": {
+      "title": "Shipping Address",
+      "subtitle": "Enter a complete address to speed up order processing.",
+      "preview": "Address preview",
+      "labels": {
+        "first_name": "First Name",
+        "last_name": "Last Name",
+        "street": "Address",
+        "city": "City",
+        "postal_code": "Postal Code",
+        "country": "Country"
+      }
+    },
+    "payment": {
+      "title": "Payment Method",
+      "points": "My Points",
+      "balance": "Balance: {amount} pts",
+      "card": "Credit Card",
+      "simulation": "Simulation (Euros)",
+      "selected": "Selected",
+      "points_help": "Instant payment from your current balance.",
+      "card_help": "Euro payment simulation (test mode).",
+      "preview_title": "Final review",
+      "confirmation_title": "Confirmation",
+      "current_balance": "Current balance",
+      "after_purchase": "After purchase",
+      "total_to_pay": "Total to pay",
+      "simulated_notice": "No real charge will be applied."
+    },
+    "footer": {
+      "no_hidden_fees": "No hidden fees.",
+      "status": {
+        "ok": "OK",
+        "insufficient": "Insufficient",
+        "update_required": "Update needed"
+      }
+    },
+    "success": {
+      "badge": "Order completed",
+      "title": "Order confirmed",
+      "subtitle": "Thanks for your purchase. Reference #{orderId}.",
+      "paid": "Paid",
+      "date": "Date",
+      "total": "Total",
+      "order_summary": "Order details",
+      "fallback_product": "Product",
+      "more_items": "+{count} more item(s)",
+      "actions": {
+        "orders": "View my orders",
+        "continue": "Continue shopping"
+      }
+    },
+    "cart_page": {
+      "snackbar": {
+        "cleared": "Cart cleared",
+        "item_removed": "Item removed",
+        "undo": "Undo"
+      },
+      "continue_shopping": "Continue shopping",
+      "badge": "Your cart",
+      "hero_title_prefix": "Impact",
+      "hero_title_highlight": "summary.",
+      "clear_cart": "Clear cart",
+      "out_of_stock_alert": "One item is out of stock.",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "free_shipping": "Free",
+      "checkout": "Proceed to checkout",
+      "trust": {
+        "payment_secure": "Secure payment",
+        "impact": "100% Impact"
+      },
+      "instant_delivery": {
+        "title": "Instant delivery",
+        "description": "Your impact credits are added to your account immediately after confirmation."
+      },
+      "mobile_bar": {
+        "next_step": "Next step: add your shipping details.",
+        "empty_state": "Add a product to continue.",
+        "out_of_stock_state": "Remove unavailable items to continue.",
+        "continue_to_address": "Continue to address",
+        "remove_unavailable": "Remove unavailable item",
+        "view_details": "View order details",
+        "hide_details": "Hide order details"
+      },
+      "desktop_columns": {
+        "product": "Product",
+        "quantity": "Quantity",
+        "total": "Total"
+      }
+    }
+  },
+  "auth": {
+    "login": "Login",
+    "email": "Email",
+    "password": "Password",
+    "login_button": "Log in",
+    "forgot_password": "Forgot password?",
+    "invalid_credentials": "Invalid credentials",
+    "register": "Create account",
+    "register_button": "Sign up",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "confirm_password": "Confirm password",
+    "accept_terms": "I accept the terms of service",
+    "already_have_account": "Already have an account?",
+    "no_account": "Don't have an account?",
+    "reset_password": "Reset password",
+    "reset_password_button": "Send link",
+    "reset_password_success": "A reset email has been sent.",
+    "back_to_login": "Back to login",
+    "email_placeholder": "your@email.com",
+    "login_subtitle": "Great to see you again! Access your impact.",
+    "register_subtitle": "Join the movement for a sustainable future.",
+    "register_success_title": "Registration successful!",
+    "register_success_email_sent": "A confirmation email has been sent to",
+    "register_success_instruction": "Click the link in the email to activate your account and start your journey.",
+    "open_provider": "Open {provider}",
+    "open_mailbox": "Open my mailbox",
+    "first_name_placeholder": "John",
+    "last_name_placeholder": "Doe",
+    "passwords_mismatch": "Passwords do not match.",
+    "final_step_title": "Last step",
+    "final_step_description": "By joining Make the CHANGE, you actively contribute to protecting our planet.",
+    "terms_link_label": "terms of use",
+    "continue": "Continue",
+    "previous_step": "Previous step",
+    "forgot_success_title": "Email sent!",
+    "forgot_success_hint": "Check your inbox and follow the instructions to reset your password.",
+    "forgot_help_text": "No worries, we'll help you.",
+    "layout": {
+      "background_alt": "Nature background",
+      "badge": "Certified platform",
+      "title_prefix": "The future of",
+      "title_highlight": "biodiversity",
+      "title_suffix": "is in your hands.",
+      "description": "Turn your savings into concrete impact and join the largest community of committed investors.",
+      "features": {
+        "secure": "Secure and transparent investments",
+        "tracking": "Real-time impact and biodiversity tracking",
+        "rewards": "Exclusive rewards and collectible BioDex"
+      },
+      "user_alt": "User",
+      "quote": {
+        "text": "\"A platform that finally gives meaning to every euro invested.\"",
+        "author": "Marie D. • Protector"
+      },
+      "community_proof": "Impact verified by the community"
+    }
+  },
+  "home_v2": {
+    "hero": {
+      "title": "Do something for nature, and get rewarded with products.",
+      "subtitle": "Support local projects. Your contribution is instantly converted into points to unlock ethical products.",
+      "cta": "Discover projects"
+    },
+    "how_it_works": {
+      "title": "Your impact, rewarded in 3 steps.",
+      "step_1": {
+        "title": "1. Choose a project",
+        "description": "Pick a local cause you care about (forest, ocean, beekeeping...)."
+      },
+      "step_2": {
+        "title": "2. Support & Earn",
+        "description": "Support from €1. Your amount is instantly converted into points on your account (€1 = 1 point).",
+        "check_points": "€1 = 1 point",
+        "check_secure": "Secure payment",
+        "check_verified": "Verified impact"
+      },
+      "step_3": {
+        "title": "3. Treat yourself",
+        "description": "Spend your points in our ethical store. Honey, organic cosmetics, crafts: our way of saying thank you."
+      }
+    },
+    "projects": {
+      "title": "They need you",
+      "view_all": "View all projects",
+      "support_cta": "Support this project",
+      "collected_suffix": "collected",
+      "goal_prefix": "Goal:"
+    },
+    "shop": {
+      "title": "Treat yourself with your points",
+      "view_all": "View the full store",
+      "discover": "Discover",
+      "points_label": "points"
+    },
+    "gamification": {
+      "title": "Ecology finally becomes a collective game.",
+      "description": "Saving biodiversity should not be lonely. Complete your BioDex, keep your streaks, and join a tribe to multiply your impact.",
+      "cta": "Discover the community",
+      "biodex": {
+        "title": "BioDex (Barn Owl)",
+        "subtitle": "Living collection",
+        "description": "Collect the species you help protect."
+      },
+      "streak": {
+        "title": "Streaks",
+        "description": "Stay consistent and earn bonus points."
+      },
+      "tribes": {
+        "title": "Tribes",
+        "description": "Reach shared goals with your tribe."
+      }
+    },
+    "ecosystem": {
+      "title": "They make this journey possible.",
+      "subtitle": "Certified NGOs, local producers and trusted ethical brands."
+    },
+    "faq": {
+      "title": "Full transparency.",
+      "subtitle": "Questions are normal. Here are clear answers.",
+      "items": {
+        "model": {
+          "question": "How can you offer products in exchange for support?",
+          "answer": "It is a virtuous loop. Your financial contribution supports field projects directly. In return, our producers and artisan partners provide products from their harvests. €1 supported = 1 point, with no hidden fees."
+        },
+        "freedom": {
+          "question": "Do I have to commit every month?",
+          "answer": "Not at all. You are fully free. You can support once or set a monthly contribution for regular impact. You can stop anytime in one click."
+        },
+        "impact": {
+          "question": "How can I be sure my action has real impact?",
+          "answer": "In the app, you follow project progress through the activity feed. Your BioDex and tribe statistics update with verified field data."
+        }
+      }
+    },
+    "final_cta": {
+      "title": "Ready to make a difference?",
+      "subtitle": "Join our community of committed citizens and contribute concretely to biodiversity preservation.",
+      "cta": "Discover projects",
+      "microtext": "Free signup in 30 seconds.",
+      "reassurance": {
+        "secure": "100% secure payment",
+        "impact": "Verified and measurable impact",
+        "points": "€1 supported = 1 store point"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "My dashboard",
+    "welcome": "Welcome",
+    "overview": {
+      "title": "Overview",
+      "total_invested": "Total invested",
+      "points_balance": "Points balance",
+      "projects_supported": "Projects supported",
+      "orders_completed": "Orders",
+      "kyc_status": "KYC Status",
+      "levels": {
+        "explorateur": "Explorer",
+        "protecteur": "Protector",
+        "ambassadeur": "Ambassador"
+      },
+      "kyc": {
+        "pending": "Pending",
+        "light": "Light verification",
+        "complete": "Verified",
+        "rejected": "Rejected"
+      }
+    },
+    "recent_activity": "Recent activity",
+    "quick_actions": {
+      "title": "Quick actions",
+      "browse_projects": "Browse projects",
+      "browse_products": "Browse shop",
+      "view_investments": "View my investments"
+    },
+    "settings": {
+      "title": "Preferences & Account",
+      "description": "Manage your account settings",
+      "general": {
+        "language": "Language",
+        "timezone": "Timezone"
+      },
+      "privacy": {
+        "title": "Privacy & Consents",
+        "public_profile": {
+          "label": "Public Profile",
+          "description": "Allows appearing in the leaderboard and having a public profile."
+        },
+        "marketing": {
+          "label": "Marketing Communications",
+          "description": "Receive news about the platform and projects."
+        }
+      },
+      "socials": {
+        "title": "Social Networks",
+        "linkedin": "LinkedIn",
+        "instagram": "Instagram",
+        "twitter": "X (Twitter)"
+      },
+      "save": "Save preferences"
+    }
+  },
+  "profile": {
+    "title": "My profile",
+    "personal_info": "Personal information",
+    "email": "Email",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "phone": "Phone",
+    "address": "Address",
+    "city": "City",
+    "postal_code": "Postal code",
+    "country": "Country",
+    "save_changes": "Save changes",
+    "change_password": "Change password",
+    "current_password": "Current password",
+    "new_password": "New password",
+    "confirm_new_password": "Confirm new password"
+  },
+  "contributions": {
+    "title": "My contributions",
+    "total": "Total contributed",
+    "history": "History",
+    "empty": "You don't have any contributions yet",
+    "start_investing": "Discover projects",
+    "status": {
+      "active": "Active",
+      "completed": "Completed",
+      "pending": "Pending"
+    }
+  },
+  "orders": {
+    "title": "My orders",
+    "history": "Order history",
+    "empty": "You don't have any orders yet",
+    "browse_products": "Browse shop",
+    "status": {
+      "pending": "Pending",
+      "processing": "Processing",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "details": "Order details"
+  },
+  "points": {
+    "title": "My points",
+    "balance": "Current balance",
+    "history": "History",
+    "earned": "Earned",
+    "spent": "Spent",
+    "expiring_soon": "Points expiring soon",
+    "empty": "No points transactions"
+  },
+  "partner": {
+    "products": {
+      "title": "Products"
+    },
+    "projects": {
+      "title": "Projects"
+    },
+    "profile": {
+      "title": "Profile"
+    },
+    "orders": {
+      "title": "Orders"
+    }
+  },
+  "brand_guidelines": {
+    "badge": "Design System",
+    "title": "Make the Change Brand Guidelines",
+    "subtitle": "Official reference to align visual identity, editorial voice, and product execution across touchpoints.",
+    "last_updated": "Last update: February 2026",
+    "nav": {
+      "overview": "Overview",
+      "logo": "Logo",
+      "colors": "Colors",
+      "typography": "Typography",
+      "voice": "Tone of voice",
+      "assets": "Assets"
+    },
+    "metadata": {
+      "overview": {
+        "title": "Overview",
+        "description": "Brand principles, governance, and consistency framework for Make the Change."
+      },
+      "logo": {
+        "title": "Logo",
+        "description": "Logo usage rules, approved variants, and common misuse examples."
+      },
+      "colors": {
+        "title": "Colors",
+        "description": "Brand palette, composition ratios, and mapping to UI CSS tokens."
+      },
+      "typography": {
+        "title": "Typography",
+        "description": "Type scale, reading hierarchy, and UI writing best practices."
+      },
+      "voice": {
+        "title": "Tone of voice",
+        "description": "Editorial principles and microcopy examples for consistent communication."
+      },
+      "assets": {
+        "title": "Assets",
+        "description": "Catalog of available brand files, delivery status, and kit access."
+      }
+    },
+    "overview": {
+      "eyebrow": "Brand foundations",
+      "title": "Build a consistent brand across every touchpoint.",
+      "intro": "This framework applies to product, marketing, support, and partner communications. Every new interface should comply before release.",
+      "pillars": {
+        "trust": {
+          "title": "Trust",
+          "description": "Prefer clear, verifiable communication with transparent framing."
+        },
+        "community": {
+          "title": "Collective impact",
+          "description": "Highlight shared value and the role of the community."
+        },
+        "innovation": {
+          "title": "Useful innovation",
+          "description": "Use technology to simplify outcomes, not to add visual noise."
+        },
+        "authenticity": {
+          "title": "Authenticity",
+          "description": "Prioritize real producers, measurable outcomes, and factual proof."
+        }
+      },
+      "principles_title": "Decision principles",
+      "principles": {
+        "item1": "A page must remain understandable in under 5 seconds.",
+        "item2": "Visual decisions must be justified by a business objective.",
+        "item3": "Always prioritize shared design-system tokens and components.",
+        "item4": "Content must be localized and validated in FR/EN/NL.",
+        "item5": "Any exception to the guide must be documented and approved."
+      },
+      "governance_title": "Governance",
+      "governance": {
+        "item1": "Product + Design approve guideline evolutions.",
+        "item2": "Engineering validates technical compliance before merge.",
+        "item3": "Marketing validates voice consistency for public communication."
+      }
+    },
+    "logo": {
+      "title": "Logo usage rules",
+      "intro": "The Make the Change logo is a primary asset. Follow approved variants, minimum sizes, and clear-space rules.",
+      "main_logo_title": "Primary logo",
+      "main_logo_description": "Use the primary version on standard product and marketing surfaces. It is the default on light backgrounds.",
+      "variations_title": "Approved variants",
+      "variations": {
+        "full": "Full lockup",
+        "icon": "Icon only",
+        "dark": "Dark background version",
+        "light": "Light background version"
+      },
+      "clear_space_title": "Clear space",
+      "clear_space_rule": "Keep minimum free space around the logo equal to the height of the main symbol.",
+      "min_size_title": "Minimum sizes",
+      "min_size_web": "Web: 80 px (full lockup) / 60 px (icon).",
+      "min_size_print": "Print: 20 mm (full lockup) / 15 mm (icon).",
+      "do_title": "Do",
+      "do": {
+        "item1": "Use only approved source files.",
+        "item2": "Maintain strong contrast with the background.",
+        "item3": "Preserve original logo proportions in every format."
+      },
+      "dont_title": "Do not",
+      "dont": {
+        "item1": "Stretch, skew, or rotate the logo.",
+        "item2": "Change logo colors outside the approved palette.",
+        "item3": "Add shadows, outlines, or decorative effects.",
+        "item4": "Place the logo on noisy backgrounds without support."
+      }
+    },
+    "colors": {
+      "title": "Color system",
+      "intro": "The palette is structured to keep readability, visual hierarchy, and brand recognition on desktop and mobile.",
+      "ratio_title": "Recommended 60-30-10 ratio",
+      "ratio_description": "Use neutral tones as the main base, reinforce structure with primary colors, and reserve accents for key actions.",
+      "ratio_neutral": "60% neutrals",
+      "ratio_primary": "30% primary",
+      "ratio_accent": "10% accents",
+      "core_palette_title": "Core brand palette",
+      "core_palette_description": "These tones are the foundation of the identity. Usage notes reflect current product conventions.",
+      "palette": {
+        "emerald": {
+          "name": "Emerald",
+          "role": "Primary action and trust color"
+        },
+        "night": {
+          "name": "Night blue",
+          "role": "Main text and strong structural surfaces"
+        },
+        "amber": {
+          "name": "Amber",
+          "role": "Conversion accent and secondary CTA"
+        },
+        "offwhite": {
+          "name": "Off white",
+          "role": "Main background and breathing space"
+        },
+        "terracotta": {
+          "name": "Terracotta",
+          "role": "Moderate warning and editorial signal"
+        },
+        "sage": {
+          "name": "Sage",
+          "role": "Soft surfaces and informational sections"
+        }
+      },
+      "tokens_title": "Mapping to UI tokens",
+      "tokens_description": "Brand colors are implemented through CSS variables and available themes in the app.",
+      "theme_preview": {
+        "default": "Default theme",
+        "ocean": "Ocean variant",
+        "forest": "Forest variant"
+      }
+    },
+    "typography": {
+      "title": "Typography system",
+      "intro": "Text hierarchy should stay consistent across marketing pages, product screens, and external material.",
+      "scale_title": "Type scale",
+      "scale_description": "Apply this scale to preserve a stable reading rhythm across the entire application.",
+      "weights_title": "Recommended weights",
+      "weights_description": "Limit the number of weights on a single screen. Use Black/Bold for hierarchy and Regular for content.",
+      "best_practices_title": "Best practices",
+      "best_practices": {
+        "item1": "Prefer left alignment for long-form content.",
+        "item2": "Keep comfortable line-height (1.4 to 1.6).",
+        "item3": "Avoid full uppercase blocks outside short labels.",
+        "item4": "Check text contrast in every active theme."
+      },
+      "sample_title": "Composition example",
+      "sample_description": "Sample editorial block aligned with hierarchy and readability rules.",
+      "sample_heading": "Invest in nature with clarity.",
+      "sample_body": "Every message should explain the action, the impact, and the next step. Form serves understanding.",
+      "sample_caption": "Secondary label / contextual information",
+      "table": {
+        "heading_role": "Role",
+        "heading_size": "Size",
+        "heading_usage": "Usage",
+        "rows": {
+          "h1": {
+            "label": "Heading H1",
+            "size": "36-48 px",
+            "usage": "Page titles and hero messages"
+          },
+          "h2": {
+            "label": "Heading H2",
+            "size": "28-32 px",
+            "usage": "Section titles"
+          },
+          "h3": {
+            "label": "Heading H3",
+            "size": "22-24 px",
+            "usage": "Sub-sections and cards"
+          },
+          "body": {
+            "label": "Body",
+            "size": "16 px",
+            "usage": "Primary content and descriptions"
+          },
+          "caption": {
+            "label": "Caption",
+            "size": "14 px",
+            "usage": "Contextual helper text and metadata"
+          }
+        }
+      },
+      "weights_labels": {
+        "regular": "Regular 400",
+        "medium": "Medium 500",
+        "semibold": "Semibold 600",
+        "bold": "Bold 700",
+        "black": "Black 900"
+      }
+    },
+    "voice": {
+      "title": "Tone of voice",
+      "intro": "Make the Change voice is warm, reliable, and action-oriented. Every microcopy should reflect this position.",
+      "pillars_title": "5 editorial pillars",
+      "pillars": {
+        "reassuring": {
+          "title": "Reassuring",
+          "description": "Explain clearly, reduce ambiguity, and avoid vague promises."
+        },
+        "collective": {
+          "title": "Collective",
+          "description": "Emphasize shared contribution and common outcomes."
+        },
+        "innovative": {
+          "title": "Innovative",
+          "description": "Show technology value in plain and concrete language."
+        },
+        "authentic": {
+          "title": "Authentic",
+          "description": "Anchor messages in facts, numbers, and field reality."
+        },
+        "optimistic": {
+          "title": "Optimistic",
+          "description": "Highlight progress and clear positive next steps."
+        }
+      },
+      "microcopy_title": "Microcopy: approved examples",
+      "microcopy_description": "Use these formulations as a reference for CTA, statuses, errors, and onboarding.",
+      "microcopy_do_label": "Do",
+      "microcopy_dont_label": "Avoid",
+      "examples": {
+        "cta": {
+          "label": "Primary CTA",
+          "good": "Support this project now",
+          "bad": "Click here"
+        },
+        "status": {
+          "label": "Status message",
+          "good": "Contribution confirmed, impact is being calculated.",
+          "bad": "OK, done."
+        },
+        "error": {
+          "label": "Error message",
+          "good": "Payment failed. Check your details and try again.",
+          "bad": "Unknown error."
+        },
+        "onboarding": {
+          "label": "Onboarding",
+          "good": "Choose your first project to start your impact journey.",
+          "bad": "Start here."
+        }
+      },
+      "review_title": "Editorial review checklist",
+      "review_items": {
+        "item1": "The message clearly explains the next action.",
+        "item2": "The tone stays positive without hiding real constraints.",
+        "item3": "Vocabulary remains consistent with the biodiversity mission."
+      }
+    },
+    "assets": {
+      "title": "Assets and downloads",
+      "intro": "This section centralizes brand resources for product, marketing, and partner teams.",
+      "catalog_title": "V1 catalog",
+      "catalog_description": "Status indicates operational availability for each resource.",
+      "status_ready": "Available",
+      "status_coming": "Coming soon",
+      "status_internal": "Internal use",
+      "items": {
+        "logo_kit": {
+          "name": "Core logo kit",
+          "usage": "Web, social, print, and product signature usage",
+          "format": "SVG / PNG / PDF"
+        },
+        "social_templates": {
+          "name": "Social media templates",
+          "usage": "Instagram, LinkedIn, and story content",
+          "format": "Figma / PNG"
+        },
+        "presentation": {
+          "name": "Brand presentation deck",
+          "usage": "Partner pitch and commercial documentation",
+          "format": "PDF / PPTX"
+        },
+        "press_photos": {
+          "name": "Press photo library",
+          "usage": "Press, institutional partners, and PR",
+          "format": "High-resolution JPG"
+        }
+      },
+      "download_title": "Downloads",
+      "download_description": "Buttons will be enabled once the final brand kit is approved by Design + Marketing.",
+      "download_primary": "Download full brand kit",
+      "download_secondary": "Download social media assets",
+      "note_title": "Governance note",
+      "note_description": "Any external communication must use the latest version published in this section."
+    },
+    "ui": {
+      "quick_links": "Quick links",
+      "view_guide": "View guide",
+      "groups": {
+        "foundation": "Foundation",
+        "identity": "Identity",
+        "writing": "Writing",
+        "resources": "Resources"
+      },
+      "brand_lockup": "make the change brand",
+      "top_nav": {
+        "downloads": "Downloads",
+        "help": "Help",
+        "about": "About Make the Change",
+        "careers": "Careers"
+      }
+    }
+  },
+  "producers": {
+    "title": "Our Producers",
+    "subtitle": "Discover the committed producers driving measurable impact.",
+    "intro_title": "Our Producers",
+    "intro_description": "Meet the people growing the future with care for soil, biodiversity, and communities.",
+    "discover": "Discover",
+    "no_producers": "No producer found",
+    "no_producers_desc": "Come back soon to discover our partners.",
+    "back_to_producers": "All producers",
+    "about": "About",
+    "gallery": "Gallery",
+    "certifications": "Certifications",
+    "contact": "Contact",
+    "visit_website": "Visit website",
+    "key_figures": "Key figures",
+    "annual_production": "Annual production",
+    "surface": "Surface area",
+    "employees": "Employees",
+    "since": "Since",
+    "default_name": "Producer",
+    "no_description": "No description available.",
+    "details_coming_soon": "Details coming soon",
+    "producer_label": "Committed producer",
+    "no_certifications": "No certification listed yet.",
+    "related_products": "Related products",
+    "related_projects": "Related projects",
+    "location": "Location",
+    "default_product_name": "Product",
+    "default_project_name": "Project",
+    "no_contact_available": "No public contact available at the moment."
+  },
+  "marketing_pages": {
+    "blog_post": {
+      "back_to_blog": "Back to blog",
+      "author_label": "Author",
+      "published_label": "Published on",
+      "all_articles": "All articles",
+      "reading_time": "Reading · {minutes} min",
+      "team_name": "Make the Change team",
+      "published_on": "Published {date}"
+    },
+    "blog_list": {
+      "badge": "Blog & Updates",
+      "title": "Explore the future of positive impact.",
+      "description": "Inspiring stories, expert analysis, and behind-the-scenes context about our impact projects.",
+      "categories": {
+        "all": "All"
+      },
+      "recent_title": "Recent articles",
+      "active_filter": "Active category: {category}",
+      "empty_title": "No article for this filter",
+      "empty_description": "Try another category or come back later."
+    },
+    "biodex": {
+      "meta": {
+        "title": "BioDex - Species catalog",
+        "description": "Explore the species protected by our biodiversity projects."
+      },
+      "badge": "Living encyclopedia",
+      "title": "BioDex",
+      "description": "Explore biodiversity, discover protected species, and understand their role in ecosystems.",
+      "results_count": "{shown} / {total} species",
+      "search_placeholder": "Search for a species or family...",
+      "filters": {
+        "label": "Filters",
+        "all_statuses": "All statuses"
+      },
+      "status": {
+        "NE": "Not evaluated",
+        "DD": "Data deficient",
+        "LC": "Least concern",
+        "NT": "Near threatened",
+        "VU": "Vulnerable",
+        "EN": "Endangered",
+        "CR": "Critically endangered",
+        "EW": "Extinct in the wild",
+        "EX": "Extinct"
+      },
+      "empty_title": "BioDex is still empty",
+      "empty_description": "Species will appear here as soon as projects are documented.",
+      "empty_filtered_title": "No species match your filters",
+      "empty_filtered_description": "Try another search term or conservation filter."
+    },
+    "faq": {
+      "meta": {
+        "title": "FAQ - Make the Change",
+        "description": "Frequently asked questions about Make the Change."
+      },
+      "badge": "Help Center",
+      "title": "Frequently asked questions",
+      "description": "Everything you need to know about Make the Change and your impact.",
+      "search_placeholder": "Search...",
+      "learn_more": "Learn more",
+      "empty_title": "No results found",
+      "empty_description": "Try another keyword or contact support.",
+      "footer_prompt": "Still missing an answer?",
+      "footer_cta": "Contact support",
+      "items": {
+        "points": {
+          "category": "Concept",
+          "question": "How do points work?",
+          "answer": "Each euro invested in a project generates impact points. You can use them in the marketplace or reinvest them."
+        },
+        "tracking": {
+          "category": "Transparency",
+          "question": "Can I track my impact?",
+          "answer": "Yes. You get real-time tracking so you can see the concrete impact of your investments."
+        },
+        "payment": {
+          "category": "Finance",
+          "question": "Which payment methods are available?",
+          "answer": "We currently support cards and bank transfers. The impact wallet will be enabled in an upcoming release."
+        },
+        "profile": {
+          "category": "Account",
+          "question": "What are profile badges for?",
+          "answer": "Badges highlight your engagement milestones. You can make your profile public to share your progress."
+        }
+      }
+    },
+    "contact": {
+      "badge": "Always listening",
+      "hero": {
+        "title_line1": "Let's talk about",
+        "title_highlight": "the future.",
+        "description_line1": "A bold idea? An ambitious project?",
+        "description_line2": "Let's build it together."
+      },
+      "email": {
+        "title_line1": "Send us",
+        "title_line2": "a signal.",
+        "description": "Our team is responsive. Response guaranteed within 24h.",
+        "copy_label": "Copy email address"
+      },
+      "social": {
+        "title": "Social Hub",
+        "description": "Join the conversation and follow our impact in real time.",
+        "twitter": {
+          "label": "Twitter / X",
+          "handle": "@makethechange"
+        },
+        "linkedin": {
+          "label": "LinkedIn",
+          "handle": "Make the Change"
+        },
+        "instagram": {
+          "label": "Instagram",
+          "handle": "@mtc_impact"
+        }
+      },
+      "faq_card": {
+        "title": "FAQ",
+        "description": "Instant answers.",
+        "cta": "Open FAQ"
+      },
+      "office": {
+        "city": "Paris, FR",
+        "label": "HQ & Innovation Lab",
+        "status": "Open",
+        "coordinates": "48.8566 N, 2.3522 E"
+      },
+      "cta": {
+        "title_line1": "Ready to",
+        "title_line2": "change",
+        "title_line3": "the world?",
+        "description": "Join 50,000+ change-makers today.",
+        "primary": "Get started"
+      }
+    },
+    "privacy": {
+      "badge": "Legal & Security",
+      "hero": {
+        "title_line1": "Your trust",
+        "title_highlight": "is our priority.",
+        "description_line1": "We designed Make the CHANGE with privacy at the core of the experience.",
+        "description_line2": "Full transparency, zero compromise."
+      },
+      "cards": {
+        "minimal_collection": {
+          "title": "Minimal collection",
+          "description": "We only collect data strictly required for your account, orders, and impact tracking."
+        },
+        "data_ownership": {
+          "title": "Your data belongs to you.",
+          "description": "We never sell your data.",
+          "guarantee": "100% guaranteed"
+        },
+        "security": {
+          "title": "Enhanced security",
+          "description": "Sensitive information is never exposed publicly and remains protected with encryption."
+        },
+        "contact": {
+          "title": "Any questions?",
+          "description": "Our DPO team is here to help.",
+          "cta": "Contact us"
+        }
+      }
+    },
+    "terms": {
+      "badge": "Legal",
+      "hero": {
+        "title_line1": "Terms",
+        "title_highlight": "of use",
+        "description": "Transparency is central to our mission. Here are the rules that govern the platform."
+      },
+      "sections": {
+        "acceptance": {
+          "title": "Terms acceptance",
+          "body": "By using <strong>Make the CHANGE</strong>, you join a committed community and fully accept these terms of use."
+        },
+        "evolution": {
+          "title": "Platform evolution",
+          "body": "Make the CHANGE is a living project. Content, points, and mechanics can evolve to better serve the mission.",
+          "points": {
+            "item1": "Regular updates to improve the experience",
+            "item2": "Full transparency on major changes"
+          }
+        },
+        "contact": {
+          "title": "Any question?",
+          "body": "Our team is available for any clarification regarding these terms and platform usage.",
+          "cta": "contact@make-the-change.com"
+        }
+      }
+    }
+  },
+  "community": {
+    "actions": {
+      "back_to_feed": "Back to feed",
+      "share": "Share",
+      "cancel": "Cancel",
+      "retry": "Retry",
+      "select": "Select",
+      "change": "Change",
+      "follow": "Follow",
+      "following": "Following"
+    },
+    "sidebar": {
+      "feed": "Feed",
+      "more": "More",
+      "update_post": "Post update",
+      "post_reel": "Post reel",
+      "trending": "Trending",
+      "reels": "Reels",
+      "guilds": "Guilds",
+      "likes": "Likes",
+      "bookmarks": "Bookmarks",
+      "hashtags": "Hashtags",
+      "trending_hashtags": "Trending hashtags"
+    },
+    "mobile_nav_label": "Community mobile navigation",
+    "leaderboard": {
+      "top_contributors": "Top Contributors",
+      "full_leaderboard": "View full leaderboard",
+      "trends_for_you": "Trends for you",
+      "supported_project_popular": "Supported project • Popular",
+      "sample_project_title": "Agroforestry in Senegal",
+      "sample_project_metric": "+450 plantations",
+      "shop_trending": "Shop • Trending",
+      "sample_product_title": "Reusable stainless bottle",
+      "sample_product_metric": "4.9/5 (24 reviews)",
+      "show_more": "Show more",
+      "follow": "Follow",
+      "scope_all": "All",
+      "scope_citizens": "Citizens",
+      "scope_companies": "Companies",
+      "no_contributors": "No contributors yet."
+    },
+    "create_post": {
+      "meta_title": "Community | New post",
+      "heading": "New post",
+      "quote_heading": "Quote repost with your message",
+      "quote_helper": "Add your own context before reposting this post to the community.",
+      "quote_source_label": "Source post",
+      "quote_loading": "Loading source post...",
+      "quote_not_found": "The source post is no longer available.",
+      "placeholder": "Share an update, an idea, or a question with the community...",
+      "publish": "Publish",
+      "publish_quote": "Repost",
+      "publishing": "Publishing...",
+      "success_title": "Post published",
+      "success_description": "Your message is now visible in the community.",
+      "error_title": "Unable to publish",
+      "error_description": "Check your connection and try again.",
+      "suggested_hashtags": "impact,climate,biodiversity,community,action"
+    },
+    "feed": {
+      "placeholder": "What do you want to share with the community?",
+      "image_label": "Image",
+      "empty": "No activity yet.",
+      "empty_following": "You are not following anyone yet.",
+      "login_required_title": "Login required",
+      "login_required_description": "You must be logged in to like a post.",
+      "super_like_success_title": "Great!",
+      "super_like_success_description": "You planted a seed on this post.",
+      "super_like_error_title": "Action unavailable",
+      "super_like_error_default": "You do not have enough seeds (inventory too low)",
+      "write_login_prompt": "Log in to publish, react, and comment in the community."
+    },
+    "thread": {
+      "comments_label": "Comments ({count})",
+      "comment_loading": "Loading comments...",
+      "comment_placeholder": "Write a comment...",
+      "comment_publish": "Publish comment",
+      "comment_sending": "Sending...",
+      "no_comments": "No comments yet.",
+      "login_required_title": "Login required",
+      "login_required_description": "You must be logged in to like a post.",
+      "super_like_success_title": "Great!",
+      "super_like_success_description": "You planted a seed on this post.",
+      "super_like_error_title": "Action unavailable",
+      "super_like_error_default": "You do not have enough seeds",
+      "comment_error_title": "Error",
+      "comment_error_description": "Unable to add the comment. Check your connection.",
+      "you_label": "You",
+      "user_fallback": "User"
+    },
+    "post": {
+      "default_title": "Community post",
+      "share_default_title": "Share this post",
+      "share_prefix": "Share",
+      "share_fallback_title": "Make the Change post",
+      "project_update_badge": "Project update",
+      "quote_badge": "Quote repost",
+      "quote_source_label": "Original post · {name}",
+      "open_original": "Open original",
+      "image_alt": "Post image from {name}",
+      "action_like": "Like this post",
+      "action_bookmark": "Save this post",
+      "action_super_like": "Plant a seed",
+      "action_comment": "Open comments",
+      "action_share": "Share this post",
+      "action_more": "More actions"
+    },
+    "likes": {
+      "meta_title": "Community | My likes",
+      "title": "Posts you liked",
+      "description": "Quickly revisit the posts you reacted to.",
+      "shortcut": "My likes"
+    },
+    "bookmarks": {
+      "meta_title": "Community | Bookmarks",
+      "title": "Saved posts",
+      "description": "Keep important community posts and come back anytime.",
+      "shortcut": "Bookmarks"
+    },
+    "feed_controls": {
+      "sort_best": "Best",
+      "sort_newest": "Newest",
+      "sort_oldest": "Oldest",
+      "tab_for_you": "For you",
+      "tab_following": "Following",
+      "scope_all": "All posts",
+      "scope_my_guilds": "My guilds",
+      "open_hashtags": "Explore hashtags"
+    },
+    "reels": {
+      "meta_title": "Community | Reels",
+      "new_meta_title": "Community | New reel",
+      "title": "Reels",
+      "subtitle": "Short videos from the community",
+      "new_reel": "New reel",
+      "new_reel_help": "Upload a vertical MP4 video and add context.",
+      "video_label": "Video",
+      "video_placeholder": "Select an MP4 video",
+      "video_constraints": "MP4 only · max 60 seconds · max 100MB",
+      "caption_label": "Caption",
+      "caption_placeholder": "Add a caption...",
+      "hashtags_label": "Hashtags (optional)",
+      "hashtags_placeholder": "impact, climate, biodiversity",
+      "publishing": "Publishing...",
+      "publish": "Publish reel",
+      "comments_sheet_description": "Reply without leaving the reel.",
+      "share_sheet_description": "Share this reel across your channels.",
+      "post_first": "Post my first reel",
+      "empty_for_you": "No videos available for now.",
+      "empty_following": "No videos from your following yet.",
+      "validation_error_title": "Invalid video",
+      "validation_default": "Unable to process this video.",
+      "validation_file_required": "Add an MP4 video to continue.",
+      "validation_type": "Only MP4 format is allowed.",
+      "validation_size": "Video exceeds 100MB.",
+      "validation_duration": "Video exceeds 60 seconds.",
+      "create_success_title": "Reel published",
+      "create_success_description": "Your video is now visible in Reels.",
+      "create_error_title": "Publish failed",
+      "create_error_description": "Unable to publish this reel right now.",
+      "video_unavailable": "Video unavailable.",
+      "tap_unmute": "Tap to unmute",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "load_error": "Unable to load reels."
+    },
+    "share": {
+      "title": "Share this post",
+      "description": "Share this post with your network to amplify its impact.",
+      "preview_label": "Share preview",
+      "preview_image_alt": "Shared post preview",
+      "recommended_channels": "Recommended channels",
+      "more_channels": "More channels",
+      "copy_link": "Copy link",
+      "native_share": "Share from your phone",
+      "share_on_x": "Share on X",
+      "share_on_linkedin": "Share on LinkedIn",
+      "share_on_facebook": "Share on Facebook",
+      "share_on_whatsapp": "Share on WhatsApp",
+      "share_on_telegram": "Share on Telegram",
+      "share_on_reddit": "Share on Reddit",
+      "share_via_email": "Share by email",
+      "embed_on_site": "Embed on my site",
+      "quote_repost": "Repost inside MTC",
+      "open_original_post": "Open original post",
+      "embed_help_link": "Embedding help (oEmbed)",
+      "link_unavailable_title": "Link unavailable",
+      "link_unavailable_description": "Cannot copy the link right now.",
+      "link_copied_title": "Link copied",
+      "link_copied_description": "The post link has been copied.",
+      "embed_copied_title": "Embed code copied",
+      "embed_copied_description": "The iframe snippet has been copied to your clipboard.",
+      "link_copy_error_title": "Copy failed",
+      "link_copy_error_description": "Allow clipboard access and try again.",
+      "share_error_title": "Share unavailable",
+      "share_error_description": "Unable to launch this share action right now."
+    },
+    "guilds": {
+      "meta_title": "Community | Guilds",
+      "detail_meta_title": "Guild | {slug}",
+      "title": "Community guilds",
+      "description": "Join a collective, share your progress, and reach common goals.",
+      "members_label": "members",
+      "points_suffix": "pts",
+      "join_and_post": "Join and post",
+      "join": "Join",
+      "leave": "Leave",
+      "open": "Open",
+      "member_badge": "Member",
+      "members_title": "Members",
+      "no_members": "No members yet.",
+      "no_guilds": "No guild available right now.",
+      "no_description": "No description yet.",
+      "membership_loading": "Updating...",
+      "membership_error_title": "Membership update failed",
+      "membership_error_description": "Unable to update your guild membership.",
+      "join_success_title": "Guild joined",
+      "join_success_description": "You joined the guild.",
+      "leave_success_title": "Guild left",
+      "leave_success_description": "You left the guild.",
+      "sample_name_tech": "Tech for Forests",
+      "sample_name_campus": "Campus Biodiversity",
+      "sample_name_family": "Family Green Circle",
+      "sample_goal_tech": "Plant 2,000 trees this quarter",
+      "sample_goal_campus": "Fund 3 agriculture projects",
+      "sample_goal_family": "Reach 100 meaningful comments"
+    },
+    "hashtags": {
+      "meta_title": "Community | Hashtags",
+      "title": "Hashtags",
+      "description": "Explore active hashtags and join conversations tied to real impact.",
+      "search_placeholder": "Search a hashtag...",
+      "total_suffix": "total",
+      "month_suffix": "this month",
+      "open": "Open",
+      "empty": "No hashtag found.",
+      "detail_meta_title": "Hashtag | #{slug}",
+      "detail_description": "Follow activity around #{slug} and support related actions.",
+      "today": "Today",
+      "month": "This month",
+      "year": "This year",
+      "total": "Total",
+      "support_title": "Support this hashtag",
+      "support_description": "Turn this conversation into impact by supporting projects linked to #{slug}.",
+      "support_cta": "Discover projects"
+    },
+    "trending": {
+      "meta_title": "Community | Trending",
+      "title": "Community trends",
+      "description": "Posts generating the most interactions right now.",
+      "post_without_text": "Post without text",
+      "likes_suffix": "likes",
+      "by_prefix": "By",
+      "open": "Open",
+      "no_trending": "No trending posts available right now."
+    }
+  },
+  "menu_page": {
+    "title": "Menu",
+    "user": {
+      "view_profile": "View my profile"
+    },
+    "auth": {
+      "forgot_password": "Forgot password"
+    },
+    "sections": {
+      "account": "My space",
+      "explore": "Explore",
+      "shopping": "Shopping & activity",
+      "partners": "Partners"
+    },
+    "explore": {
+      "blog": "Blog",
+      "contact": "Contact",
+      "faq": "FAQ",
+      "producers": "Producers",
+      "biodex": "BioDex"
+    },
+    "shopping": {
+      "challenges": "Challenges"
+    },
+    "partner_space": "Partner space",
+    "theme": "App theme",
+    "version": "Make the CHANGE v{version}"
+  },
+  "system_pages": {
+    "not_found": {
+      "title": "Page not found",
+      "description": "The page you're looking for doesn't exist or has been moved.",
+      "home": "Home",
+      "explore": "Explore"
+    },
+    "error": {
+      "title": "Something went wrong",
+      "description": "We apologize for the inconvenience. Please try again or return home.",
+      "retry": "Retry",
+      "home": "Home",
+      "error_code": "Error code: {code}"
+    }
+  }
+}

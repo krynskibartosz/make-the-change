@@ -1,0 +1,100 @@
+/* Mobile Support dock; the desktop navigation is independent. */
+@media (width < 48rem) {
+  body[data-mtc-surface="support"] [data-mtc-dock][data-mtc-floating-dock] {
+    --dock-ink: var(--lz-text, #edf2eb);
+    --dock-action: var(--lz-link, #cee7b1);
+    --dock-glass: rgb(31 51 42 / 98%);
+    --dock-highlight: color-mix(in srgb, var(--lz-muted, #b6c8be) 25%, transparent);
+    --dock-ring: color-mix(in srgb, var(--lz-canvas, #131f1a) 78%, transparent);
+    --dock-shadow: 0 12px 30px -10px rgb(5 18 12 / 66%);
+    pointer-events: none;
+    padding: 0 0.75rem max(env(safe-area-inset-bottom), 0.5rem);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  html.light body[data-mtc-surface="support"] [data-mtc-dock][data-mtc-floating-dock] {
+    --dock-ink: var(--mtc-ink, #172a21);
+    --dock-action: var(--mtc-action, #315329);
+    --dock-glass: oklch(1 0 0 / 0.88);
+    --dock-highlight: oklch(1 0 0 / 0.6);
+    --dock-ring: oklch(0.9 0.008 250 / 0.7);
+    --dock-shadow: 0 12px 36px -8px rgb(15 23 42 / 18%), 0 4px 12px -2px rgb(15 23 42 / 6%);
+  }
+
+  body[data-mtc-surface="support"] [data-mtc-floating-dock] nav {
+    pointer-events: auto;
+    margin-inline: auto;
+    width: 100%;
+    max-width: 28rem;
+    height: 4rem;
+    padding: 0.375rem;
+    border: 1px solid var(--dock-highlight);
+    border-radius: 9999px;
+    background: var(--dock-glass);
+    box-shadow: 0 0 0 1px var(--dock-ring), var(--dock-shadow);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  body[data-mtc-surface="support"] [data-mtc-floating-dock] [data-mtc-profile-dock-item] { display: none; }
+
+  body[data-mtc-surface="support"] [data-mtc-floating-dock] ul {
+    height: 100%;
+    gap: 0.25rem;
+  }
+
+  body[data-mtc-surface="support"] [data-mtc-dock][data-mtc-floating-dock] a {
+    min-height: 44px;
+    border-radius: 9999px;
+    padding: 0.25rem;
+    color: var(--dock-ink);
+    transition: background-color 150ms, color 150ms, scale 150ms;
+  }
+
+  html body[data-mtc-surface="support"] [data-mtc-dock][data-mtc-floating-dock] a:is([aria-current="page"], [data-mtc-dock-parent]) {
+    background: color-mix(in srgb, var(--dock-action) 11%, transparent);
+    color: var(--dock-action);
+    font-weight: 600;
+  }
+
+  body[data-mtc-surface="support"] [data-mtc-floating-dock] a:active { scale: 0.95; }
+  body[data-mtc-surface="support"] [data-mtc-floating-dock] a:focus-visible {
+    outline: 2px solid var(--dock-action);
+    outline-offset: -2px;
+  }
+
+  html body[data-mtc-surface="support"] [data-mtc-dock][data-mtc-floating-dock] a > span:first-child,
+  html body[data-mtc-surface="support"] [data-mtc-dock][data-mtc-floating-dock] a[aria-current="page"] > span:first-child {
+    width: auto;
+    height: auto;
+    background: transparent;
+    box-shadow: none;
+    scale: none;
+  }
+
+  html body[data-mtc-surface="support"] [data-mtc-dock][data-mtc-floating-dock] a svg {
+    filter: none;
+    stroke-width: 1.75;
+  }
+
+  html body[data-mtc-surface="support"] [data-mtc-dock][data-mtc-floating-dock] a:is([aria-current="page"], [data-mtc-dock-parent]) svg { filter: none; stroke-width: 2.25; }
+
+  body[data-mtc-surface="support"] [data-mtc-floating-dock] a > span:last-child {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.6875rem;
+    font-weight: inherit;
+    letter-spacing: normal;
+  }
+
+  @media (min-width: 40rem) {
+    body[data-mtc-surface="support"] [data-mtc-floating-dock] a > span:last-child { font-size: 0.75rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body[data-mtc-surface="support"] [data-mtc-dock][data-mtc-floating-dock] a { transition: none; }
+  }
+}

@@ -1,0 +1,113 @@
+import 'server-only'
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
+import { validateTestKey } from './stripe-sandbox-contract'
+
+export const stripeSandboxCookie = '__Host-lisiaro-stripe-lab'
+const epoch = () => Math.floor(Date.now() / 1000)
+const maxLabLife = 7 * 24 * 3600
+type LabConfig = { origin: string; projectId: string; stripeKey: string; signingKey: string; accessHash: string; expires: number }
+const hex = (x: unknown): x is string => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x)
+
+export function getStripeSandboxConfig(): LabConfig | null {
+  if (
+    !process.env.LISIARO_STRIPE_SANDBOX ||
+    process.env.VERCEL_ENV !== 'production' ||
+    process.env.MTC_LISIARO_PREVIEW !== '1' ||
+    process.env.MTC_APP_SURFACE !== 'support' ||
+    process.env.NEXT_PUBLIC_MTC_DATA_SOURCE !== 'mock' ||
+    process.env.LISIARO_HOSTED_DATA === '1' ||
+    process.env.MTC_SUPPORT_AUTH_PILOT === '1' ||
+    process.env.MTC_SUPPORT_AUTH_INVITED === '1' ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.LISIARO_SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    process.env.SUPABASE_URL
+  ) return null
+  try {
+    const { origin, projectId, stripeKey, signingKey, accessHash, expires } = JSON.parse(process.env.LISIARO_STRIPE_SANDBOX)
+    const now = epoch()
+    if (typeof origin !== 'string' || !/^https:\/\/lisiaro-soutien-stripe-[a-z0-9-]+\.vercel\.app$/.test(origin) ||
+        origin !== `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` ||
+        typeof projectId !== 'string' || !/^prj_[A-Za-z0-9]+$/.test(projectId) || projectId !== process.env.VERCEL_PROJECT_ID ||
+        !validateTestKey(stripeKey) || !hex(signingKey) || !hex(accessHash) ||
+        !Number.isSafeInteger(expires) || expires <= now || expires > now + maxLabLife) return null
+    return { origin, projectId, stripeKey, signingKey, accessHash, expires }
+  } catch {
+    return null
+  }
+}
+
+export function sameStripeSandboxHost(config: LabConfig, request: Request) {
+  return new URL(request.url).origin === config.origin
+}
+
+export function labMac(config: LabConfig, context: string, value: string) {
+  return createHmac('sha256', Buffer.from(config.signingKey, 'hex')).update(context + '\0' + value).digest('hex')
+}
+
+function sameHex(left: unknown, right: unknown) {
+  return hex(left) && hex(right) && timingSafeEqual(Buffer.from(left, 'hex'), Buffer.from(right, 'hex'))
+}
+
+export function canEnterSandbox(config: LabConfig, code: unknown) {
+  return typeof code === 'string' && /^[\w-]{36}$/.test(code) &&
+    sameHex(createHash('sha256').update(code).digest('hex'), config.accessHash)
+}
+
+export function grantStripeSandboxViewer(config: LabConfig) {
+  const identity = randomBytes(24).toString('base64url')
+  const expiry = Math.min(config.expires, epoch() + 8 * 3600)
+  const payload = `${identity}.${expiry}`
+  return {
+    value: `${payload}.${labMac(config, 'access', payload)}`,
+    expires: new Date(expiry * 1000),
+  }
+}
+
+export function getStripeSandboxViewer(config: LabConfig, token: string | undefined) {
+  if (!token || token.length > 115) return null
+  const [identity, expiry, signature, extra] = token.split('.')
+  if (extra !== undefined || !identity || !/^[\w-]{32}$/.test(identity) || !expiry || !/^\d{10}$/.test(expiry) ||
+      Number(expiry) > config.expires || Number(expiry) <= epoch() ||
+      !sameHex(signature, labMac(config, 'access', `${identity}.${expiry}`))) return null
+  return identity
+}
+
+export async function readSandboxBody(request: Request, limit: number) {
+  const length = request.headers.get('content-length')
+  if (!request.body || (length !== null && (!/^\d+$/.test(length) || Number(length) > limit))) return null
+  const reader = request.body.getReader()
+  const chunks: Uint8Array[] = []
+  let current = 0
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) return new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks, current))
+      current += value.byteLength
+      if (current > limit) { await reader.cancel(); return null }
+      chunks.push(value)
+    }
+  } catch {
+    return null
+  } finally {
+    reader.releaseLock()
+  }
+}
+
+export const sandboxHeaders = {
+  'Cache-Control': 'private, no-store, max-age=0',
+  'Referrer-Policy': 'no-referrer',
+  'X-Robots-Tag': 'noindex, nofollow',
+}
+
+export function stripeSandboxHtml(body: string, status = 200, lang = 'fr', referrerPolicy: 'no-referrer' | 'same-origin' = 'no-referrer') {
+  return new Response(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lisiaro · Stripe test</title><style>body{margin:0;background:#14241d;color:#f5f2e7;font:17px/1.5 system-ui,sans-serif}main{max-width:38rem;margin:10vh auto;padding:1.75rem}h1{font:2.5rem/1.1 Georgia,serif}small{color:#c7e5a5}label,input{display:block}input{width:min(100%,24rem);box-sizing:border-box;font:inherit;padding:.75rem;margin:.5rem 0 1.25rem}a,button{display:inline-block;background:#d6eca9;color:#14241d;border:0;border-radius:.5rem;padding:.7rem 1rem;font:600 1rem system-ui;cursor:pointer}</style></head><body><main><small>LISIARO · STRIPE TEST</small>${body}</main></body></html>`, {
+    status,
+    headers: {
+      ...sandboxHeaders,
+      'Referrer-Policy': referrerPolicy,
+      'Content-Type': 'text/html; charset=utf-8',
+      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    },
+  })
+}

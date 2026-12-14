@@ -1,0 +1,66 @@
+/* A tinted mount around the photograph, not a filter on the photograph. */
+html[data-lisiaro="support"] [data-product-atmosphere] {
+  --product-mount:var(--lz-surface,#ede8dc);
+  --product-mount-edge:var(--lz-line,#c4c6b8);
+  --product-mount-pad:clamp(.42rem,.85vw,.8rem);
+}
+html[data-lisiaro="support"] [data-product-atmosphere="amber"] {
+  --product-mount:#edddbd;--product-mount-edge:#b49a67;
+}
+html[data-lisiaro="support"] [data-product-atmosphere="sage"] {
+  --product-mount:#dde8d7;--product-mount-edge:#8ca383;
+}
+html[data-lisiaro="support"] [data-product-atmosphere="terracotta"] {
+  --product-mount:#efd9cb;--product-mount-edge:#b69782;
+}
+html.dark[data-lisiaro="support"] [data-product-atmosphere="amber"] {
+  --product-mount:#4b3b22;--product-mount-edge:#987947;
+}
+html.dark[data-lisiaro="support"] [data-product-atmosphere="sage"] {
+  --product-mount:#344a38;--product-mount-edge:#728d6e;
+}
+html.dark[data-lisiaro="support"] [data-product-atmosphere="terracotta"] {
+  --product-mount:#50362f;--product-mount-edge:#a47762;
+}
+html[data-lisiaro="support"] [data-lisiaro-product-detail] [data-product-atmosphere] {
+  padding:var(--product-mount-pad);
+  background:linear-gradient(145deg,var(--product-mount),color-mix(in srgb,var(--product-mount) 66%,var(--lz-surface,#ede8dc)));
+  border:1px solid var(--product-mount-edge);
+}
+html[data-lisiaro="support"] [data-product-atmosphere]>img {
+  border-radius:clamp(.25rem,.8vw,.65rem);
+}
+html[data-lisiaro="support"] [data-product-atmosphere]>.mtc-cover-fade {
+  /* Imitate the existing photo shade; stop it at the frame's inner edge. */
+  inset:var(--product-mount-pad);border-radius:clamp(.25rem,.8vw,.65rem);pointer-events:none;
+}
+html.dark[data-lisiaro="support"] [data-lisiaro-product-detail] {
+  background:var(--lz-canvas,#131f1a);
+}
+@media (width < 48rem) {
+  html.dark[data-lisiaro="support"] [data-lisiaro-product-detail] [data-mtc-purchase-actions] {
+    background:color-mix(in srgb,var(--lz-surface) 94%,transparent);
+  }
+}
+@media (prefers-contrast:more), (forced-colors:active) {
+  html[data-lisiaro="support"] [data-lisiaro-product-detail] [data-product-atmosphere] {
+    background:hsl(var(--card));border-color:hsl(var(--border));
+  }
+}
+
+/* Outside the organic-light mode, this wrapper makes no box and no new grid track. */
+[data-product-photo-light]{display:contents}
+@media(min-width:48rem){
+  body[data-mtc-surface="support"] :where([data-product-photo-light])>[data-mtc-purchase-cover]{
+    border:1px solid hsl(var(--border));border-radius:1.25rem;
+    aspect-ratio:1.15;max-height:34rem;background:hsl(var(--muted));
+  }
+}
+@media (min-width:64rem) and (hover:hover) and (pointer:fine) and (prefers-contrast:no-preference) and (forced-colors:none) {
+  html.dark[data-lisiaro="support"] [data-product-photo-light]{
+    --lz-organic-light:rgba(196,207,179,.14);display:block;min-inline-size:0;
+  }
+  html.dark[data-lisiaro="support"] [data-product-photo-light="amber"]{--lz-organic-light:rgba(231,175,92,.23)}
+  html.dark[data-lisiaro="support"] [data-product-photo-light="sage"]{--lz-organic-light:rgba(165,195,145,.2)}
+  html.dark[data-lisiaro="support"] [data-product-photo-light="terracotta"]{--lz-organic-light:rgba(220,154,124,.22)}
+}
