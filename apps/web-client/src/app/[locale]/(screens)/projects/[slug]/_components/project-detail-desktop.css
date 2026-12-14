@@ -5,7 +5,7 @@
   }
 }
 
-/* Local section selector, intentionally not a second mobile sticky header. */
+/* One local project tab row, pinned only after it reaches the phone header. */
 body[data-mtc-surface="support"] [data-project-tabs-nav] {
   display: grid;
   min-inline-size: 0;
@@ -88,6 +88,41 @@ body[data-mtc-surface="support"] [data-mtc-project-desktop-tabs] :is([role="tab"
 }
 
 body[data-mtc-surface="support"] [data-project-tab-number] { display: none; }
+
+@media (width < 48rem) {
+  body[data-mtc-surface="support"] [data-project-tabs-nav][data-scroll-controls] {
+    grid-template-columns: 1.75rem minmax(0, 1fr) 1.75rem;
+  }
+
+  body[data-mtc-surface="support"] [data-project-tabs-nav][data-scroll-controls] [role="tablist"] {
+    mask-image: linear-gradient(to right, var(--project-tab-mask-start, black), black 6px, black calc(100% - 6px), var(--project-tab-mask-end, black));
+  }
+
+  body[data-mtc-surface="support"] [data-project-tabs-nav][data-scroll-controls] [role="tablist"]:focus-within {
+    mask-image: none;
+  }
+
+  body[data-mtc-surface="support"] [data-project-tabs-nav] [data-project-tab-scroll] {
+    color: hsl(var(--foreground));
+    background: transparent;
+  }
+
+  body[data-mtc-surface="support"] [data-project-tabs-nav] [data-project-tab-scroll][aria-disabled="true"] { opacity: .25; }
+
+  body[data-mtc-surface="support"] [data-project-tabs-nav] [role="tab"][aria-selected="true"] {
+    background: hsl(var(--primary) / .09);
+    box-shadow: inset 0 -2px hsl(var(--foreground));
+  }
+}
+
+@media (width < 48rem) and (height >= 32rem) and (orientation: portrait) {
+  body[data-mtc-surface="support"] [data-project-tabs-nav][data-project-tabs-sticky] {
+    position: sticky;
+    inset-block-start: var(--project-tabs-mobile-top);
+    z-index: 15;
+    background: hsl(var(--background));
+  }
+}
 
 /* A desktop reading layout within the project scroll surface, not an overlay. */
 @media (min-width: 48rem) {

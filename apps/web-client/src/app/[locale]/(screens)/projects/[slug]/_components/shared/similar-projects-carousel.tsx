@@ -1,7 +1,6 @@
 import { getProjectImpactDisplay } from '@/app/[locale]/(tabs)/projects/_features/project-map-data'
 import { Link } from '@/i18n/navigation'
 import { formatCompact } from '@/lib/formatters'
-import { ImpactKindIcon, IMPACT_KIND_COLOR } from '@/lib/impact-icons'
 import { sanitizeImageUrl } from '@/lib/image-url'
 import { getLocalizedContent } from '@/lib/utils'
 import type { RelatedProject } from '../../project-detail-data'
@@ -56,11 +55,7 @@ function CompactSimilarProjectCard({
         </h4>
 
         {impact.value > 0 ? (
-          <div className="mt-2 flex items-center gap-1.5">
-            <ImpactKindIcon
-              kind={impact.kind}
-              className={`h-3.5 w-3.5 shrink-0 ${IMPACT_KIND_COLOR[impact.kind] ?? 'text-amber-300'}`}
-            />
+          <div className="mt-2 min-w-0">
             <p className="truncate text-[12px] font-medium text-white/66">
               <span className="font-black text-white/88 tabular-nums">
                 {formatCompact(impact.value)}
