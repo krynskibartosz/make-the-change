@@ -83,6 +83,8 @@ export async function startStripeSandboxSession(choice: ValidChoice, quote: Veri
     mode: 'payment',
     locale: choice.locale,
     adaptive_pricing: { enabled: false },
+    payment_method_types: ['card'],
+    customer_email: 'lisiaro-review@example.com',
     expires_at: Math.floor(choice.created / 1000) + 60 * 60,
     line_items: [{
       price_data: { currency: 'eur', product_data: { name: quote.label, description: 'Simulation Lisiaro · Stripe test' }, unit_amount: quote.amountCents },
