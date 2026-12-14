@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 const fail = (status: number) => NextResponse.json({ ok: false }, { status, headers: sandboxHeaders })
 
 export async function POST(request: NextRequest) {
-  const config = getStripeSandboxConfig()
+  const config = getStripeSandboxConfig(new URL(request.url).origin)
   if (!config || !sameStripeSandboxHost(config, request)) return fail(404)
   if (request.headers.get('origin') !== config.origin) return fail(403)
   const viewer = getStripeSandboxViewer(config, request.cookies.get(stripeSandboxCookie)?.value)

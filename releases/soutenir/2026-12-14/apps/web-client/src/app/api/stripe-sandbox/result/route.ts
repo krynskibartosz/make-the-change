@@ -7,7 +7,7 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 export async function GET(request: NextRequest) {
-  const config = getStripeSandboxConfig()
+  const config = getStripeSandboxConfig(new URL(request.url).origin)
   if (!config || !sameStripeSandboxHost(config, request)) return new Response(null, { status: 404, headers: sandboxHeaders })
   const viewer = getStripeSandboxViewer(config, request.cookies.get(stripeSandboxCookie)?.value)
   if (!viewer) return new Response(null, { status: 403, headers: sandboxHeaders })

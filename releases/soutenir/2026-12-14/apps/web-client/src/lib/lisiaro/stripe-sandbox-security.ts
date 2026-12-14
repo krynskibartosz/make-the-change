@@ -8,29 +8,45 @@ const maxLabLife = 7 * 24 * 3600
 type LabConfig = { origin: string; projectId: string; stripeKey: string; signingKey: string; accessHash: string; expires: number }
 const hex = (x: unknown): x is string => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x)
 
-export function getStripeSandboxConfig(): LabConfig | null {
+const canonicalOrigin = 'https://lisiaro-soutien.vercel.app'
+const canonicalProjectId = 'prj_2YSk2HbJ6GmLDakfEqFWjZfixCnn'
+
+export function getStripeSandboxConfig(requestOrigin?: string): LabConfig | null {
+  const dedicatedReview = process.env.VERCEL_PROJECT_ID === canonicalProjectId &&
+    process.env.VERCEL_PROJECT_PRODUCTION_URL === new URL(canonicalOrigin).host
+  const raw = dedicatedReview ? process.env.LISIARO_STRIPE_CANONICAL_TEST : process.env.LISIARO_STRIPE_SANDBOX
   if (
-    !process.env.LISIARO_STRIPE_SANDBOX ||
+    !raw ||
     process.env.VERCEL_ENV !== 'production' ||
     process.env.MTC_LISIARO_PREVIEW !== '1' ||
     process.env.MTC_APP_SURFACE !== 'support' ||
     process.env.NEXT_PUBLIC_MTC_DATA_SOURCE !== 'mock' ||
-    process.env.LISIARO_HOSTED_DATA === '1' ||
     process.env.MTC_SUPPORT_AUTH_PILOT === '1' ||
     process.env.MTC_SUPPORT_AUTH_INVITED === '1' ||
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.LISIARO_SUPABASE_URL ||
-    process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    process.env.SUPABASE_URL
+    process.env.SUPABASE_SERVICE_ROLE_KEY
   ) return null
+  // The canonical review reads the same public catalogue/availability as the page.
+  // The standalone lab remains entirely disconnected from hosted data.
+  if (!dedicatedReview && (process.env.LISIARO_HOSTED_DATA === '1' ||
+      process.env.LISIARO_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL ||
+      process.env.SUPABASE_URL)) return null
   try {
-    const { origin, projectId, stripeKey, signingKey, accessHash, expires } = JSON.parse(process.env.LISIARO_STRIPE_SANDBOX)
+    const { origin, projectId, stripeKey, signingKey, accessHash, expires } = JSON.parse(raw)
     const now = epoch()
-    if (typeof origin !== 'string' || !/^https:\/\/lisiaro-soutien-stripe-[a-z0-9-]+\.vercel\.app$/.test(origin) ||
+    if (typeof origin !== 'string' ||
+        (dedicatedReview ? origin !== canonicalOrigin : !/^https:\/\/lisiaro-soutien-stripe-[a-z0-9-]+\.vercel\.app$/.test(origin)) ||
         origin !== `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` ||
         typeof projectId !== 'string' || !/^prj_[A-Za-z0-9]+$/.test(projectId) || projectId !== process.env.VERCEL_PROJECT_ID ||
-        !validateTestKey(stripeKey) || !hex(signingKey) || !hex(accessHash) ||
+        !validateTestKey(stripeKey) || (dedicatedReview && !/^rk(?:cs)?_test_/.test(stripeKey)) ||
+        !hex(signingKey) || !hex(accessHash) ||
         !Number.isSafeInteger(expires) || expires <= now || expires > now + maxLabLife) return null
+    if (requestOrigin && requestOrigin !== origin) {
+      // Only the deployment's own protected Vercel URL can run pre-promotion checks.
+      const stage = process.env.VERCEL_URL
+      if (!dedicatedReview || !stage || !/^lisiaro-soutien-[a-z0-9-]+-bartosz14\.vercel\.app$/.test(stage) ||
+          requestOrigin !== `https://${stage}`) return null
+      return { origin: requestOrigin, projectId, stripeKey, signingKey, accessHash, expires }
+    }
     return { origin, projectId, stripeKey, signingKey, accessHash, expires }
   } catch {
     return null

@@ -11,7 +11,7 @@ function form(locale: 'fr' | 'en' | 'nl') {
 }
 
 export function GET(request: Request) {
-  const config = getStripeSandboxConfig()
+  const config = getStripeSandboxConfig(new URL(request.url).origin)
   if (!config || !sameStripeSandboxHost(config, request)) return disabled()
   const locale = new URL(request.url).searchParams.get('locale')
   // A native form needs a same-origin referrer policy so browsers send Origin on POST.
@@ -20,7 +20,7 @@ export function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const config = getStripeSandboxConfig()
+  const config = getStripeSandboxConfig(new URL(request.url).origin)
   if (!config || !sameStripeSandboxHost(config, request)) return disabled()
   if (request.headers.get('origin') !== config.origin ||
       request.headers.get('content-type')?.split(';')[0] !== 'application/x-www-form-urlencoded') {
