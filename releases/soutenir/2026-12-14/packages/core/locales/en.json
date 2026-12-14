@@ -1240,21 +1240,21 @@
       "cta": "Discover projects"
     },
     "how_it_works": {
-      "title": "Your impact, rewarded in 3 steps.",
+      "title": "Explore how support works in 3 steps.",
       "step_1": {
         "title": "1. Choose a project",
         "description": "Pick a local cause you care about (forest, ocean, beekeeping...)."
       },
       "step_2": {
-        "title": "2. Support & Earn",
-        "description": "Support from €1. Your amount is instantly converted into points on your account (€1 = 1 point).",
-        "check_points": "€1 = 1 point",
-        "check_secure": "Secure payment",
-        "check_verified": "Verified impact"
+        "title": "2. Try the support flow",
+        "description": "Choose a project and try the support flow. No money is charged and no points are awarded.",
+        "check_points": "Simulation only",
+        "check_secure": "No charge",
+        "check_verified": "Project information"
       },
       "step_3": {
-        "title": "3. Treat yourself",
-        "description": "Spend your points in our ethical store. Honey, organic cosmetics, crafts: our way of saying thank you."
+        "title": "3. Follow the project",
+        "description": "See what support could fund and read the available field updates."
       }
     },
     "projects": {

@@ -234,21 +234,21 @@
       "cta": "Ontdek projecten"
     },
     "how_it_works": {
-      "title": "Jouw impact, beloond in 3 stappen.",
+      "title": "Ontdek hoe steunen werkt in 3 stappen.",
       "step_1": {
         "title": "1. Kies een project",
         "description": "Kies een lokaal doel dat je raakt (bos, oceaan, bijenteelt...)."
       },
       "step_2": {
-        "title": "2. Steun & spaar punten",
-        "description": "Steun vanaf €1. Het bedrag wordt direct omgezet in punten op je account (€1 = 1 punt).",
-        "check_points": "€1 = 1 punt",
-        "check_secure": "Veilige betaling",
-        "check_verified": "Geverifieerde impact"
+        "title": "2. Probeer het steuntraject",
+        "description": "Kies een project en probeer het steuntraject. Er wordt niets afgeschreven en je krijgt geen punten.",
+        "check_points": "Alleen simulatie",
+        "check_secure": "Geen afschrijving",
+        "check_verified": "Projectinformatie"
       },
       "step_3": {
-        "title": "3. Verwen jezelf",
-        "description": "Gebruik je punten in onze ethische shop. Honing, bio-cosmetica en ambachtelijke producten als dank."
+        "title": "3. Volg het project",
+        "description": "Bekijk wat steun zou kunnen financieren en lees het beschikbare nieuws uit het veld."
       }
     },
     "projects": {
