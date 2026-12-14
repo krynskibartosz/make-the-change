@@ -32,3 +32,48 @@ describe('the public field diary', () => {
       .toEqual([{ ...published, observedOn: null, nextCheckOn: null }])
   })
 })
+
+describe('public field diary postponements', () => {
+  const report = {
+    ...published,
+    id: '00c79e4a-392b-4cad-9600-f2d7ee1774c6',
+    observedOn: null,
+    reportedOn: '2026-12-11',
+    noteKind: 'report',
+  }
+  it('accepts old observations next to reports and keeps the dates distinct', () => {
+    const { noteKind: _, ...projectedReport } = report
+    expect(parsePublicProjectUpdates({ projectSlug: slug, updates: [published, report] }, slug))
+      .toEqual([published, projectedReport])
+    expect(parsePublicProjectUpdates({
+      projectSlug: slug,
+      updates: [{ ...published, noteKind: 'observation', reportedOn: null }],
+    }, slug)).toEqual([published])
+  })
+  it.each([
+    { observedOn: '2026-12-10' },
+    { reportedOn: '2026-02-31' },
+    { reportedOn: null },
+    { nextCheckOn: '2026-12-10' },
+    { noteKind: 'observation' },
+    { noteKind: 'unknown' },
+  ])('does not silently reinterpret invalid report payload %j', (invalid) => {
+    expect(parsePublicProjectUpdates({
+      projectSlug: slug,
+      updates: [{ ...report, ...invalid }],
+    }, slug)).toBeNull()
+  })
+  it('never exposes internal fields for a report', () => {
+    const { noteKind: _, ...projectedReport } = report
+    expect(parsePublicProjectUpdates({
+      projectSlug: slug,
+      updates: [{
+        ...report,
+        creatorId: 'private',
+        internalNote: 'privée',
+        creationFingerprint: 'private',
+        email: 'fixture@example.invalid',
+      }],
+    }, slug)).toEqual([projectedReport])
+  })
+})

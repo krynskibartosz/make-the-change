@@ -3,6 +3,7 @@ export type PublishedUpdate = {
   title: string
   body: string
   observedOn: string | null
+  reportedOn?: string
   nextCheckOn: string | null
   publishedAt: string
 }
@@ -29,12 +30,19 @@ export function parsePublicProjectUpdates(value: unknown, slug: string): Publish
   const notes: PublishedUpdate[] = []
   for (const candidate of value.updates) {
     if (!record(candidate)) return null
-    const { id, title, body, observedOn, nextCheckOn, publishedAt } = candidate
+    const { id, title, body, observedOn, nextCheckOn, publishedAt, noteKind, reportedOn } = candidate
     if (!text(id, 36) || !uuid.test(id) || !text(title, 120) || !text(body, 1400)
       || (observedOn !== null && !day(observedOn))
       || (nextCheckOn !== null && !day(nextCheckOn))
       || typeof publishedAt !== 'string' || !Number.isFinite(Date.parse(publishedAt))) return null
-    notes.push({ id, title, body, observedOn, nextCheckOn, publishedAt })
+    if (noteKind === 'report') {
+      if (typeof reportedOn !== 'string' || !day(reportedOn) || observedOn !== null ||
+        (typeof nextCheckOn === 'string' && nextCheckOn < reportedOn)) return null
+      notes.push({ id, title, body, observedOn, reportedOn, nextCheckOn, publishedAt })
+    } else {
+      if ((noteKind !== undefined && noteKind !== 'observation') || (reportedOn !== undefined && reportedOn !== null)) return null
+      notes.push({ id, title, body, observedOn, nextCheckOn, publishedAt })
+    }
   }
   return notes
 }
