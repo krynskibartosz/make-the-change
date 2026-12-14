@@ -7,6 +7,7 @@ import { getLocalizedContent } from '@/lib/utils'
 import { photoSrcSet } from '@/lib/media/photo-srcset'
 import { getSpeciesHeroImage } from './species-helpers'
 import { SpeciesFieldPlate } from '@/components/lisiaro/species-field-plate'
+import { NavigationPending } from '@/components/lisiaro/navigation-pending'
 import type { SpeciesContext } from '@/types/species'
 import type { LinkedProject } from './species-linked-projects'
 import type { SpeciesLinkedPartnerData } from './species-linked-partners'
@@ -105,9 +106,9 @@ export function SpeciesCarnet({ species, reading, projects, partners, locale, ch
           <ul className={styles.carnetLinks}>
             {projects.filter(p=>p.slug).map(p => {
               const image = sanitizeImageUrl(p.hero_image_url)
-              return <li key={p.id ?? p.slug}><Link href={`/projects/${p.slug}`} prefetch={false}>
+              return <li key={p.id ?? p.slug}><Link href={`/projects/${p.slug}`} prefetch={false} data-lz-pending-link="">
                 {image && <img className={styles.carnetLinkPhoto} alt="" src={image} {...photoSrcSet(image,'newsThumb')} width={64} height={48} loading="lazy" decoding="async" />}
-                <span><small>{t.project}</small>{getLocalizedContent(p.name_i18n,locale,p.name_default || t.project)}</span><ArrowRight size={17} aria-hidden="true"/>
+                <span><small>{t.project}</small>{getLocalizedContent(p.name_i18n,locale,p.name_default || t.project)}</span><ArrowRight size={17} aria-hidden="true"/><NavigationPending />
               </Link></li>
             })}
             {partners.map(p => <li key={p.slug}><Link href={`/producers/${p.slug}`}><span><small>{t.partner}</small>{p.name}</span><ArrowRight size={17} aria-hidden="true"/></Link></li>)}

@@ -21,6 +21,7 @@ const getCarnet = () => window.matchMedia(PRODUCER_CARNET_QUERY).matches
 const ignoreCarnet = () => () => {}
 const serverWithoutCarnet = () => false
 
+const MOBILE_STICKY_QUERY = '(width < 48rem) and (height >= 32rem) and (orientation: portrait)'
 const READING_RAIL_QUERY = '(min-width: 80rem)'
 
 function subscribeToReadingRail(onChange: () => void) {
@@ -149,6 +150,36 @@ function ProjectLegacyDetailTabs({
     }
   }, [isReadingRail, tabs.length])
 
+  useEffect(() => {
+    const nav = tabNavRef.current
+    const scroller = nav?.closest<HTMLElement>('[data-mtc-project-desktop-layout]')
+    const shell = scroller?.closest('[data-mtc-ui]')
+    const header = shell?.querySelector<HTMLElement>(':scope > [data-mtc-mobile-header]')
+    if (!nav || !scroller || !header || document.body.dataset.mtcSurface !== 'support') return
+    const portrait = window.matchMedia(MOBILE_STICKY_QUERY)
+    const update = () => {
+      if (!portrait.matches) {
+        delete nav.dataset.projectTabsSticky
+        nav.style.removeProperty('--project-tabs-mobile-top')
+        return
+      }
+      const inset = Math.max(0, header.getBoundingClientRect().bottom - scroller.getBoundingClientRect().top)
+      nav.style.setProperty('--project-tabs-mobile-top', `${inset}px`)
+      nav.dataset.projectTabsSticky = ''
+    }
+    const observer = new ResizeObserver(update)
+    observer.observe(header)
+    observer.observe(scroller)
+    portrait.addEventListener('change', update)
+    update()
+    return () => {
+      observer.disconnect()
+      portrait.removeEventListener('change', update)
+      delete nav.dataset.projectTabsSticky
+      nav.style.removeProperty('--project-tabs-mobile-top')
+    }
+  }, [isReadingRail])
+
   const [pendingJump, setPendingJump] = useState<{ anchor: string; tab: ProjectDetailTabId } | null>(null)
   useEffect(() => {
     if (!fieldNotebookAnchor && !fieldRestorationAnchor) return
@@ -172,7 +203,20 @@ function ProjectLegacyDetailTabs({
     const frame = requestAnimationFrame(() => {
       const section = document.getElementById(pendingJump.anchor)
       section?.focus({ preventScroll: true })
-      section?.scrollIntoView({ block: 'start', behavior: 'instant' })
+      const nav = tabNavRef.current
+      const list = tabListRef.current
+      const tab = list?.querySelector<HTMLElement>('[data-project-tab-id=' + activeTab + ']')
+      if (list && tab && !getReadingRail()) revealTab(list, tab)
+      const scroller = nav?.closest<HTMLElement>('[data-mtc-project-desktop-layout]')
+      if (section && nav?.hasAttribute('data-project-tabs-sticky') && scroller) {
+        const navTop = Number.parseFloat(nav.style.getPropertyValue('--project-tabs-mobile-top')) || 0
+        scroller.scrollTo({
+          top: scroller.scrollTop + section.getBoundingClientRect().top - scroller.getBoundingClientRect().top - navTop - nav.offsetHeight - 8,
+          behavior: 'instant',
+        })
+      } else {
+        section?.scrollIntoView({ block: 'start', behavior: 'instant' })
+      }
       setPendingJump(null)
     })
     return () => cancelAnimationFrame(frame)
@@ -209,6 +253,13 @@ function ProjectLegacyDetailTabs({
       // A regular tab click needn't pull the reader away from the top of
       // the project if the new content already starts in the viewport.
       const panelTop = panel.getBoundingClientRect().top
+      if (nav.hasAttribute('data-project-tabs-sticky')) {
+        const panelStart = visibleTop + nav.offsetHeight
+        if (moveFocus || panelTop < panelStart - 2 || panelTop > viewport.bottom - 128) {
+          scroller.scrollTo({ top: scroller.scrollTop + panelTop - panelStart, behavior: 'instant' })
+        }
+        return
+      }
       if (moveFocus || offset < -2 || panelTop > viewport.bottom - 128) {
         scroller.scrollTo({ top: scroller.scrollTop + offset - 12, behavior: 'instant' })
       }

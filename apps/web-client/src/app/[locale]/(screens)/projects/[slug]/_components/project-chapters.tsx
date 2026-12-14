@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowUpRight, ChevronDown, ClipboardList } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
+import { DocumentNavigationLink } from '@/components/lisiaro/navigation-pending'
 import type { ProjectDetailTabId } from './project-detail-tabs'
 import type { ProjectImpactItem } from '../_utils/build-project-impact-items'
 
@@ -199,5 +200,5 @@ export function DesktopProjectFaq({
 }
 
 export function ProducerProfileLink({ href, locale }: { href: string; locale: string }) {
-  return <a href={href} data-project-partner-profile>{copy(locale).profile}<ArrowDownRight size={17} aria-hidden="true" /></a>
+  return <DocumentNavigationLink href={href} data-project-partner-profile>{copy(locale).profile}<ArrowDownRight size={17} aria-hidden="true" /></DocumentNavigationLink>
 }
