@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+export GOTRUE_API_HOST=127.0.0.1 PORT=43991 API_EXTERNAL_URL=http://127.0.0.1:43991
+export GOTRUE_SITE_URL=http://127.0.0.1:43993
+export GOTRUE_URI_ALLOW_LIST=http://127.0.0.1:43993/fr/member/confirm,http://127.0.0.1:43993/en/member/confirm,http://127.0.0.1:43993/nl/member/confirm
+export GOTRUE_DB_DRIVER=postgres DB_NAMESPACE=auth GOTRUE_DB_DATABASE_URL=postgres://postgres@127.0.0.1:43995/postgres?sslmode=disable
+export GOTRUE_JWT_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')
+export GOTRUE_JWT_EXP=3600 GOTRUE_JWT_AUD=authenticated GOTRUE_JWT_DEFAULT_GROUP_NAME=authenticated
+export GOTRUE_DISABLE_SIGNUP=false GOTRUE_EXTERNAL_EMAIL_ENABLED=true GOTRUE_EXTERNAL_PHONE_ENABLED=false GOTRUE_MAILER_AUTOCONFIRM=false
+export GOTRUE_SMTP_HOST=127.0.0.1 GOTRUE_SMTP_PORT=43994 GOTRUE_SMTP_ADMIN_EMAIL=auth@fixture.example.test GOTRUE_SMTP_SENDER_NAME=LisiaroFixture GOTRUE_SMTP_MAX_FREQUENCY=1s
+export GOTRUE_MAILER_SUBJECTS_CONFIRMATION='Lisiaro Fixture Confirm' GOTRUE_MAILER_SUBJECTS_RECOVERY='Lisiaro Fixture Recovery'
+export GOTRUE_MAILER_TEMPLATES_CONFIRMATION=http://127.0.0.1:43993/confirmation.html GOTRUE_MAILER_TEMPLATES_RECOVERY=http://127.0.0.1:43993/recovery.html
+export GOTRUE_MAILER_URLPATHS_CONFIRMATION=/verify GOTRUE_MAILER_URLPATHS_RECOVERY=/verify GOTRUE_RATE_LIMIT_EMAIL_SENT=10
+auth="$1"
+export GOTRUE_DB_MIGRATIONS_PATH="$2"
+exec "$auth"
