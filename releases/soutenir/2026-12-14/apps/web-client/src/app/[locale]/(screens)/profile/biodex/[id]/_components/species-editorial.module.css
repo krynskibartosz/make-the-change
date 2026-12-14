@@ -83,7 +83,7 @@
   .carnetLinks a svg,.carnetSources svg { flex:none;color:var(--chapter-focus); }
   .carnetLinks a:hover { background:var(--chapter-tint); }
   .carnetSources a { display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;text-decoration:underline;text-underline-offset:.2em; }
-  .carnetRelated { display:grid;gap:1.8rem;margin-block-start:1.45rem; }
+  .carnetRelated { display:grid;grid-template-columns:minmax(0,1fr);gap:1.8rem;margin-block-start:1.45rem; }
 }
 
 /* Same chapters and data on handheld and desktop; only the reading layout adapts. */
@@ -112,8 +112,10 @@
   .carnetLinks a small { display:block;color:var(--chapter-muted);font-size:.69rem; }
   .carnetLinks a svg,.carnetSources svg { flex:none;color:var(--chapter-focus); }
   .carnetSources a { display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;text-decoration:underline;text-underline-offset:.18em; }
-  .carnetRelated { display:grid;gap:1.2rem;margin-block-start:1.1rem; }
+  .carnetRelated { display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;margin-block-start:1.1rem; }
 }
+/* The related rails scroll inside their reading column, not inside the sheet. */
+.carnetRelated > section { min-inline-size:0; }
 .keyFacts { margin-block:1.15rem; }
 .keyFacts h3 { font-weight:740;font-size:.96rem;margin-block-end:.65rem; }
 .carnetLinkPhoto { flex:none;inline-size:3.75rem;block-size:2.8rem;object-fit:cover;border-radius:.32rem; }
