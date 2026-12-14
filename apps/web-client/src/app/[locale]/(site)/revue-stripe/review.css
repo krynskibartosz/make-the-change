@@ -1,0 +1,9 @@
+.lz-stripe-review{width:min(100% - 2rem,40rem);margin:clamp(2rem,10vh,6rem) auto;padding:clamp(1.25rem,5vw,3rem);background:#19362b;color:#f5f4e9;border-radius:1.15rem;line-height:1.56}
+.lz-stripe-review h1{font:400 clamp(2.15rem,6vw,3.8rem)/1.07 Georgia,serif;margin:.3rem 0 1rem}
+.lz-stripe-review p{margin:0 0 1rem}
+.lz-stripe-review-label{font-size:.77rem;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:#cee7ab}
+.lz-stripe-review-note{padding:.8rem 1rem;border-inline-start:2px solid #cfe8a6;background:#254739;border-radius:.2rem .55rem .55rem .2rem}
+.lz-stripe-review-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;margin-top:1.25rem}
+.lz-stripe-review-actions a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;font-weight:690;color:#f5f4e9}
+.lz-stripe-review-actions a:first-child{padding:.6rem .9rem;background:#d6eca9;color:#152e24;border-radius:.6rem;text-decoration:none}
+.lz-stripe-review-actions a:focus-visible{outline:2px solid #f1eab5;outline-offset:3px}
