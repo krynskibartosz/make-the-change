@@ -3,9 +3,9 @@ import { hostedLisiaroEnabled, publishedLisiaroUpdates } from '@/lib/lisiaro/lis
 import './field-notes-empty.css'
 
 const labels = {
-  fr: ['Nouvelles du terrain', 'Publiée le', 'Observation du', 'Prochain suivi'],
-  en: ['Field updates', 'Published on', 'Observed on', 'Next visit'],
-  nl: ['Nieuws uit het veld', 'Gepubliceerd op', 'Waargenomen op', 'Volgende controle'],
+  fr: ['Nouvelles du terrain', 'Publiée le', 'Observation du', 'Prochain suivi', 'Report décidé le'],
+  en: ['Field updates', 'Published on', 'Observed on', 'Next visit', 'Postponement confirmed on'],
+  nl: ['Nieuws uit het veld', 'Gepubliceerd op', 'Waargenomen op', 'Volgende controle', 'Uitstel besloten op'],
 } as const
 
 const fieldStates = {
@@ -22,7 +22,7 @@ export async function LisiaroFieldNotes({ slug, language, showEmpty = false }: {
   const available = hostedLisiaroEnabled()
   if (available) await connection()
   const updates = available ? await publishedLisiaroUpdates(slug) : []
-  const [label, publication, observation, followUp] = labels[language]
+  const [label, publication, observation, followUp, reportDate] = labels[language]
   if (!updates?.length) {
     if (!showEmpty) return null
     if (updates === null) {
@@ -65,6 +65,7 @@ export async function LisiaroFieldNotes({ slug, language, showEmpty = false }: {
           <dl>
             <div><dt>{publication}</dt><dd><time dateTime={update.publishedAt}>{formatter.format(new Date(update.publishedAt))}</time></dd></div>
             {update.observedOn && <div><dt>{observation}</dt><dd><time dateTime={update.observedOn}>{formatter.format(new Date(update.observedOn))}</time></dd></div>}
+            {update.reportedOn && <div><dt>{reportDate}</dt><dd><time dateTime={update.reportedOn}>{formatter.format(new Date(update.reportedOn))}</time></dd></div>}
             {update.nextCheckOn && <div><dt>{followUp}</dt><dd><time dateTime={update.nextCheckOn}>{formatter.format(new Date(update.nextCheckOn))}</time></dd></div>}
           </dl>
         </article>
