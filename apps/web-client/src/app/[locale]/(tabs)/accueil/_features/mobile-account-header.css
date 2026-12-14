@@ -1,0 +1,24 @@
+
+[data-lisiaro-mobile-account] { display:none; }
+
+@media (width < 48rem) {
+  body[data-mtc-surface="support"] [data-lisiaro-home-identity] {
+    display:flex; align-items:center; gap:clamp(.375rem, 2vw, .65rem); min-width:0;
+  }
+  body[data-mtc-surface="support"] [data-lisiaro-mobile-account] {
+    display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px;
+    position:relative; overflow:hidden; border-radius:50%; text-decoration:none;
+    color:var(--lz-link,#234d38); background:var(--lz-surface,#e9efe3);
+    border:1px solid var(--lz-line,#acbeac);
+  }
+  body[data-mtc-surface="support"] [data-lisiaro-home-identity] [data-lisiaro-mobile-account] svg {
+    width:20px; height:20px; flex:none;
+  }
+  [data-lisiaro-mobile-account] img {
+    position:absolute; inset:4px; width:34px; height:34px; object-fit:cover; border-radius:50%;
+  }
+  [data-lisiaro-mobile-account]:focus-visible { outline:2px solid var(--lz-focus,currentColor); outline-offset:2px; }
+  body[data-mtc-surface="support"] [data-lisiaro-home-identity] [data-lisiaro-brand] {
+    max-width:clamp(94px,27vw,140px);
+  }
+}

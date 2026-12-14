@@ -1,0 +1,2272 @@
+{
+  "common": {
+    "loading": "Laden...",
+    "error": "Er is een fout opgetreden",
+    "success": "Succesvol",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "add": "Toevoegen",
+    "back": "Terug",
+    "next": "Volgende",
+    "previous": "Vorige",
+    "search": "Zoeken",
+    "filter": "Filteren",
+    "retry": "Opnieuw proberen",
+    "preview": "Voorbeeld",
+    "select_placeholder": "Selecteren...",
+    "breadcrumbs": {
+      "dashboard": "Dashboard",
+      "products": "Producten"
+    }
+  },
+  "navigation": {
+    "community": "Gemeenschap",
+    "home": "Home",
+    "admin": "Beheer",
+    "dashboard": "Dashboard",
+    "products": "Producten",
+    "projects": "Projecten",
+    "shop": "Shop",
+    "invest": "Investeren",
+    "subscriptions": "Abonnementen",
+    "users": "Gebruikers",
+    "settings": "Instellingen",
+    "logout": "Uitloggen",
+    "about": "Over ons",
+    "how_it_works": "Hoe het werkt",
+    "login": "Inloggen",
+    "register": "Registreren",
+    "profile": "Profiel",
+    "my_contributions": "Mijn bijdragen",
+    "my_orders": "Mijn bestellingen",
+    "my_points": "Mijn punten",
+    "leaderboard": "Klassement",
+    "public_profile": "Openbaar profiel",
+    "account_section": "Mijn account",
+    "explore_section": "Verkennen",
+    "close_menu": "Menu sluiten",
+    "open_cart": "Winkelwagen openen",
+    "cart": "Winkelwagen",
+    "brand_guidelines": "Merkrichtlijnen",
+    "discover": "Ontdekken",
+    "menu": "Menu",
+    "discover_menu": {
+      "title": "Ontdek Make the Change",
+      "sections": {
+        "concept": "Concept",
+        "experience": "Ervaring",
+        "help_resources": "Hulp & bronnen"
+      },
+      "items": {
+        "mission": "Onze missie",
+        "how_it_works": "Hoe het werkt",
+        "producers": "Onze producenten",
+        "pricing": "Tarieven",
+        "challenges": "Uitdagingen",
+        "leaderboard": "Klassement",
+        "biodex": "BioDex",
+        "blog": "Blog",
+        "faq": "FAQ",
+        "contact": "Contact",
+        "privacy": "Privacybeleid",
+        "terms": "Gebruiksvoorwaarden"
+      },
+      "featured": {
+        "title": "Uitgelichte projecten",
+        "description": "Ontdek onze topprojecten en investeer in een duurzame toekomst.",
+        "cta": "Bekijk projecten"
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "Investeer in biodiversiteit",
+      "subtitle": "Steun concrete ecologische projecten en ruil uw punten in voor duurzame producten",
+      "cta_primary": "Ontdek projecten",
+      "cta_secondary": "Hoe het werkt",
+      "badge": "Impact Investering 2.0"
+    },
+    "stats": {
+      "projects": "Projecten",
+      "members": "Leden",
+      "global_impact": "Global Impact"
+    },
+    "universe": {
+      "title": "Verken het Universum",
+      "description": "Een holistische aanpak om uw milieu-impact te transformeren.",
+      "cards": {
+        "projects": {
+          "badge": "Directe Impact",
+          "title": "Levende Projecten",
+          "description": "Herbebossing, habitat herstel en bescherming van wilde biodiversiteit.",
+          "cta": "Ontdek projecten"
+        },
+        "products": {
+          "badge": "Milieuvriendelijk",
+          "title": "Ethische Winkel",
+          "description": "Consumbeer beter met onze ambachtelijke producten.",
+          "cta": "Winkel bekijken"
+        },
+        "community": {
+          "title": "Gemeenschap",
+          "description": "Sluit je aan bij duizenden toegewijde leden voor een duurzame toekomst.",
+          "cta": "Meer weten"
+        }
+      }
+    },
+    "features": {
+      "title": "Waarom Make the CHANGE?",
+      "explore": "Verkennen",
+      "invest": {
+        "title": "Investeer",
+        "description": "Steun geverifieerde biodiversiteitsprojecten en volg uw impact in realtime."
+      },
+      "earn": {
+        "title": "Verdien punten",
+        "description": "Elke investering levert bonuspunten op op basis van uw betrokkenheidsniveau."
+      },
+      "redeem": {
+        "title": "Inwisselen",
+        "description": "Gebruik uw punten om duurzame producten van onze partners te verkrijgen."
+      }
+    },
+    "stats_section": {
+      "title": "Wereldwijde Impact",
+      "active_projects": "Actieve Projecten",
+      "engaged_members": "Betrokken Leden",
+      "ethical_products": "Ethische Producten",
+      "points_generated": "Gegenereerde Punten"
+    },
+    "blog_section": {
+      "title": "Laatste nieuws",
+      "view_all": "Bekijk alle artikelen"
+    },
+    "featured_projects": "Uitgelichte projecten",
+    "view_all_projects": "Alle projecten bekijken",
+    "project_card": {
+      "active": "Actief",
+      "funded": "gefinancierd"
+    },
+    "featured_products": "Populaire producten",
+    "view_all_products": "Alle producten bekijken",
+    "partners": {
+      "title": "Onze Partners",
+      "description": "Wij werken samen met de beste partners om u innovatieve en duurzame oplossingen te bieden"
+    },
+    "empty": {
+      "featured_projects": {
+        "title": "Nog geen uitgelichte projecten",
+        "description": "Onze selecties komen binnenkort online. Ontdek intussen alle beschikbare projecten.",
+        "cta": "Ontdek projecten"
+      },
+      "featured_products": {
+        "title": "Nog geen uitgelichte producten",
+        "description": "Populaire keuzes verschijnen hier binnenkort. Bekijk ondertussen de volledige winkel.",
+        "cta": "Winkel bekijken"
+      },
+      "blog": {
+        "title": "Nog geen gepubliceerde artikelen",
+        "description": "Nieuwe content komt eraan. Kom binnenkort terug op de blog.",
+        "cta": "Bekijk de blog"
+      },
+      "partners": {
+        "title": "Word onze eerste partner",
+        "description": "We openen ons partnernetwerk. Neem contact op om je bij Make the Change aan te sluiten.",
+        "cta_primary": "Partner worden",
+        "cta_secondary": "Partnerruimte"
+      }
+    },
+    "cta": {
+      "title": "Klaar om het verschil te maken?",
+      "description": "Sluit je aan bij onze gemeenschap van verantwoorde investeerders en draag bij aan het behoud van biodiversiteit.",
+      "button": "Account aanmaken",
+      "stats": {
+        "engagement": "Totale Betrokkenheid",
+        "transparency": "100% Transparantie",
+        "community": "Actieve Gemeenschap"
+      }
+    },
+    "steps": {
+      "choose": {
+        "title": "Kies een project",
+        "description": "Blader door onze catalogus van geverifieerde projecten en selecteer de projecten die u belangrijk vindt.",
+        "badges": {
+          "verified_catalog": "Geverifieerde catalogus",
+          "advanced_filters": "Geavanceerde filters"
+        }
+      },
+      "invest": {
+        "title": "Investeer",
+        "description": "Steun projecten met eenmalige investeringen of een maandelijks abonnement.",
+        "features": {
+          "payment_secure": "100% veilige betaling",
+          "total_transparency": "Volledige transparantie van transacties",
+          "measurable_impact": "Meetbare impact vanaf €1"
+        }
+      },
+      "enjoy": {
+        "title": "Geniet",
+        "description": "Volg de impact van uw investeringen en ruil uw punten in voor producten.",
+        "metrics": {
+          "points": "Punten",
+          "rewards": "Beloningen",
+          "badges": "Badges",
+          "impact": "Impact"
+        }
+      },
+      "impact": {
+        "title": "Impact maken",
+        "description": "Volg uw bijdrage in realtime en deel uw prestaties met uw gemeenschap.",
+        "features": {
+          "daily_tracking": "Dagelijkse tracking",
+          "reports": "Impactrapporten",
+          "certificates": "Blockchain-certificaten"
+        }
+      }
+    }
+  },
+  "home_v2": {
+    "hero": {
+      "title": "Doe iets voor de natuur, en krijg producten terug.",
+      "subtitle": "Steun lokale projecten. Je bijdrage wordt meteen omgezet in punten voor ethische producten.",
+      "cta": "Ontdek projecten"
+    },
+    "how_it_works": {
+      "title": "Jouw impact, beloond in 3 stappen.",
+      "step_1": {
+        "title": "1. Kies een project",
+        "description": "Kies een lokaal doel dat je raakt (bos, oceaan, bijenteelt...)."
+      },
+      "step_2": {
+        "title": "2. Steun & spaar punten",
+        "description": "Steun vanaf €1. Het bedrag wordt direct omgezet in punten op je account (€1 = 1 punt).",
+        "check_points": "€1 = 1 punt",
+        "check_secure": "Veilige betaling",
+        "check_verified": "Geverifieerde impact"
+      },
+      "step_3": {
+        "title": "3. Verwen jezelf",
+        "description": "Gebruik je punten in onze ethische shop. Honing, bio-cosmetica en ambachtelijke producten als dank."
+      }
+    },
+    "projects": {
+      "title": "Ze hebben je nodig",
+      "view_all": "Bekijk alle projecten",
+      "support_cta": "Steun dit project",
+      "collected_suffix": "ingezameld",
+      "goal_prefix": "Doel:"
+    },
+    "shop": {
+      "title": "Verwen jezelf met je punten",
+      "view_all": "Bekijk de volledige shop",
+      "discover": "Ontdekken",
+      "points_label": "punten"
+    },
+    "gamification": {
+      "title": "Ecologie wordt eindelijk een collectief spel.",
+      "description": "Biodiversiteit redden hoeft niet alleen. Vul je BioDex aan, houd je series vol en sluit je aan bij een tribe.",
+      "cta": "Ontdek de community",
+      "biodex": {
+        "title": "BioDex (Kerkuil)",
+        "subtitle": "Levende collectie",
+        "description": "Verzamel de soorten die je helpt beschermen."
+      },
+      "streak": {
+        "title": "Series",
+        "description": "Blijf consequent en verdien bonuspunten."
+      },
+      "tribes": {
+        "title": "Tribes",
+        "description": "Bereik gezamenlijke doelen met je tribe."
+      }
+    },
+    "ecosystem": {
+      "title": "Zij maken dit avontuur mogelijk.",
+      "subtitle": "Gecertificeerde NGO's, lokale producenten en betrouwbare ethische merken."
+    },
+    "faq": {
+      "title": "Volledige transparantie.",
+      "subtitle": "Vragen zijn normaal. Hier zijn heldere antwoorden.",
+      "items": {
+        "model": {
+          "question": "Hoe kunnen jullie producten aanbieden in ruil voor steun?",
+          "answer": "Het is een positieve kringloop. Je bijdrage gaat rechtstreeks naar projecten op het terrein. In ruil stellen onze producenten en ambachtslieden producten beschikbaar. €1 steun = 1 punt, zonder verborgen kosten."
+        },
+        "freedom": {
+          "question": "Moet ik me maandelijks engageren?",
+          "answer": "Nee. Je bent volledig vrij. Je kunt eenmalig steunen of maandelijks bijdragen voor regelmatige impact. Stoppen kan op elk moment met één klik."
+        },
+        "impact": {
+          "question": "Hoe weet ik dat mijn actie echt impact heeft?",
+          "answer": "In de app volg je projectvoortgang via de activity feed. Je BioDex en tribe-statistieken worden bijgewerkt met geverifieerde velddata."
+        }
+      }
+    },
+    "final_cta": {
+      "title": "Klaar om het verschil te maken?",
+      "subtitle": "Word deel van onze gemeenschap van betrokken burgers en draag concreet bij aan biodiversiteit.",
+      "cta": "Ontdek projecten",
+      "microtext": "Gratis registratie in 30 seconden.",
+      "reassurance": {
+        "secure": "100% veilige betaling",
+        "impact": "Geverifieerde en meetbare impact",
+        "points": "€1 steun = 1 shop punt"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Mijn dashboard",
+    "welcome": "Welkom",
+    "overview": {
+      "title": "Overzicht",
+      "total_invested": "Totaal geïnvesteerd",
+      "points_balance": "Puntensaldo",
+      "projects_supported": "Ondersteunde projecten",
+      "orders_completed": "Bestellingen",
+      "kyc_status": "KYC Status",
+      "levels": {
+        "explorateur": "Verkenner",
+        "protecteur": "Beschermer",
+        "ambassadeur": "Ambassadeur"
+      },
+      "kyc": {
+        "pending": "In afwachting",
+        "light": "Lichte verificatie",
+        "complete": "Geverifieerd",
+        "rejected": "Geweigerd"
+      }
+    },
+    "recent_activity": "Recente activiteit",
+    "quick_actions": {
+      "title": "Snelle acties",
+      "browse_projects": "Projecten bekijken",
+      "browse_products": "Winkel bekijken",
+      "view_investments": "Mijn investeringen bekijken"
+    },
+    "settings": {
+      "title": "Voorkeuren & Account",
+      "description": "Beheer uw accountinstellingen",
+      "general": {
+        "language": "Taal",
+        "timezone": "Tijdzone"
+      },
+      "privacy": {
+        "title": "Privacy & Toestemmingen",
+        "public_profile": {
+          "label": "Openbaar Profiel",
+          "description": "Maakt het mogelijk om in het klassement te verschijnen en een openbaar profiel te hebben."
+        },
+        "marketing": {
+          "label": "Marketingcommunicatie",
+          "description": "Ontvang nieuws over het platform en projecten."
+        }
+      },
+      "socials": {
+        "title": "Sociale Netwerken",
+        "linkedin": "LinkedIn",
+        "instagram": "Instagram",
+        "twitter": "X (Twitter)"
+      },
+      "save": "Voorkeuren opslaan"
+    }
+  },
+  "checkout": {
+    "title": "Afrekenen",
+    "hero": {
+      "badge": "Veilig afrekenen",
+      "description": "Rond je bestelling af in 3 stappen. {count} artikel(en) klaar om te bevestigen.",
+      "security_note": "Beveiligde transacties met realtime servercontrole.",
+      "shipping_note": "Snelle levering zonder extra kosten."
+    },
+    "steps": {
+      "cart": "Winkelwagen",
+      "address": "Adres",
+      "confirm": "Bevestigen",
+      "hints": {
+        "cart": "Controleer je artikelen en aantallen",
+        "address": "Vul je verzendadres in",
+        "confirm": "Kies je betaalmethode"
+      },
+      "step_indicator": "Stap {current}/{total}"
+    },
+    "validation": {
+      "first_name_required": "Voornaam verplicht",
+      "last_name_required": "Achternaam verplicht",
+      "address_required": "Adres verplicht",
+      "city_required": "Stad verplicht",
+      "postal_code_required": "Postcode verplicht",
+      "country_required": "Land verplicht"
+    },
+    "empty": {
+      "title": "Uw winkelwagen is leeg",
+      "description": "Voeg producten toe voordat u afrekent.",
+      "cta": "Winkel bekijken"
+    },
+    "header": {
+      "items_count": "{count} artikel(en)",
+      "back": "Terug",
+      "edit": "Bewerken"
+    },
+    "errors": {
+      "stale_cart": {
+        "title": "Update vereist",
+        "description": "Sommige items in uw winkelwagen hebben verouderde prijzen. Leeg uw winkelwagen en voeg de items opnieuw toe om in euro's te betalen.",
+        "action": "Winkelwagen legen en terug naar winkel"
+      },
+      "insufficient_points_server": "Uw saldo is server-side gecontroleerd en is onvoldoende om deze bestelling te bevestigen.",
+      "insufficient_points": "Onvoldoende punten om deze bestelling te bevestigen.",
+      "generic": "Er is een fout opgetreden. Probeer het opnieuw."
+    },
+    "actions": {
+      "earn_points": "Punten verdienen",
+      "view_balance": "Saldo bekijken",
+      "continue": "Doorgaan",
+      "confirm_points": "Bevestigen (Punten)",
+      "pay_simulation": "Betalen (Simulatie)"
+    },
+    "summary": {
+      "title": "Samenvatting",
+      "other_items": "+{count} ander(e) artikel(en)",
+      "total": "Totaal",
+      "total_order": "Totaal bestelling",
+      "items_label": "{count} artikel(en)",
+      "shipping": "Verzending",
+      "shipping_free": "Gratis",
+      "payment_method": "Betaalmethode",
+      "saved_address": "Verzendadres",
+      "no_address": "Geen adres ingevuld",
+      "points_method": "Betaling met punten",
+      "card_method": "Kaart (simulatie)",
+      "sticky_note": "Je kunt je gegevens nog aanpassen voor de definitieve bevestiging."
+    },
+    "address": {
+      "title": "Verzendadres",
+      "subtitle": "Vul een volledig adres in om de verwerking te versnellen.",
+      "preview": "Adresvoorbeeld",
+      "labels": {
+        "first_name": "Voornaam",
+        "last_name": "Achternaam",
+        "street": "Adres",
+        "city": "Stad",
+        "postal_code": "Postcode",
+        "country": "Land"
+      }
+    },
+    "payment": {
+      "title": "Betaalmethode",
+      "points": "Mijn Punten",
+      "balance": "Saldo: {amount} ptn",
+      "card": "Creditcard",
+      "simulation": "Simulatie (Euro's)",
+      "selected": "Geselecteerd",
+      "points_help": "Directe betaling via je huidige saldo.",
+      "card_help": "Simulatie van betaling in euro's (testmodus).",
+      "preview_title": "Laatste controle",
+      "confirmation_title": "Bevestiging",
+      "current_balance": "Huidig saldo",
+      "after_purchase": "Na aankoop",
+      "total_to_pay": "Totaal te betalen",
+      "simulated_notice": "Er wordt geen echte betaling uitgevoerd."
+    },
+    "footer": {
+      "no_hidden_fees": "Geen verborgen kosten.",
+      "status": {
+        "ok": "OK",
+        "insufficient": "Onvoldoende",
+        "update_required": "Update nodig"
+      }
+    },
+    "success": {
+      "badge": "Bestelling voltooid",
+      "title": "Bestelling bevestigd",
+      "subtitle": "Bedankt voor je aankoop. Referentie #{orderId}.",
+      "paid": "Betaald",
+      "date": "Datum",
+      "total": "Totaal",
+      "order_summary": "Besteloverzicht",
+      "fallback_product": "Product",
+      "more_items": "+{count} extra artikel(en)",
+      "actions": {
+        "orders": "Mijn bestellingen bekijken",
+        "continue": "Verder winkelen"
+      }
+    },
+    "cart_page": {
+      "snackbar": {
+        "cleared": "Winkelwagen geleegd",
+        "item_removed": "Artikel verwijderd",
+        "undo": "Ongedaan maken"
+      },
+      "continue_shopping": "Verder winkelen",
+      "badge": "Je winkelwagen",
+      "hero_title_prefix": "Impact",
+      "hero_title_highlight": "overzicht.",
+      "clear_cart": "Winkelwagen legen",
+      "out_of_stock_alert": "Een artikel is niet op voorraad.",
+      "subtotal": "Subtotaal",
+      "shipping": "Verzending",
+      "free_shipping": "Gratis",
+      "checkout": "Afrekenen",
+      "trust": {
+        "payment_secure": "Veilige betaling",
+        "impact": "100% Impact"
+      },
+      "instant_delivery": {
+        "title": "Directe levering",
+        "description": "Je impactcredits worden direct na bevestiging op je account bijgeschreven."
+      },
+      "mobile_bar": {
+        "next_step": "Volgende stap: voeg je verzendgegevens toe.",
+        "empty_state": "Voeg een product toe om verder te gaan.",
+        "out_of_stock_state": "Verwijder niet-beschikbare artikelen om door te gaan.",
+        "continue_to_address": "Verder naar adres",
+        "remove_unavailable": "Niet-beschikbaar artikel verwijderen",
+        "view_details": "Besteldetails tonen",
+        "hide_details": "Besteldetails verbergen"
+      },
+      "desktop_columns": {
+        "product": "Product",
+        "quantity": "Aantal",
+        "total": "Totaal"
+      }
+    }
+  },
+  "projects": {
+    "title": "Onze projecten",
+    "subtitle": "Ontdek en steun geverifieerde biodiversiteitsprojecten",
+    "filter": {
+      "all": "Alle",
+      "active": "Actief",
+      "completed": "Voltooid",
+      "search_placeholder": "Zoek een project...",
+      "reset_filters": "Filters resetten",
+      "empty_description": "Probeer uw filters aan te passen of kom later terug om nieuwe projecten te ontdekken.",
+      "featured": "Uitgelicht",
+      "status": {
+        "active": "Actief",
+        "completed": "Voltooid",
+        "all": "Alle"
+      },
+      "location": {
+        "unspecified": "Locatie niet gespecificeerd"
+      },
+      "progress": {
+        "label": "Voortgang",
+        "collected": "opgehaald",
+        "goal": "Doel"
+      },
+      "cta": "Bekijk project"
+    },
+    "card": {
+      "funded": "gefinancierd",
+      "goal": "Doel",
+      "view_details": "Details bekijken"
+    },
+    "detail": {
+      "about": "Over het project",
+      "impact": "Impact",
+      "updates": "Updates",
+      "invest_now": "Nu investeren",
+      "funding_closed": "Financiering gesloten",
+      "share": "Delen",
+      "partner_label_contribution": "Terreinpartner",
+      "partner_label_support": "Partnerproducent",
+      "funding_title_contribution": "Bijdragedoelstelling",
+      "funding_title_support": "Ondersteuningsdoelstelling",
+      "funding_subtext_contribution": "Herstel, veldmonitoring en materiaal. Kosten worden duidelijk weergegeven vóór betaling.",
+      "funding_subtext_support": "Apparatuur, veldmonitoring, ketenopbouw en valorisatie van partnerproducten.",
+      "context_biodiversity": "Biodiversiteitsproject",
+      "context_beehive": "Bijkhouders ondersteund",
+      "context_marine": "Mariene restauratie",
+      "context_orchard": "Producenten ondersteund",
+      "context_other": "Lokale keten",
+      "proof_monitoring": "Veldmonitoring",
+      "proof_biodex": "BioDex-trace inbegrepen",
+      "proof_credits": "Impactkredieten inbegrepen",
+      "cta_contribute": "Bijdragen aan dit project",
+      "cta_support": "Dit project steunen",
+      "support_finances": "Uw steun financiert",
+      "cta_details": "Volledig project bekijken",
+      "similar_ocean": "Andere oceaangerelateerde projecten",
+      "similar_land": "Andere levende landprojecten",
+      "similar_pollinators": "Andere projecten met bestuivers"
+    },
+    "empty": "Geen projecten gevonden",
+    "detail_page": {
+      "back_to_list": "Terug naar de projectenlijst",
+      "cover": {
+        "status_active": "Financiering loopt",
+        "status_closed": "Gesloten",
+        "launched_on": "Gelanceerd op {date}"
+      },
+      "main": {
+        "story_title": "Verhaal van het project",
+        "gallery_title": "Fotogalerij",
+        "gallery_image_alt": "{name} - Afbeelding {index}",
+        "impact_title": "Verwachte impact",
+        "ecological": {
+          "title": "Ecologisch",
+          "description": "Overgang naar duurzame biologische landbouw"
+        },
+        "local": {
+          "title": "Lokaal",
+          "description": "Steun voor lokale economie en korte ketens"
+        },
+        "durable": {
+          "title": "Duurzaam",
+          "description": "Economische levensvatbaarheid op lange termijn voor de producent"
+        }
+      },
+      "sidebar": {
+        "status_closed": "Gesloten",
+        "collected": "Opgehaald",
+        "risk_prefix": "Investeren houdt risico in.",
+        "risk_learn_more": "Meer weten",
+        "investors": "Investeerders",
+        "days_remaining": "Dagen resterend",
+        "share_project": "Project delen",
+        "project_owner": "Projectdrager",
+        "verified": "Geverifieerd",
+        "visit_website": "Bezoek website"
+      }
+    },
+    "support_page": {
+      "back_to_project": "Terug naar project",
+      "title": "Dit project steunen",
+      "supporting": "Je steunt {project}",
+      "steps": {
+        "invest": "Steun",
+        "payment": "Betaling",
+        "confirm": "Bevestiging"
+      },
+      "amount_label": "Hoeveel wil je bijdragen?",
+      "custom_amount_placeholder": "Vrij bedrag (min. €10)",
+      "impact_title": "Geschatte impact",
+      "impact_description": "~{trees} bomen geplant of beschermd",
+      "goal_label": "Projectdoel",
+      "contribution_add": "Jouw bijdrage voegt +{percent}% toe aan het doel",
+      "secure_payment": "100% veilige betaling",
+      "verified_project": "Geverifieerd project",
+      "processing": "Verwerken...",
+      "confirm": "Bevestigen",
+      "confirm_with_amount": "Bevestig {amount}",
+      "legal_prefix": "Door te bevestigen ga je akkoord met onze",
+      "legal_terms": "Algemene Steunvoorwaarden",
+      "legal_suffix": "Je steun is definitief."
+    }
+  },
+  "products": {
+    "title": "Voordelen Partners",
+    "subtitle": "Gebruik uw Impact Credits voor producten van onze lokale producenten",
+    "search_placeholder": "Producten zoeken...",
+    "featured": "Uitgelicht",
+    "product_list": "producten",
+    "view": {
+      "grid": "Raster",
+      "list": "Lijst"
+    },
+    "filters": {
+      "title": "Filters",
+      "active_filters": "Actieve filters",
+      "search_label": "Zoeken",
+      "category_label": "Categorie",
+      "producer_label": "Producent",
+      "tag_label": "Tag",
+      "sort_label": "Sortering",
+      "all_categories": "Alle categorieën",
+      "all_producers": "Alle producenten",
+      "all_tags": "Alle tags",
+      "sort_by": "Sorteren op",
+      "clear_filters": "Filters wissen",
+      "clear_all": "Alles wissen"
+    },
+    "sort": {
+      "featured": "Uitgelicht",
+      "name_asc": "Naam (A-Z)",
+      "name_desc": "Naam (Z-A)",
+      "price_asc": "Prijs (Laag naar Hoog)",
+      "price_desc": "Prijs (Hoog naar Laag)"
+    },
+    "empty_state": {
+      "title": "Geen producten gevonden",
+      "description": "Probeer uw filters of zoektermen aan te passen"
+    },
+    "pagination": {
+      "previous": "Vorige",
+      "next": "Volgende",
+      "page": "Pagina",
+      "of": "van"
+    },
+    "card": {
+      "points": "punten",
+      "add_to_cart": "In winkelwagen",
+      "out_of_stock": "Niet op voorraad",
+      "best_seller": "Best Seller",
+      "low_stock": "Beperkte voorraad",
+      "sold_out": "Uitverkocht",
+      "adding": "Toevoegen...",
+      "added_message": "Toegevoegd aan winkelwagen",
+      "view_action": "Bekijken",
+      "wishlist_action": "Aan favorieten toevoegen",
+      "default_name": "Product",
+      "default_description": "Productbeschrijving"
+    },
+    "detail": {
+      "description": "Beschrijving",
+      "producer": "Producent",
+      "certifications": "Certificeringen",
+      "exchange": "Inwisselen"
+    },
+    "detail_page": {
+      "stock_available": "{count} beschikbaar",
+      "authentic_badge": "Authentiek product",
+      "hero_product_badge": "Uitgelicht product",
+      "or_points": "of {points} punten",
+      "visit_website": "Bezoek website",
+      "back_to_products": "Terug naar winkel",
+      "cta": {
+        "badge": "Duurzame impact",
+        "title_line1": "Steun",
+        "title_line2": "lokale producenten.",
+        "description": "Elke aankoop is een stem voor een duurzamere en eerlijkere toekomst.",
+        "primary": "Ontdek meer producten",
+        "secondary": "Meer informatie"
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Investeer in biodiversiteit, oogst tastbare beloningen.",
+    "quick_links": "Snelle links",
+    "projects": "Projecten",
+    "products": "Producten",
+    "about": "Over ons",
+    "how_it_works": "Hoe het werkt",
+    "support": "Ondersteuning",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Voorwaarden",
+    "contact_us": "Neem contact op",
+    "rights_reserved": "Alle rechten voorbehouden.",
+    "leaderboard": "Klassement",
+    "community": "Gemeenschap",
+    "community_trending": "Trends community",
+    "community_guilds": "Guilds",
+    "community_hashtags": "Hashtags",
+    "community_publish": "Publiceren",
+    "account_shopping": "Account & shoppen",
+    "blog": "Blog",
+    "biodex": "BioDex",
+    "challenges": "Uitdagingen",
+    "address": "Brussel, België",
+    "brand_guidelines": "Merkrichtlijnen",
+    "menu": "Menu",
+    "dashboard": "Dashboard",
+    "profile": "Profiel",
+    "cart": "Winkelwagen",
+    "checkout": "Afrekenen",
+    "login": "Inloggen",
+    "register": "Registreren",
+    "follow_us": "Volg ons"
+  },
+  "profile": {
+    "title": "Mijn profiel",
+    "personal_info": "Persoonlijke informatie",
+    "email": "Email",
+    "first_name": "Voornaam",
+    "last_name": "Achternaam",
+    "phone": "Telefoon",
+    "address": "Adres",
+    "city": "Stad",
+    "postal_code": "Postcode",
+    "country": "Land",
+    "save_changes": "Wijzigingen opslaan",
+    "change_password": "Wachtwoord wijzigen",
+    "current_password": "Huidig wachtwoord",
+    "new_password": "Nieuw wachtwoord",
+    "confirm_new_password": "Bevestig nieuw wachtwoord"
+  },
+  "contributions": {
+    "title": "Mijn bijdragen",
+    "total": "Totaal bijgedragen",
+    "history": "Geschiedenis",
+    "empty": "U heeft nog geen bijdragen",
+    "start_investing": "Projecten ontdekken",
+    "status": {
+      "active": "Actief",
+      "completed": "Voltooid",
+      "pending": "In afwachting"
+    }
+  },
+  "orders": {
+    "title": "Mijn bestellingen",
+    "history": "Bestelgeschiedenis",
+    "empty": "U heeft nog geen bestellingen",
+    "browse_products": "Winkel bekijken",
+    "status": {
+      "pending": "In afwachting",
+      "processing": "Verwerken",
+      "shipped": "Verzonden",
+      "delivered": "Geleverd",
+      "completed": "Voltooid",
+      "cancelled": "Geannuleerd"
+    },
+    "details": "Bestelgegevens"
+  },
+  "points": {
+    "title": "Mijn punten",
+    "balance": "Huidig saldo",
+    "history": "Geschiedenis",
+    "earned": "Verdiend",
+    "spent": "Uitgegeven",
+    "expiring_soon": "Punten verlopen binnenkort",
+    "empty": "Geen puntentransacties"
+  },
+  "about": {
+    "title": "Over Make the CHANGE",
+    "intro": "Make the CHANGE is een innovatief platform dat betrokken burgers verbindt met concrete biodiversiteitsprojecten.",
+    "mission": {
+      "title": "Onze missie",
+      "description": "Biodiversiteitsinvesteringen democratiseren door ze toegankelijk, transparant en lonend te maken.",
+      "heading": {
+        "line1": "Democratiseer",
+        "highlight": "ecologische impact."
+      },
+      "metrics": {
+        "transparency": "Transparant",
+        "active_projects": "Actieve Projecten"
+      },
+      "image_alt": "Biodiversiteitsproject",
+      "community": {
+        "title": "Gemeenschap",
+        "description": "Betrokken voor morgen"
+      }
+    },
+    "values": {
+      "title": "Onze waarden",
+      "transparency": {
+        "title": "Transparantie",
+        "description": "Realtime tracking van uw investeringsimpact.",
+        "verified_label": "Blockchain Verified"
+      },
+      "impact": {
+        "title": "Impact",
+        "description": "Concrete projecten met meetbare resultaten.",
+        "metric_label": "Efficientiewinst"
+      },
+      "community": {
+        "title": "Gemeenschap",
+        "description": "Een betrokken gemeenschap voor biodiversiteit."
+      },
+      "section_badge": "Onze pijlers",
+      "section_heading": {
+        "line1": "Waarden verankerd in",
+        "highlight": "concrete actie."
+      },
+      "section_description": "Wij blijven niet bij beloften. Elke functie van het platform is ontworpen om echte impact te maximaliseren.",
+      "innovation": {
+        "title": "Innovatie",
+        "description": "Tech for Good: AI, satelliet en big data in dienst van de natuur.",
+        "badges": {
+          "ai": "AI",
+          "iot": "IoT"
+        }
+      }
+    },
+    "hero": {
+      "overline": "HET COLLECTIEF",
+      "title": "Digitaal in dienst van het leven.",
+      "subtitle": "Make the Change is meer dan een app. Het is een burgercollectief dat digitale acties omzet in concrete daden voor de natuur. Herwin jouw deel in de verandering.",
+      "imageAlt": "Donker mistig woud",
+      "badge": "Ons Verhaal",
+      "cards": {
+        "global": {
+          "title": "Global",
+          "subtitle": "Impact"
+        },
+        "nature": "Natuur",
+        "social": "Sociaal"
+      }
+    },
+    "genesis": {
+      "title": "Van een studentenscriptie naar een wereldwijd ecosysteem.",
+      "paragraph1": "Meer dan 5 jaar geleden ontstond het idee van Make the Change op de schoolbanken. De overtuiging was simpel: het beschermen van de natuur wekt schuldgevoelens op, terwijl het motivatie zou moeten geven.",
+      "paragraph2": "Na jaren van onderzoek, onafgewerkte prototypes en reizen om de realiteit op het terrein te begrijpen (van België tot Madagascar), drong één waarheid zich op.",
+      "paragraph3": "Om biodiversiteit te redden, moesten we de codes van onze generatie gebruiken: spel, technologie en transparantie."
+    },
+    "model": {
+      "overline": "EEN DEUGDELIJKE CIRKEL, VAN DIGITAAL NAAR REËEL",
+      "gamification": {
+        "title": "Spelen om te leren.",
+        "description": "Acties ondernemen voor de planeet mag geen karwei meer zijn. We gebruiken gamificatie om uw dagelijkse inspanningen om te zetten in een spannend avontuur."
+      },
+      "circular": {
+        "title": "De aarde steunen, haar bewakers steunen.",
+        "description": "Uw digitale betrokkenheid ondersteunt rechtstreeks biodiversiteitsprojecten op het terrein. In ruil creëren deze herstelde gronden lokale rijkdom (zoals honing of ambachtelijke producten). Deze producten worden aan ons teruggegeven en wij bieden ze u aan in ruil voor uw impactkredieten. De cirkel is rond."
+      },
+      "transparency": {
+        "title": "Traceerbare impact.",
+        "description": "Transparantie boven beloften: gedocumenteerde projecten, geïdentificeerde partners en educatieve impact. Geen greenwashing — u weet precies welke olijfboom, welke bijenkorf of welke soort u vandaag heeft geholpen."
+      }
+    },
+    "field_proof": {
+      "title": "Al verbonden met het terrein",
+      "description": "Jarenlang werkt het collectief al samen met producenten, imkers, verenigingen en lokale actoren in België, Madagascar en andere gebieden die zich inzetten voor de natuur.",
+      "projects": {
+        "apiculture": "Imkerij in Madagascar",
+        "corals": "Koraalrestauratie",
+        "olives": "Eeuwenoude olijfbomen",
+        "partners": "Geverifieerde lokale partners"
+      }
+    },
+    "timeline": {
+      "overline": "ONS VERHAAL",
+      "title": "Het lange spel",
+      "events": {
+        "y2019": "Studentenidee",
+        "y2021": "Eerste prototypes",
+        "y2023": "Veldwerk Madagascar",
+        "y2025": "V1 publieke lancering",
+        "y2026": "Europees collectief"
+      }
+    },
+    "team": {
+      "title": "Zij die waken over het collectief.",
+      "subtitle": "Twee gezichten, één overtuiging: actie voor biodiversiteit aantrekkelijk maken.",
+      "gregory": {
+        "name": "Grégory Steisel",
+        "badge": "Leiderschap",
+        "role": "INITIATOR & VISIONAIR",
+        "quote": "We willen een wereld creëren waarin het beschermen van de natuur geen beperking meer is, maar een spel waar iedereen wint: de natuur, lokale producenten en jij.",
+        "linkedinUrl": "https://www.linkedin.com/in/steisel/",
+        "linkedinLabel": "Grégory Steisel op LinkedIn",
+        "bio": "Als gepassioneerde ondernemer bouwt Gregory al tien jaar bruggen tussen technologische innovatie en duurzame impact. Zijn visie: een ecosysteem waarin elke individuele actie leidt tot concrete biodiversiteitsherstel wereldwijd."
+      },
+      "bartosz": {
+        "name": "Bartosz Krynski",
+        "badge": "Technologie",
+        "role": "ARCHITECT & BOUWER",
+        "quote": "Een idee overleeft alleen als je het een lichaam geeft. Mijn rol is de motor van dit collectief te smeden en de kortste technologische brug te bouwen tussen uw telefoon en de natuur.",
+        "linkedinUrl": "https://www.linkedin.com/in/bartosz-krynski/",
+        "linkedinLabel": "Bartosz Krynski op LinkedIn",
+        "bio": "Als architect van het onzichtbare vertaalt Bartosz blockchaincomplexiteit naar een vloeiende en veilige gebruikerservaring. Hij zorgt ervoor dat elke regel code de missie ondersteunt: de integriteit en impact van elke investering garanderen."
+      }
+    },
+    "letter": {
+      "body": "Onze ambitie: van Make the Change een van de grootste burgercollectieven in Europa te maken, gewijd aan de levende natuur. Een ecosysteem waar elke swipe op een scherm een zaad plant, waar elke voltooide uitdaging een habitat herstelt, en waar collectieve actie een tweede natuur wordt. Het collectief wacht alleen nog op u.",
+      "signature": "— De oprichters, Grégory & Bartosz"
+    },
+    "cta": {
+      "label": "Terug naar mijn Impact",
+      "badge": "Sluit je aan bij de beweging",
+      "title": {
+        "line1": "Samen beschermen we",
+        "line2": "ons erfgoed."
+      },
+      "description": "Elke actie telt. Zet jouw betrokkenheid om in echte, meetbare impact voor biodiversiteit.",
+      "primary": "Nu starten",
+      "secondary": "Projecten bekijken",
+      "not_connected": "Sluit je aan bij het collectief",
+      "no_faction": "Kies mijn factie",
+      "no_subscription": "Ontdek abonnementen",
+      "ready": "Toegang tot uitdagingen"
+    }
+  },
+  "how_it_works": {
+    "title": "Hoe het werkt",
+    "subtitle": "Drie eenvoudige stappen om bij te dragen aan biodiversiteit",
+    "steps": {
+      "choose": {
+        "title": "1. Kies een project",
+        "description": "Blader door onze catalogus van geverifieerde projecten en selecteer de projecten die u belangrijk vindt.",
+        "badges": {
+          "verified_catalog": "Geverifieerde catalogus",
+          "advanced_filters": "Geavanceerde filters"
+        }
+      },
+      "invest": {
+        "title": "2. Investeer",
+        "description": "Steun projecten met eenmalige investeringen of een maandelijks abonnement.",
+        "features": {
+          "payment_secure": "100% veilige betaling",
+          "total_transparency": "Volledige transparantie van transacties",
+          "measurable_impact": "Meetbare impact vanaf €1"
+        }
+      },
+      "enjoy": {
+        "title": "3. Geniet",
+        "description": "Volg de impact van uw investeringen en ruil uw punten in voor producten.",
+        "metrics": {
+          "points": "Punten",
+          "rewards": "Beloningen",
+          "badges": "Badges",
+          "impact": "Impact"
+        }
+      }
+    },
+    "tiers": {
+      "title": "Onze plannen",
+      "explorer": {
+        "title": "Verkenner",
+        "price": "Gratis",
+        "description": "Ontdek het platform zonder verplichting",
+        "features": {
+          "access_projects": "Toegang tot alle projecten",
+          "realtime_tracking": "Realtime impactopvolging",
+          "monthly_newsletter": "Exclusieve maandelijkse nieuwsbrief"
+        },
+        "cta": "Start je avontuur"
+      },
+      "protector": {
+        "title": "Beschermer",
+        "price": "Vanaf €50",
+        "description": "Eenmalige investeringen met bonus",
+        "badge": "Meest gekozen",
+        "features": {
+          "all_explorer": "Alles van Verkenner inbegrepen",
+          "points_bonus": "Puntenbonus (30-50%)",
+          "investment_certificate": "Officieel investeringscertificaat",
+          "priority_access": "Prioritaire toegang tot projecten"
+        },
+        "cta": "Word Beschermer"
+      },
+      "ambassador": {
+        "title": "Ambassadeur",
+        "price": "Vanaf €18/maand",
+        "description": "Premium abonnement met exclusieve voordelen",
+        "features": {
+          "all_protector": "Alles van Beschermer inbegrepen",
+          "monthly_points": "Automatische maandelijkse punten",
+          "events": "Exclusieve events & meetups",
+          "vip_support": "Prioritaire VIP-support"
+        },
+        "cta": "Word elite-lid"
+      },
+      "per_month": "/maand"
+    },
+    "interactive_badge": "Interactieve gids",
+    "cta": {
+      "title_prefix": "Klaar om",
+      "title_highlight": "het verschil te maken?",
+      "description": "Sluit je aan bij een community van duizenden investeerders die hun spaargeld al omzetten in concrete impact.",
+      "primary": "Maak mijn account",
+      "secondary": "Bekijk projecten"
+    },
+    "trust": {
+      "secure": "Veilig",
+      "support": "Support",
+      "entry_fee": "Instapkost"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Beheerder Dashboard",
+      "welcome": "Welkom in uw beheergebied",
+      "statistics": "Statistieken"
+    },
+    "products": {
+      "title": "Productbeheer",
+      "new_product": "Nieuw Product",
+      "product_list": "Productlijst",
+      "name": "Productnaam",
+      "price": "Prijs",
+      "actions": "Acties",
+      "search_placeholder": "Producten zoeken...",
+      "filters": {
+        "all_partners": "Alle partners",
+        "all_categories": "Alle categorieën",
+        "sort_by": "Sorteren op",
+        "tags_placeholder": "Tags...",
+        "active_only": "Alleen actieve",
+        "clear_filters": "Filters wissen",
+        "clear_all_filters": "Alle filters wissen",
+        "reset": "Opnieuw instellen"
+      },
+      "sort": {
+        "newest": "Meest recent",
+        "oldest": "Oudste",
+        "name_asc": "Naam (A-Z)",
+        "name_desc": "Naam (Z-A)",
+        "price_asc": "Prijs oplopend",
+        "price_desc": "Prijs aflopend",
+        "featured": "Uitgelicht eerst"
+      },
+      "stock": {
+        "increase": "Voorraad verhogen",
+        "decrease": "Voorraad verlagen",
+        "label": "voorraad",
+        "points_label": "ptn"
+      },
+      "visibility": {
+        "hide": "Product verbergen",
+        "show": "Product tonen",
+        "visible": "Zichtbaar",
+        "hidden": "Verborgen"
+      },
+      "filters_tooltip": {
+        "category": "Filteren op categorie: {name}",
+        "subcategory": "Filteren op subcategorie: {name}",
+        "producer": "Filteren op producent: {name}",
+        "tag": "Filteren op tag: {tag}",
+        "featured": "Filteren op uitgelichte producten"
+      },
+      "other_tags": "{count} andere",
+      "filter_modal": {
+        "partner": "Partner",
+        "category": "Categorie",
+        "tags": "Tags",
+        "active_only_description": "Toon alleen actieve items"
+      },
+      "empty_state": {
+        "title": "Geen producten",
+        "description": "Geen resultaten voor deze filters."
+      },
+      "error": {
+        "loading_title": "Laadprobleem",
+        "loading_description": "Kan producten niet laden",
+        "retry": "Opnieuw proberen"
+      },
+      "status": {
+        "active": "Actief",
+        "inactive": "Inactief",
+        "changing": "Wijzigen...",
+        "activate": "Activeren",
+        "deactivate": "Deactiveren",
+        "toggle_tooltip": "Klik om het product te {action}",
+        "modal": {
+          "title": "Product {action}",
+          "description": {
+            "activate": "Het product wordt zichtbaar in de winkel en beschikbaar voor verkoop.",
+            "deactivate": "Het product wordt uit de winkel gehaald en niet meer beschikbaar voor verkoop."
+          },
+          "cancel": "Annuleren"
+        }
+      },
+      "partner": {
+        "none": "Geen partner",
+        "loading": "Laden...",
+        "not_found": "Partner niet gevonden",
+        "view_tooltip": "Partner {name} bekijken"
+      },
+      "featured": {
+        "short": "Uitgelicht",
+        "full": "Uitgelicht"
+      },
+      "details": {
+        "show": "Details tonen",
+        "hide": "Details verbergen"
+      },
+      "edit": {
+        "sections": {
+          "general": "Algemene Informatie",
+          "pricing": "Prijs & Configuratie",
+          "images": "Afbeeldingen",
+          "advanced_settings": "Advanced Settings",
+          "status_visibility": "Status & Visibility",
+          "commercial": "Commercial Information",
+          "logistics": "Logistics & Shipping",
+          "categorization": "Categorization & Tags",
+          "lifecycle": "Lifecycle",
+          "seo": "SEO & Referencing",
+          "product_details": "Product Details"
+        },
+        "fields": {
+          "name": "Productnaam",
+          "slug": "Slug",
+          "short_description": "Korte Beschrijving",
+          "description": "Beschrijving",
+          "price_points": "Prijs in Punten",
+          "stock_quantity": "Voorraad",
+          "min_tier": "Minimum Tier",
+          "fulfillment_method": "Uitvoeringsmethode",
+          "is_active": "Product Active",
+          "featured": "Featured Product",
+          "is_hero_product": "Hero Product",
+          "price_eur_equivalent": "EUR Equivalent Price",
+          "weight_grams": "Weight (grams)",
+          "origin_country": "Origin Country",
+          "partner_source": "Partner Source",
+          "category_id": "Main Category",
+          "secondary_category_id": "Secondary Category",
+          "tags": "Tags",
+          "tags_description": "Separated by commas",
+          "launch_date": "Launch Date",
+          "discontinue_date": "Discontinue Date",
+          "seo_title": "SEO Title",
+          "seo_title_description": "Maximum 60 characters",
+          "seo_description": "SEO Description",
+          "seo_description_description": "Maximum 160 characters",
+          "allergens": "Allergens",
+          "allergens_description": "Separated by commas",
+          "certifications": "Certifications",
+          "certifications_description": "Organic, fair trade, etc. Separated by commas"
+        },
+        "placeholders": {
+          "name": "Productnaam",
+          "slug": "product-slug",
+          "short_description": "Korte productbeschrijving...",
+          "description": "Gedetailleerde productbeschrijving...",
+          "min_tier": "Selecteer een tier",
+          "fulfillment_method": "Selecteer een methode"
+        },
+        "blur_system": {
+          "title": "🚀 Schaalbaar DB Blur Systeem",
+          "images": "Afbeeldingen",
+          "with_blur": "Met blur",
+          "missing": "Ontbreekt",
+          "coverage": "Dekking",
+          "loading": "Blur hashes laden vanuit DB..."
+        },
+        "images": {
+          "add": "Afbeeldingen toevoegen"
+        },
+        "fulfillment": {
+          "dropship": "Dropshipping",
+          "stock": "In Stock",
+          "ondemand": "On Demand"
+        },
+        "tiers": {
+          "all": "All levels",
+          "explorateur": "Explorer",
+          "protecteur": "Protector",
+          "ambassadeur": "Ambassador"
+        },
+        "status": {
+          "active": "Active",
+          "active_description": "The product is visible to users",
+          "featured": "Featured",
+          "featured_description": "Priority display in lists",
+          "hero": "Hero Product",
+          "hero_description": "Special highlight on homepage"
+        },
+        "toast": {
+          "error": {
+            "title": "Save Error",
+            "description": "An unknown error occurred while saving."
+          },
+          "success": {
+            "title": "Product Updated",
+            "description": "Changes have been saved successfully."
+          }
+        },
+        "errors": {
+          "missing_id": {
+            "title": "Missing Product ID",
+            "description": "The product identifier is invalid or missing in the URL."
+          },
+          "not_found": {
+            "title": "Product Not Found",
+            "description": "The requested product does not exist or has been deleted."
+          },
+          "loading": {
+            "title": "Loading Error",
+            "description": "An error occurred while loading the product."
+          }
+        },
+        "loading": {
+          "title": "Loading Product",
+          "description": "Please wait while loading data..."
+        },
+        "subtitle": "Product",
+        "no_slug": "No slug"
+      }
+    },
+    "projects": {
+      "title": "Projectbeheer",
+      "new_project": "Nieuw Project",
+      "project_list": "Projectlijst",
+      "map_view": "Kaartweergave",
+      "name": "Projectnaam",
+      "location": "Locatie",
+      "status": "Status",
+      "investment_goal": "Investeringsdoel"
+    },
+    "partners": {
+      "title": "Partnerbeheer",
+      "description": "Partnerbeheer"
+    },
+    "orders": {
+      "title": "Bestellingbeheer",
+      "description": "Bestelling tracking"
+    },
+    "sidebar": {
+      "dashboard": {
+        "label": "Dashboard",
+        "description": "Overzicht en statistieken"
+      },
+      "management": {
+        "label": "Beheer"
+      },
+      "logout": "Uitloggen",
+      "close_menu": "Navigatiemenu sluiten",
+      "main_navigation": "Hoofdnavigatie",
+      "mobile_navigation_menu": "Mobiele navigatiemenu"
+    },
+    "subscriptions": {
+      "title": "Abonnementenbeheer",
+      "new_subscription": "Nieuw Abonnement",
+      "subscription_list": "Abonnementenlijst",
+      "user": "Gebruiker",
+      "plan": "Plan",
+      "status": "Status",
+      "start_date": "Startdatum",
+      "end_date": "Einddatum"
+    },
+    "users": {
+      "title": "Gebruikersbeheer",
+      "description": "Beheer gebruikersaccounts, hun niveaus en KYC-status.",
+      "new_user": "Nieuwe gebruiker",
+      "user_list": "Gebruikerslijst",
+      "search_placeholder": "Zoeken op naam of e-mail...",
+      "empty_state": {
+        "title": "Geen gebruikers",
+        "description": "Geen resultaten voor deze filters."
+      }
+    },
+    "common": {
+      "retry": "Retry",
+      "preview": "Preview",
+      "select_placeholder": "Select...",
+      "breadcrumbs": {
+        "dashboard": "Dashboard",
+        "products": "Products"
+      }
+    }
+  },
+  "ui": {
+    "view_modes": {
+      "grid": "Raster",
+      "list": "Lijst",
+      "map": "Kaart"
+    }
+  },
+  "metadata": {
+    "title": "Make the CHANGE - Ecologisch Platform",
+    "description": "Investeer in ecologische projecten en ontdek duurzame producten"
+  },
+  "partner": {
+    "products": {
+      "title": "Producten"
+    },
+    "projects": {
+      "title": "Projecten"
+    },
+    "profile": {
+      "title": "Profiel"
+    },
+    "orders": {
+      "title": "Bestellingen"
+    }
+  },
+  "brand_guidelines": {
+    "badge": "Designsysteem",
+    "title": "Merkrichtlijnen Make the Change",
+    "subtitle": "Officieel referentiekader om visuele identiteit, schrijfstijl en productuitvoering op elkaar af te stemmen.",
+    "last_updated": "Laatste update: februari 2026",
+    "nav": {
+      "overview": "Overzicht",
+      "logo": "Logo",
+      "colors": "Kleuren",
+      "typography": "Typografie",
+      "voice": "Schrijfstijl",
+      "assets": "Middelen"
+    },
+    "metadata": {
+      "overview": {
+        "title": "Overzicht",
+        "description": "Merkprincipes, governance en consistentiekader voor Make the Change."
+      },
+      "logo": {
+        "title": "Logo",
+        "description": "Regels voor logogebruik, goedgekeurde varianten en veelvoorkomende fouten."
+      },
+      "colors": {
+        "title": "Kleuren",
+        "description": "Merkpalet, compositieratio en koppeling met UI CSS-tokens."
+      },
+      "typography": {
+        "title": "Typografie",
+        "description": "Typografische schaal, leeshiërarchie en best practices voor UI-teksten."
+      },
+      "voice": {
+        "title": "Schrijfstijl",
+        "description": "Redactionele principes en microcopy-voorbeelden voor consistente communicatie."
+      },
+      "assets": {
+        "title": "Middelen",
+        "description": "Catalogus van beschikbare merkbestanden, status en toegang tot de kit."
+      }
+    },
+    "overview": {
+      "eyebrow": "Merkfundamenten",
+      "title": "Bouw een consistent merk over alle touchpoints heen.",
+      "intro": "Dit kader geldt voor product, marketing, support en partnercommunicatie. Elke nieuwe interface moet hieraan voldoen voor release.",
+      "pillars": {
+        "trust": {
+          "title": "Vertrouwen",
+          "description": "Communiceer helder, controleerbaar en transparant."
+        },
+        "community": {
+          "title": "Collectieve impact",
+          "description": "Benadruk gedeelde waarde en de rol van de community."
+        },
+        "innovation": {
+          "title": "Nuttige innovatie",
+          "description": "Gebruik technologie om te vereenvoudigen, niet om te overbelasten."
+        },
+        "authenticity": {
+          "title": "Authenticiteit",
+          "description": "Werk met echte producenten, meetbare impact en concrete bewijzen."
+        }
+      },
+      "principles_title": "Beslisprincipes",
+      "principles": {
+        "item1": "Een pagina moet binnen 5 seconden begrijpelijk zijn.",
+        "item2": "Visuele keuzes moeten een bedrijfsdoel ondersteunen.",
+        "item3": "Gebruik altijd gedeelde design-system tokens en componenten.",
+        "item4": "Content moet gelokaliseerd en gevalideerd zijn in FR/EN/NL.",
+        "item5": "Elke uitzondering op deze gids moet gedocumenteerd en goedgekeurd zijn."
+      },
+      "governance_title": "Governance",
+      "governance": {
+        "item1": "Product + Design keuren updates van richtlijnen goed.",
+        "item2": "Engineering valideert technische conformiteit voor merge.",
+        "item3": "Marketing valideert toon en boodschap voor publieke communicatie."
+      }
+    },
+    "logo": {
+      "title": "Regels voor logogebruik",
+      "intro": "Het Make the Change logo is een kernasset. Volg strikt de varianten, minimale afmetingen en vrijruimte.",
+      "main_logo_title": "Primair logo",
+      "main_logo_description": "De primaire versie gebruik je op standaard product- en marketingsurfaces. Dit is de default op lichte achtergronden.",
+      "variations_title": "Toegestane varianten",
+      "variations": {
+        "full": "Volledige versie",
+        "icon": "Alleen icoon",
+        "dark": "Versie voor donkere achtergrond",
+        "light": "Versie voor lichte achtergrond"
+      },
+      "clear_space_title": "Vrije ruimte",
+      "clear_space_rule": "Houd rondom het logo minimaal vrije ruimte gelijk aan de hoogte van het hoofdicoon.",
+      "min_size_title": "Minimale afmetingen",
+      "min_size_web": "Web: 80 px (volledige versie) / 60 px (icoon).",
+      "min_size_print": "Print: 20 mm (volledige versie) / 15 mm (icoon).",
+      "do_title": "Doen",
+      "do": {
+        "item1": "Gebruik uitsluitend goedgekeurde bronbestanden.",
+        "item2": "Behoud voldoende contrast met de achtergrond.",
+        "item3": "Respecteer altijd de originele proporties."
+      },
+      "dont_title": "Niet doen",
+      "dont": {
+        "item1": "Het logo uitrekken, kantelen of roteren.",
+        "item2": "Kleuren aanpassen buiten het toegestane palet.",
+        "item3": "Schaduwen, outlines of decoratieve effecten toevoegen.",
+        "item4": "Plaatsen op onleesbare beelden zonder ondersteunende achtergrond."
+      }
+    },
+    "colors": {
+      "title": "Kleursysteem",
+      "intro": "Het palet is opgebouwd voor leesbaarheid, visuele hiërarchie en merkherkenning op desktop en mobiel.",
+      "ratio_title": "Aanbevolen 60-30-10 verhouding",
+      "ratio_description": "Gebruik neutrale tonen als basis, primair voor structuur en accenten alleen voor belangrijke acties.",
+      "ratio_neutral": "60% neutraal",
+      "ratio_primary": "30% primair",
+      "ratio_accent": "10% accent",
+      "core_palette_title": "Kernpalet van het merk",
+      "core_palette_description": "Deze kleuren vormen de basis van de identiteit. De gebruiksrollen volgen de huidige productconventies.",
+      "palette": {
+        "emerald": {
+          "name": "Smaragd",
+          "role": "Primaire actie- en vertrouwenskleur"
+        },
+        "night": {
+          "name": "Nachtblauw",
+          "role": "Hoofdtekst en sterke structurele vlakken"
+        },
+        "amber": {
+          "name": "Amber",
+          "role": "Conversie-accent en secundaire CTA"
+        },
+        "offwhite": {
+          "name": "Gebroken wit",
+          "role": "Hoofdachtergrond en visuele rust"
+        },
+        "terracotta": {
+          "name": "Terracotta",
+          "role": "Gematigde waarschuwing en redactioneel signaal"
+        },
+        "sage": {
+          "name": "Salie",
+          "role": "Zachte vlakken en informatieve secties"
+        }
+      },
+      "tokens_title": "Koppeling met UI-tokens",
+      "tokens_description": "Merkkleuren zijn geïmplementeerd via CSS-variabelen en beschikbare thema s in de applicatie.",
+      "theme_preview": {
+        "default": "Standaardthema",
+        "ocean": "Ocean-variant",
+        "forest": "Forest-variant"
+      }
+    },
+    "typography": {
+      "title": "Typografisch systeem",
+      "intro": "Teksthiërarchie moet consistent blijven tussen marketingpagina s, productschermen en externe materialen.",
+      "scale_title": "Typografische schaal",
+      "scale_description": "Gebruik deze schaal om overal hetzelfde leesritme te behouden.",
+      "weights_title": "Aanbevolen gewichten",
+      "weights_description": "Beperk het aantal gewichten per scherm. Gebruik Black/Bold voor hiërarchie en Regular voor inhoud.",
+      "best_practices_title": "Best practices",
+      "best_practices": {
+        "item1": "Gebruik links uitlijnen voor langere teksten.",
+        "item2": "Hanteer comfortabele regelafstand (1.4 tot 1.6).",
+        "item3": "Vermijd volledige kapitalen buiten korte labels.",
+        "item4": "Controleer tekstcontrast in elk actief thema."
+      },
+      "sample_title": "Voorbeeldcompositie",
+      "sample_description": "Voorbeeld van een tekstblok dat voldoet aan hiërarchie- en leesbaarheidsregels.",
+      "sample_heading": "Investeer in natuur met helderheid.",
+      "sample_body": "Elke boodschap moet de actie, impact en volgende stap uitleggen. Vorm ondersteunt begrip.",
+      "sample_caption": "Secundair label / contextinformatie",
+      "table": {
+        "heading_role": "Rol",
+        "heading_size": "Grootte",
+        "heading_usage": "Gebruik",
+        "rows": {
+          "h1": {
+            "label": "Kop H1",
+            "size": "36-48 px",
+            "usage": "Paginatitels en hero-boodschappen"
+          },
+          "h2": {
+            "label": "Kop H2",
+            "size": "28-32 px",
+            "usage": "Sectietitels"
+          },
+          "h3": {
+            "label": "Kop H3",
+            "size": "22-24 px",
+            "usage": "Subsecties en kaarten"
+          },
+          "body": {
+            "label": "Body",
+            "size": "16 px",
+            "usage": "Hoofdinhoud en beschrijvingen"
+          },
+          "caption": {
+            "label": "Caption",
+            "size": "14 px",
+            "usage": "Contextuele hulptekst en metadata"
+          }
+        }
+      },
+      "weights_labels": {
+        "regular": "Normaal 400",
+        "medium": "Medium 500",
+        "semibold": "Semi-vet 600",
+        "bold": "Vet 700",
+        "black": "Zwart 900"
+      }
+    },
+    "voice": {
+      "title": "Schrijfstijl",
+      "intro": "De stem van Make the Change is warm, betrouwbaar en actiegericht. Elke microcopy moet dat uitstralen.",
+      "pillars_title": "5 redactionele pijlers",
+      "pillars": {
+        "reassuring": {
+          "title": "Geruststellend",
+          "description": "Leg duidelijk uit, verminder ambiguiteit en vermijd vage claims."
+        },
+        "collective": {
+          "title": "Collectief",
+          "description": "Benadruk gedeelde bijdrage en gezamenlijke resultaten."
+        },
+        "innovative": {
+          "title": "Innovatief",
+          "description": "Toon de waarde van technologie in begrijpelijke taal."
+        },
+        "authentic": {
+          "title": "Authentiek",
+          "description": "Baseer boodschappen op feiten, cijfers en praktijk."
+        },
+        "optimistic": {
+          "title": "Optimistisch",
+          "description": "Benadruk vooruitgang en concrete positieve vervolgstappen."
+        }
+      },
+      "microcopy_title": "Microcopy: goedgekeurde voorbeelden",
+      "microcopy_description": "Gebruik deze formuleringen als referentie voor CTA s, statussen, fouten en onboarding.",
+      "microcopy_do_label": "Doen",
+      "microcopy_dont_label": "Vermijden",
+      "examples": {
+        "cta": {
+          "label": "Primaire CTA",
+          "good": "Steun dit project nu",
+          "bad": "Klik hier"
+        },
+        "status": {
+          "label": "Statusbericht",
+          "good": "Bijdrage bevestigd, impact wordt berekend.",
+          "bad": "OK, klaar."
+        },
+        "error": {
+          "label": "Foutmelding",
+          "good": "Betaling mislukt. Controleer je gegevens en probeer opnieuw.",
+          "bad": "Onbekende fout."
+        },
+        "onboarding": {
+          "label": "Onboarding",
+          "good": "Kies je eerste project om je impacttraject te starten.",
+          "bad": "Begin hier."
+        }
+      },
+      "review_title": "Checklist redactionele review",
+      "review_items": {
+        "item1": "De boodschap maakt de volgende actie duidelijk.",
+        "item2": "De toon blijft positief zonder echte beperkingen te verbergen.",
+        "item3": "Woordgebruik blijft consistent met de biodiversiteitsmissie."
+      }
+    },
+    "assets": {
+      "title": "Middelen en downloads",
+      "intro": "Deze sectie centraliseert merkresources voor product-, marketing- en partnerteams.",
+      "catalog_title": "V1-catalogus",
+      "catalog_description": "De status geeft de operationele beschikbaarheid van elke resource aan.",
+      "status_ready": "Beschikbaar",
+      "status_coming": "Binnenkort beschikbaar",
+      "status_internal": "Intern gebruik",
+      "items": {
+        "logo_kit": {
+          "name": "Kern logo-kit",
+          "usage": "Gebruik voor web, social, print en productsignatuur",
+          "format": "SVG / PNG / PDF"
+        },
+        "social_templates": {
+          "name": "Social media templates",
+          "usage": "Instagram, LinkedIn en story-content",
+          "format": "Figma / PNG"
+        },
+        "presentation": {
+          "name": "Merkpresentatie deck",
+          "usage": "Partnerpitches en commerciële documentatie",
+          "format": "PDF / PPTX"
+        },
+        "press_photos": {
+          "name": "Persfotobibliotheek",
+          "usage": "Pers, institutionele partners en PR",
+          "format": "Hoge resolutie JPG"
+        }
+      },
+      "download_title": "Downloads",
+      "download_description": "Knoppen worden geactiveerd zodra de definitieve brand kit is gevalideerd door Design + Marketing.",
+      "download_primary": "Download volledige brand kit",
+      "download_secondary": "Download social media assets",
+      "note_title": "Governance-opmerking",
+      "note_description": "Elke externe communicatie moet de nieuwste versie uit deze sectie gebruiken."
+    },
+    "ui": {
+      "quick_links": "Snelle links",
+      "view_guide": "Bekijk gids",
+      "groups": {
+        "foundation": "Fundament",
+        "identity": "Identiteit",
+        "writing": "Schrijven",
+        "resources": "Bronnen"
+      },
+      "brand_lockup": "make the change brand",
+      "top_nav": {
+        "downloads": "Downloads",
+        "help": "Help",
+        "about": "Over Make the Change",
+        "careers": "Carrières"
+      }
+    }
+  },
+  "producers": {
+    "title": "Onze Producenten",
+    "subtitle": "Ontdek de betrokken producenten die echte impact realiseren.",
+    "intro_title": "Onze Producenten",
+    "intro_description": "Maak kennis met de mensen die met respect voor bodem en biodiversiteit aan de toekomst bouwen.",
+    "discover": "Ontdekken",
+    "no_producers": "Geen producent gevonden",
+    "no_producers_desc": "Kom binnenkort terug om onze partners te ontdekken.",
+    "back_to_producers": "Alle producenten",
+    "about": "Over",
+    "gallery": "Galerij",
+    "certifications": "Certificeringen",
+    "contact": "Contact",
+    "visit_website": "Website bezoeken",
+    "key_figures": "Kerncijfers",
+    "annual_production": "Jaarlijkse productie",
+    "surface": "Oppervlakte",
+    "employees": "Medewerkers",
+    "since": "Sinds",
+    "default_name": "Producent",
+    "no_description": "Geen beschrijving beschikbaar.",
+    "details_coming_soon": "Details volgen binnenkort",
+    "producer_label": "Betrokken producent",
+    "no_certifications": "Nog geen certificeringen beschikbaar.",
+    "related_products": "Gerelateerde producten",
+    "related_projects": "Gerelateerde projecten",
+    "location": "Locatie",
+    "default_product_name": "Product",
+    "default_project_name": "Project",
+    "no_contact_available": "Momenteel geen publiek contact beschikbaar."
+  },
+  "marketing_pages": {
+    "blog_post": {
+      "back_to_blog": "Terug naar blog",
+      "author_label": "Auteur",
+      "published_label": "Gepubliceerd op",
+      "all_articles": "Alle artikelen",
+      "reading_time": "Lezen · {minutes} min",
+      "team_name": "Make the Change team",
+      "published_on": "Gepubliceerd op {date}"
+    },
+    "blog_list": {
+      "badge": "Blog & Updates",
+      "title": "Verken de toekomst van positieve impact.",
+      "description": "Inspirerende verhalen, expertinzichten en context achter onze impactprojecten.",
+      "categories": {
+        "all": "Alle"
+      },
+      "recent_title": "Recente artikelen",
+      "active_filter": "Actieve categorie: {category}",
+      "empty_title": "Geen artikel voor dit filter",
+      "empty_description": "Probeer een andere categorie of kom later terug."
+    },
+    "biodex": {
+      "meta": {
+        "title": "BioDex - Soortencatalogus",
+        "description": "Ontdek de soorten die door onze biodiversiteitsprojecten worden beschermd."
+      },
+      "badge": "Levende encyclopedie",
+      "title": "BioDex",
+      "description": "Verken biodiversiteit, ontdek beschermde soorten en hun rol in ecosystemen.",
+      "results_count": "{shown} / {total} soorten",
+      "search_placeholder": "Zoek op soort of familie...",
+      "filters": {
+        "label": "Filters",
+        "all_statuses": "Alle statussen"
+      },
+      "status": {
+        "NE": "Niet geevalueerd",
+        "DD": "Onvoldoende gegevens",
+        "LC": "Niet bedreigd",
+        "NT": "Bijna bedreigd",
+        "VU": "Kwetsbaar",
+        "EN": "Bedreigd",
+        "CR": "Ernstig bedreigd",
+        "EW": "Uitgestorven in het wild",
+        "EX": "Uitgestorven"
+      },
+      "empty_title": "BioDex is nog leeg",
+      "empty_description": "Soorten verschijnen hier zodra projecten zijn gedocumenteerd.",
+      "empty_filtered_title": "Geen soorten gevonden",
+      "empty_filtered_description": "Probeer een andere zoekterm of filter."
+    },
+    "faq": {
+      "meta": {
+        "title": "FAQ - Make the Change",
+        "description": "Veelgestelde vragen over Make the Change."
+      },
+      "badge": "Help Center",
+      "title": "Veelgestelde vragen",
+      "description": "Alles wat je moet weten over Make the Change en jouw impact.",
+      "search_placeholder": "Zoeken...",
+      "learn_more": "Meer weten",
+      "empty_title": "Geen resultaten",
+      "empty_description": "Probeer een ander trefwoord of neem contact op met support.",
+      "footer_prompt": "Niet gevonden wat je zocht?",
+      "footer_cta": "Contacteer support",
+      "items": {
+        "points": {
+          "category": "Concept",
+          "question": "Hoe werken punten?",
+          "answer": "Elke euro die je investeert genereert impactpunten. Je kunt ze gebruiken in de marketplace of opnieuw investeren."
+        },
+        "tracking": {
+          "category": "Transparantie",
+          "question": "Kan ik mijn impact volgen?",
+          "answer": "Ja. Je krijgt realtime opvolging zodat je de concrete impact van je investering ziet."
+        },
+        "payment": {
+          "category": "Financien",
+          "question": "Welke betaalmethoden zijn beschikbaar?",
+          "answer": "We ondersteunen momenteel kaartbetalingen en overschrijvingen. De impact-wallet volgt in een volgende release."
+        },
+        "profile": {
+          "category": "Account",
+          "question": "Waarvoor dienen profielbadges?",
+          "answer": "Badges tonen je engagement. Je kunt je profiel openbaar maken om je vooruitgang te delen."
+        }
+      }
+    },
+    "contact": {
+      "badge": "Altijd bereikbaar",
+      "hero": {
+        "title_line1": "Laten we praten over",
+        "title_highlight": "de toekomst.",
+        "description_line1": "Een gedurfd idee? Een ambitieus project?",
+        "description_line2": "Laten we het samen bouwen."
+      },
+      "email": {
+        "title_line1": "Stuur ons",
+        "title_line2": "een signaal.",
+        "description": "Ons team reageert snel. Antwoord binnen 24u gegarandeerd.",
+        "copy_label": "E-mailadres kopieren"
+      },
+      "social": {
+        "title": "Social Hub",
+        "description": "Volg het gesprek en onze impact in realtime.",
+        "twitter": {
+          "label": "Twitter / X",
+          "handle": "@makethechange"
+        },
+        "linkedin": {
+          "label": "LinkedIn",
+          "handle": "Make the Change"
+        },
+        "instagram": {
+          "label": "Instagram",
+          "handle": "@mtc_impact"
+        }
+      },
+      "faq_card": {
+        "title": "FAQ",
+        "description": "Snelle antwoorden.",
+        "cta": "FAQ openen"
+      },
+      "office": {
+        "city": "Paris, FR",
+        "label": "HQ & Innovation Lab",
+        "status": "Open",
+        "coordinates": "48.8566 N, 2.3522 E"
+      },
+      "cta": {
+        "title_line1": "Klaar om",
+        "title_line2": "de wereld",
+        "title_line3": "te veranderen?",
+        "description": "Sluit je vandaag aan bij 50.000+ changemakers.",
+        "primary": "Nu starten"
+      }
+    },
+    "privacy": {
+      "badge": "Juridisch & Veiligheid",
+      "hero": {
+        "title_line1": "Jouw vertrouwen",
+        "title_highlight": "is onze prioriteit.",
+        "description_line1": "Make the CHANGE is ontworpen met privacy als kern van de ervaring.",
+        "description_line2": "Volledige transparantie, geen compromissen."
+      },
+      "cards": {
+        "minimal_collection": {
+          "title": "Minimale dataverzameling",
+          "description": "We verzamelen enkel gegevens die nodig zijn voor account, bestellingen en impactopvolging."
+        },
+        "data_ownership": {
+          "title": "Jouw data blijft van jou.",
+          "description": "We verkopen je data nooit.",
+          "guarantee": "100% gegarandeerd"
+        },
+        "security": {
+          "title": "Versterkte beveiliging",
+          "description": "Gevoelige informatie wordt nooit publiek getoond en blijft beschermd via encryptie."
+        },
+        "contact": {
+          "title": "Vragen?",
+          "description": "Ons DPO-team helpt je graag verder.",
+          "cta": "Contact opnemen"
+        }
+      }
+    },
+    "terms": {
+      "badge": "Juridisch",
+      "hero": {
+        "title_line1": "Gebruiks",
+        "title_highlight": "voorwaarden",
+        "description": "Transparantie staat centraal in onze missie. Dit zijn de regels van het platform."
+      },
+      "sections": {
+        "acceptance": {
+          "title": "Aanvaarding van de voorwaarden",
+          "body": "Door <strong>Make the CHANGE</strong> te gebruiken, sluit je je aan bij een betrokken community en aanvaard je deze voorwaarden volledig."
+        },
+        "evolution": {
+          "title": "Evolutie van het platform",
+          "body": "Make the CHANGE is een levend project. Inhoud, punten en mechanismen kunnen evolueren om de missie beter te ondersteunen.",
+          "points": {
+            "item1": "Regelmatige updates om de ervaring te verbeteren",
+            "item2": "Volledige transparantie over grote wijzigingen"
+          }
+        },
+        "contact": {
+          "title": "Een vraag?",
+          "body": "Ons team is beschikbaar voor elke verduidelijking over deze voorwaarden en het gebruik van het platform.",
+          "cta": "contact@make-the-change.com"
+        }
+      }
+    }
+  },
+  "community": {
+    "actions": {
+      "back_to_feed": "Terug naar feed",
+      "share": "Delen",
+      "cancel": "Annuleren",
+      "retry": "Opnieuw proberen",
+      "select": "Selecteren",
+      "change": "Wijzigen",
+      "follow": "Volgen",
+      "following": "Gevolgd"
+    },
+    "sidebar": {
+      "feed": "Feed",
+      "more": "Meer",
+      "update_post": "Update plaatsen",
+      "post_reel": "Reel plaatsen",
+      "trending": "Trending",
+      "reels": "Reels",
+      "guilds": "Guilds",
+      "likes": "Likes",
+      "bookmarks": "Bladwijzers",
+      "hashtags": "Hashtags",
+      "trending_hashtags": "Trending hashtags"
+    },
+    "mobile_nav_label": "Mobiele communitynavigatie",
+    "leaderboard": {
+      "top_contributors": "Top bijdragers",
+      "full_leaderboard": "Volledig klassement bekijken",
+      "trends_for_you": "Trends voor jou",
+      "supported_project_popular": "Ondersteund project • Populair",
+      "sample_project_title": "Agrobosbouw in Senegal",
+      "sample_project_metric": "+450 aanplantingen",
+      "shop_trending": "Shop • Trend",
+      "sample_product_title": "Herbruikbare inox fles",
+      "sample_product_metric": "4.9/5 (24 reviews)",
+      "show_more": "Meer tonen",
+      "follow": "Volgen",
+      "scope_all": "Alle",
+      "scope_citizens": "Burgers",
+      "scope_companies": "Bedrijven",
+      "no_contributors": "Nog geen bijdragers."
+    },
+    "create_post": {
+      "meta_title": "Gemeenschap | Nieuwe post",
+      "heading": "Nieuwe post",
+      "quote_heading": "Quote repost met je bericht",
+      "quote_helper": "Voeg je eigen context toe voordat je deze post opnieuw deelt in de community.",
+      "quote_source_label": "Bronpost",
+      "quote_loading": "Bronpost laden...",
+      "quote_not_found": "De bronpost is niet meer beschikbaar.",
+      "placeholder": "Deel een update, idee of vraag met de community...",
+      "publish": "Publiceren",
+      "publish_quote": "Opnieuw delen",
+      "publishing": "Publiceren...",
+      "success_title": "Post gepubliceerd",
+      "success_description": "Je bericht is nu zichtbaar in de community.",
+      "error_title": "Publiceren mislukt",
+      "error_description": "Controleer je verbinding en probeer opnieuw.",
+      "suggested_hashtags": "impact,klimaat,biodiversiteit,community,actie"
+    },
+    "feed": {
+      "placeholder": "Wat wil je delen met de community?",
+      "image_label": "Afbeelding",
+      "empty": "Nog geen activiteit.",
+      "empty_following": "Je volgt nog niemand.",
+      "login_required_title": "Inloggen vereist",
+      "login_required_description": "Je moet ingelogd zijn om een post te liken.",
+      "super_like_success_title": "Top!",
+      "super_like_success_description": "Je hebt een zaadje geplant op deze post.",
+      "super_like_error_title": "Actie niet beschikbaar",
+      "super_like_error_default": "Je hebt niet genoeg zaadjes (onvoldoende voorraad)",
+      "write_login_prompt": "Log in om te posten, te reageren en commentaar te geven in de community."
+    },
+    "thread": {
+      "comments_label": "Reacties ({count})",
+      "comment_loading": "Reacties laden...",
+      "comment_placeholder": "Schrijf een reactie...",
+      "comment_publish": "Reactie publiceren",
+      "comment_sending": "Verzenden...",
+      "no_comments": "Nog geen reacties.",
+      "login_required_title": "Inloggen vereist",
+      "login_required_description": "Je moet ingelogd zijn om een post te liken.",
+      "super_like_success_title": "Top!",
+      "super_like_success_description": "Je hebt een zaadje geplant op deze post.",
+      "super_like_error_title": "Actie niet beschikbaar",
+      "super_like_error_default": "Je hebt niet genoeg zaadjes",
+      "comment_error_title": "Fout",
+      "comment_error_description": "Reactie toevoegen is niet gelukt. Controleer je verbinding.",
+      "you_label": "Jij",
+      "user_fallback": "Gebruiker"
+    },
+    "post": {
+      "default_title": "Communitypost",
+      "share_default_title": "Deze post delen",
+      "share_prefix": "Delen",
+      "share_fallback_title": "Make the Change post",
+      "project_update_badge": "Projectupdate",
+      "quote_badge": "Quote repost",
+      "quote_source_label": "Originele post · {name}",
+      "open_original": "Origineel openen",
+      "image_alt": "Postafbeelding van {name}",
+      "action_like": "Deze post liken",
+      "action_bookmark": "Deze post opslaan",
+      "action_super_like": "Een zaadje planten",
+      "action_comment": "Reacties openen",
+      "action_share": "Deze post delen",
+      "action_more": "Meer acties"
+    },
+    "likes": {
+      "meta_title": "Gemeenschap | Mijn likes",
+      "title": "Posts die je leuk vond",
+      "description": "Bekijk snel de posts waarop je hebt gereageerd.",
+      "shortcut": "Mijn likes"
+    },
+    "bookmarks": {
+      "meta_title": "Gemeenschap | Bladwijzers",
+      "title": "Opgeslagen posts",
+      "description": "Bewaar belangrijke community-posts en kom later terug.",
+      "shortcut": "Bladwijzers"
+    },
+    "feed_controls": {
+      "sort_best": "Beste",
+      "sort_newest": "Nieuwste",
+      "sort_oldest": "Oudste",
+      "tab_for_you": "Voor jou",
+      "tab_following": "Volgend",
+      "scope_all": "Alle posts",
+      "scope_my_guilds": "Mijn guilds",
+      "open_hashtags": "Ontdek hashtags"
+    },
+    "reels": {
+      "meta_title": "Gemeenschap | Reels",
+      "new_meta_title": "Gemeenschap | Nieuwe reel",
+      "title": "Reels",
+      "subtitle": "Korte video's uit de community",
+      "new_reel": "Nieuwe reel",
+      "new_reel_help": "Upload een verticale MP4-video en voeg context toe.",
+      "video_label": "Video",
+      "video_placeholder": "Selecteer een MP4-video",
+      "video_constraints": "Alleen MP4 · max 60 seconden · max 100MB",
+      "caption_label": "Beschrijving",
+      "caption_placeholder": "Voeg een beschrijving toe...",
+      "hashtags_label": "Hashtags (optioneel)",
+      "hashtags_placeholder": "impact, klimaat, biodiversiteit",
+      "publishing": "Publiceren...",
+      "publish": "Reel publiceren",
+      "comments_sheet_description": "Reageer zonder de reel te verlaten.",
+      "share_sheet_description": "Deel deze reel via je kanalen.",
+      "post_first": "Mijn eerste reel posten",
+      "empty_for_you": "Er zijn momenteel geen video's beschikbaar.",
+      "empty_following": "Nog geen video's van accounts die je volgt.",
+      "validation_error_title": "Ongeldige video",
+      "validation_default": "Deze video kan niet worden verwerkt.",
+      "validation_file_required": "Voeg een MP4-video toe om door te gaan.",
+      "validation_type": "Alleen MP4-formaat is toegestaan.",
+      "validation_size": "Video is groter dan 100MB.",
+      "validation_duration": "Video is langer dan 60 seconden.",
+      "create_success_title": "Reel gepubliceerd",
+      "create_success_description": "Je video is nu zichtbaar in Reels.",
+      "create_error_title": "Publiceren mislukt",
+      "create_error_description": "Deze reel kan nu niet worden gepubliceerd.",
+      "video_unavailable": "Video niet beschikbaar.",
+      "tap_unmute": "Tik om geluid aan te zetten",
+      "mute": "Dempen",
+      "unmute": "Geluid aan",
+      "load_error": "Reels konden niet worden geladen."
+    },
+    "share": {
+      "title": "Deze post delen",
+      "description": "Deel deze post met je netwerk om de impact te vergroten.",
+      "preview_label": "Voorbeeld van delen",
+      "preview_image_alt": "Voorbeeld van gedeelde post",
+      "recommended_channels": "Aanbevolen kanalen",
+      "more_channels": "Meer kanalen",
+      "copy_link": "Link kopiëren",
+      "native_share": "Delen via telefoon",
+      "share_on_x": "Delen op X",
+      "share_on_linkedin": "Delen op LinkedIn",
+      "share_on_facebook": "Delen op Facebook",
+      "share_on_whatsapp": "Delen op WhatsApp",
+      "share_on_telegram": "Delen op Telegram",
+      "share_on_reddit": "Delen op Reddit",
+      "share_via_email": "Delen via e-mail",
+      "embed_on_site": "Insluiten op mijn site",
+      "quote_repost": "Opnieuw delen in MTC",
+      "open_original_post": "Originele post openen",
+      "embed_help_link": "Insluit-hulp (oEmbed)",
+      "link_unavailable_title": "Link niet beschikbaar",
+      "link_unavailable_description": "De link kan nu niet worden gekopieerd.",
+      "link_copied_title": "Link gekopieerd",
+      "link_copied_description": "De link van de post is gekopieerd.",
+      "embed_copied_title": "Embed-code gekopieerd",
+      "embed_copied_description": "De iframe-snippet is naar je klembord gekopieerd.",
+      "link_copy_error_title": "Kopiëren mislukt",
+      "link_copy_error_description": "Geef toegang tot klembord en probeer opnieuw.",
+      "share_error_title": "Delen niet beschikbaar",
+      "share_error_description": "Deze deelactie kan nu niet worden gestart."
+    },
+    "guilds": {
+      "meta_title": "Gemeenschap | Guilds",
+      "detail_meta_title": "Guild | {slug}",
+      "title": "Community-guilds",
+      "description": "Word lid van een collectief, deel je voortgang en bereik gezamenlijke doelen.",
+      "members_label": "leden",
+      "points_suffix": "pt",
+      "join_and_post": "Lid worden en posten",
+      "join": "Lid worden",
+      "leave": "Verlaten",
+      "open": "Openen",
+      "member_badge": "Lid",
+      "members_title": "Leden",
+      "no_members": "Nog geen leden.",
+      "no_guilds": "Momenteel geen guilds beschikbaar.",
+      "no_description": "Nog geen beschrijving.",
+      "membership_loading": "Bijwerken...",
+      "membership_error_title": "Lidmaatschap bijwerken mislukt",
+      "membership_error_description": "Je guild-lidmaatschap kon niet worden bijgewerkt.",
+      "join_success_title": "Guild gejoined",
+      "join_success_description": "Je bent lid geworden van de guild.",
+      "leave_success_title": "Guild verlaten",
+      "leave_success_description": "Je hebt de guild verlaten.",
+      "sample_name_tech": "Tech for Forests",
+      "sample_name_campus": "Campus Biodiversiteit",
+      "sample_name_family": "Family Green Circle",
+      "sample_goal_tech": "Plant 2.000 bomen dit kwartaal",
+      "sample_goal_campus": "Financier 3 landbouwprojecten",
+      "sample_goal_family": "Bereik 100 nuttige reacties"
+    },
+    "hashtags": {
+      "meta_title": "Gemeenschap | Hashtags",
+      "title": "Hashtags",
+      "description": "Verken actieve hashtags en neem deel aan gesprekken met echte impact.",
+      "search_placeholder": "Zoek een hashtag...",
+      "total_suffix": "totaal",
+      "month_suffix": "deze maand",
+      "open": "Openen",
+      "empty": "Geen hashtag gevonden.",
+      "detail_meta_title": "Hashtag | #{slug}",
+      "detail_description": "Volg de activiteit rond #{slug} en steun gerelateerde acties.",
+      "today": "Vandaag",
+      "month": "Deze maand",
+      "year": "Dit jaar",
+      "total": "Totaal",
+      "support_title": "Steun deze hashtag",
+      "support_description": "Zet dit gesprek om in impact door projecten te steunen die aan #{slug} gekoppeld zijn.",
+      "support_cta": "Projecten ontdekken"
+    },
+    "trending": {
+      "meta_title": "Gemeenschap | Trends",
+      "title": "Trends in de community",
+      "description": "Posts die nu de meeste interactie genereren.",
+      "post_without_text": "Post zonder tekst",
+      "likes_suffix": "likes",
+      "by_prefix": "Door",
+      "open": "Openen",
+      "no_trending": "Momenteel geen trending posts."
+    }
+  },
+  "menu_page": {
+    "title": "Menu",
+    "user": {
+      "view_profile": "Bekijk mijn profiel"
+    },
+    "auth": {
+      "forgot_password": "Wachtwoord vergeten"
+    },
+    "sections": {
+      "account": "Mijn ruimte",
+      "explore": "Verkennen",
+      "shopping": "Winkelen & activiteiten",
+      "partners": "Partners"
+    },
+    "explore": {
+      "blog": "Blog",
+      "contact": "Contact",
+      "faq": "FAQ",
+      "producers": "Producenten",
+      "biodex": "BioDex"
+    },
+    "shopping": {
+      "challenges": "Uitdagingen"
+    },
+    "partner_space": "Partnerruimte",
+    "theme": "App-thema",
+    "version": "Make the CHANGE v{version}"
+  },
+  "system_pages": {
+    "not_found": {
+      "title": "Pagina niet gevonden",
+      "description": "De pagina die u zoekt bestaat niet of is verplaatst.",
+      "home": "Home",
+      "explore": "Verkennen"
+    },
+    "error": {
+      "title": "Er is een fout opgetreden",
+      "description": "Onze excuses voor het ongemak. Probeer opnieuw of ga terug naar de homepagina.",
+      "retry": "Opnieuw proberen",
+      "home": "Home",
+      "error_code": "Foutcode: {code}"
+    }
+  },
+  "auth": {
+    "login": "Inloggen",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "login_button": "Inloggen",
+    "forgot_password": "Wachtwoord vergeten?",
+    "invalid_credentials": "Ongeldige inloggegevens",
+    "register": "Account aanmaken",
+    "register_button": "Registreren",
+    "first_name": "Voornaam",
+    "last_name": "Achternaam",
+    "confirm_password": "Bevestig wachtwoord",
+    "accept_terms": "Ik accepteer de gebruiksvoorwaarden",
+    "already_have_account": "Heb je al een account?",
+    "no_account": "Nog geen account?",
+    "reset_password": "Wachtwoord resetten",
+    "reset_password_button": "Link verzenden",
+    "reset_password_success": "Er is een resetmail verzonden.",
+    "back_to_login": "Terug naar inloggen",
+    "email_placeholder": "jij@email.com",
+    "login_subtitle": "Fijn je terug te zien! Krijg toegang tot je impact.",
+    "register_subtitle": "Sluit je aan bij de beweging voor een duurzame toekomst.",
+    "register_success_title": "Registratie geslaagd!",
+    "register_success_email_sent": "Een bevestigingsmail is verzonden naar",
+    "register_success_instruction": "Klik op de link in de e-mail om je account te activeren en je avontuur te starten.",
+    "open_provider": "Open {provider}",
+    "open_mailbox": "Open mijn mailbox",
+    "first_name_placeholder": "Jan",
+    "last_name_placeholder": "Jansen",
+    "passwords_mismatch": "Wachtwoorden komen niet overeen.",
+    "final_step_title": "Laatste stap",
+    "final_step_description": "Door je aan te sluiten bij Make the CHANGE draag je actief bij aan de bescherming van onze planeet.",
+    "terms_link_label": "gebruiksvoorwaarden",
+    "continue": "Doorgaan",
+    "previous_step": "Vorige stap",
+    "forgot_success_title": "E-mail verzonden!",
+    "forgot_success_hint": "Controleer je inbox en volg de instructies om je wachtwoord opnieuw in te stellen.",
+    "forgot_help_text": "Geen zorgen, we helpen je.",
+    "layout": {
+      "background_alt": "Natuurachtergrond",
+      "badge": "Gecertificeerd platform",
+      "title_prefix": "De toekomst van",
+      "title_highlight": "biodiversiteit",
+      "title_suffix": "ligt in jouw handen.",
+      "description": "Zet je spaargeld om in concrete impact en sluit je aan bij de grootste community van betrokken investeerders.",
+      "features": {
+        "secure": "Veilige en transparante investeringen",
+        "tracking": "Realtime opvolging van impact en biodiversiteit",
+        "rewards": "Exclusieve beloningen en verzamelbare BioDex"
+      },
+      "user_alt": "Gebruiker",
+      "quote": {
+        "text": "\"Een platform dat eindelijk betekenis geeft aan elke geïnvesteerde euro.\"",
+        "author": "Marie D. • Beschermer"
+      },
+      "community_proof": "Impact geverifieerd door de community"
+    }
+  }
+}

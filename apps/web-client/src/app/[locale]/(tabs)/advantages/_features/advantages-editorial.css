@@ -1,0 +1,159 @@
+[data-lisiaro-benefit-balance] { display: none; }
+
+@media (min-width: 64rem) {
+  html[data-lisiaro="support"] [data-mtc-wide-tab-screen]:has([data-mtc-advantages]) {
+    background: var(--mtc-chrome-chapter);
+  }
+
+  html[data-lisiaro="support"] [data-mtc-advantages] {
+    --benefit-paper: #f5f2e7;
+    --benefit-plate: #fcfaf2;
+    --benefit-soft: #e9ebdd;
+    --benefit-ink: #172b23;
+    --benefit-muted: #44574c;
+    --benefit-link: #24523b;
+    --benefit-rule: #b6c3b4;
+    --benefit-inverse: #fcfaf2;
+    background: var(--benefit-paper);
+    color: var(--benefit-ink);
+    padding-block: 0 3rem;
+  }
+
+  html.dark[data-lisiaro="support"] [data-mtc-advantages] {
+    --benefit-paper: var(--lz-canvas, #131f1a);
+    --benefit-plate: #21372c;
+    --benefit-soft: #2a4336;
+    --benefit-ink: #f6f1e4;
+    --benefit-muted: #c1d0c4;
+    --benefit-link: #c5e1a9;
+    --benefit-rule: #567363;
+    --benefit-inverse: #182b21;
+  }
+  html[data-lisiaro="support"] [data-mtc-advantages-inner] {
+    width: min(81rem,100% - clamp(3rem,8vw,9rem));
+    max-width: none; gap: clamp(1.5rem,3vw,2.4rem); padding-inline: 0;
+  }
+  html[data-lisiaro="support"] [data-mtc-advantages-heading] {
+    display: grid; grid-template-columns: minmax(0,1.55fr) minmax(15rem,.75fr);
+    gap: clamp(1.4rem,5vw,5rem); align-items: end;
+    padding: clamp(2.1rem,3.5vw,3.4rem) 0 0;
+    border: 0; max-width: none;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-benefit-intro] h1 {
+    font: 400 clamp(4rem,6.45vw,7.3rem)/.95 Georgia,"Times New Roman",serif;
+    color: var(--benefit-ink); letter-spacing: -.06em; max-width: initial;
+  }
+  [data-lisiaro-benefit-intro] p { color: var(--benefit-muted); }
+  [data-lisiaro-benefit-intro] p:last-of-type { max-width: 46ch; margin-block: 1.15rem .5rem; font-size: 1.05rem; }
+  [data-lisiaro-benefit-intro] a { color: var(--benefit-link); min-height: 44px; margin-top: .15rem; }
+  [data-lisiaro-benefit-balance] {
+    display: grid; grid-template-columns: 2rem minmax(0,1fr); align-content: start; align-items: center;
+    column-gap: .85rem; row-gap: .6rem; padding: 1.4rem;
+    border: 1px solid var(--benefit-rule); border-radius: .45rem; background: var(--benefit-plate);
+  }
+  [data-lisiaro-benefit-balance] :is(p,a,span[aria-label]) { grid-column: 2; }
+  [data-lisiaro-benefit-balance] h2 { font: 400 1.5rem/1.1 Georgia,serif; color: var(--benefit-ink); }
+  [data-lisiaro-benefit-balance] p { color: var(--benefit-muted); font-size: .88rem; line-height: 1.5; }
+  [data-lisiaro-benefit-balance] a { color: var(--benefit-link); min-height: 44px; display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; font-size: .87rem; width: fit-content; }
+  .lz-benefit-ticket { border: 1px solid var(--benefit-rule); background: var(--benefit-soft); color: var(--benefit-link); width: 2rem; height: 2rem; border-radius: .35rem; display: grid; place-items: center; }
+  [data-lisiaro-benefit-available] { border-block-start: 1px solid var(--benefit-rule); padding-block-start: 1.1rem; }
+  [data-lisiaro-benefit-available] > h2 { color: var(--benefit-ink); font: 400 clamp(1.55rem,2.1vw,2.35rem)/1.1 Georgia,serif; padding-inline: 0; }
+  html[data-lisiaro="support"] [data-mtc-advantage-grid] { gap: clamp(1.3rem,2.7vw,2.5rem); }
+  html[data-lisiaro="support"] [data-mtc-advantage-card] {
+    border: 1px solid var(--benefit-rule); background: var(--benefit-plate); border-radius: .48rem; box-shadow: none;
+  }
+  html[data-lisiaro="support"] [data-mtc-advantage-card]:hover { border-color: var(--benefit-link); }
+  html[data-lisiaro="support"] [data-mtc-advantage-photo] { aspect-ratio: 2; background: var(--benefit-soft); }
+  [data-lisiaro-benefit-type="experience"] [data-mtc-advantage-photo] img { object-position: 50% 30%; }
+  [data-lisiaro-benefit-type="offer"] [data-mtc-advantage-photo] img { object-position: 50% 57%; }
+  [data-mtc-advantage-photo] > span { border: 1px solid var(--benefit-rule); background: var(--benefit-plate); color: var(--benefit-ink); box-shadow: none; }
+  html[data-lisiaro="support"] [data-mtc-advantage-copy] {
+    padding: clamp(1.15rem,2vw,1.9rem); color: var(--benefit-ink); min-height: 0;
+  }
+  html[data-lisiaro="support"] [data-mtc-advantage-title] {
+    font: 400 clamp(1.6rem,2.65vw,2.9rem)/1.04 Georgia,serif; color: var(--benefit-ink); letter-spacing: -.035em;
+    padding-inline-end: 1.35rem;
+  }
+  [data-mtc-advantage-copy] > :is(span[class*="text-lime"],span[class*="text-white/"]) { color: var(--benefit-muted); }
+  [data-mtc-advantage-copy] .mtc-advantage-arrow { color: var(--benefit-link); }
+  html[data-lisiaro="support"] [data-lisiaro-benefit-cost] {
+    color: var(--benefit-link); margin-top: .95rem; padding-block-start: .7rem;
+    border-block-start: 1px solid var(--benefit-rule); font-weight: 700;
+  }
+  [data-lisiaro-benefit-cost] span { color: inherit; }
+  [data-lisiaro-benefit-shop] { border: 1px solid var(--benefit-rule); background: var(--benefit-plate); border-radius: .45rem; }
+  [data-lisiaro-benefit-shop] :is(span,svg) { color: var(--benefit-muted); }
+  [data-lisiaro-benefit-shop] span:first-child { color: var(--benefit-ink); }
+  [data-lisiaro-benefit-note] { color: var(--benefit-muted); font-size: .84rem; }
+  html[data-lisiaro="support"] [data-mtc-advantages] a:focus-visible { outline: 2px solid var(--benefit-link); outline-offset: 3px; }
+}
+
+/* Desktop catalogue: offers first, with the mobile catalogue left intact. */
+[data-benefit-desktop] { display:none; }
+@media (min-width:64rem) {
+  html[data-lisiaro="support"] [data-mtc-advantages] [data-benefit-handheld],
+  html[data-lisiaro="support"] [data-mtc-advantages] [data-mtc-mobile-credit-dock] { display:none!important; }
+  html[data-lisiaro="support"] [data-mtc-advantages] [data-benefit-desktop] { display:revert; }
+  html[data-lisiaro="support"] [data-mtc-advantages-inner] { gap:clamp(1rem,2.1vw,1.8rem); }
+  html[data-lisiaro="support"] [data-mtc-advantages-heading] {
+    grid-template-columns:minmax(0,1.7fr) minmax(15rem,.75fr);
+    gap:clamp(1rem,4vw,4rem); align-items:center;
+    padding:clamp(1.35rem,2.8vw,2.75rem) 0 .45rem;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-benefit-intro] h1 {
+    font:400 clamp(2.45rem,4.7vw,4.5rem)/1 var(--font-lisiaro-serif,Georgia,serif);
+    letter-spacing:-.055em; text-wrap:pretty;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-benefit-intro] > p:last-of-type {
+    font-size:clamp(.93rem,1.16vw,1.05rem); max-width:64ch; margin:.6rem 0 0;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-benefit-balance] {
+    justify-self:stretch; align-self:center;
+    align-items:start; min-block-size:0; margin:0;
+    column-gap:.65rem; row-gap:.25rem; padding:.85rem 1rem;
+  }
+  [data-benefit-wallet-copy] { grid-column:2; min-width:0; }
+  html[data-lisiaro="support"] [data-benefit-wallet-copy] h2 { font-size:1.35rem; margin:.15rem 0 .25rem; }
+  html[data-lisiaro="support"] [data-benefit-wallet-copy] p { margin:0; }
+  html[data-lisiaro="support"] [data-benefit-wallet-copy] a { min-height:2.35rem; }
+  html[data-lisiaro="support"] [data-lisiaro-benefit-available] { padding-block-start:.8rem; }
+  html[data-lisiaro="support"] [data-lisiaro-benefit-available] > h2 { margin:0 0 .2rem; }
+  html[data-lisiaro="support"] [data-benefit-trial] {
+    margin:0 0 .85rem; font-size:.86rem;
+    color:var(--benefit-muted);
+  }
+  html[data-lisiaro="support"] [data-mtc-advantage-grid] { gap:clamp(1rem,2.3vw,2rem); }
+  html[data-lisiaro="support"] [data-mtc-advantage-photo] {
+    aspect-ratio:auto; block-size:clamp(10.5rem,19vw,18.75rem);
+  }
+  [data-lisiaro-benefit-type="experience"] [data-mtc-advantage-photo] img { object-position:50% 34%; }
+  html[data-lisiaro="support"] [data-mtc-advantage-photo] [data-benefit-badge] {
+    color:var(--benefit-ink); font-size:.68rem; font-weight:740; letter-spacing:.075em; text-transform:uppercase;
+  }
+  html[data-lisiaro="support"] [data-mtc-advantage-copy] {
+    padding:clamp(.8rem,1.55vw,1.2rem); gap:.32rem;
+  }
+  html[data-lisiaro="support"] [data-mtc-advantage-copy] .mtc-advantage-arrow { display:none; }
+  html[data-lisiaro="support"] [data-mtc-advantage-title] {
+    font:400 clamp(1.5rem,2.6vw,2.4rem)/1.07 var(--font-lisiaro-serif,Georgia,serif);
+    padding:0; margin:0; text-wrap:balance; overflow-wrap:anywhere;
+  }
+  html[data-lisiaro="support"] [data-benefit-fact] {
+    font-size:.87rem; line-height:1.3; color:var(--benefit-muted); margin:.1rem 0 .25rem;
+  }
+  html[data-lisiaro="support"] [data-mtc-advantages] [data-benefit-card-line] {
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    gap:.4rem .8rem; border-top:1px solid var(--benefit-rule);
+    padding-block-start:.55rem; margin-top:auto;
+    color:var(--benefit-link); font-size:.85rem; font-weight:720;
+  }
+  html[data-lisiaro="support"] [data-benefit-card-line] > span {
+    display:inline-flex; align-items:center; gap:.3rem;
+  }
+  html[data-lisiaro="support"] [data-benefit-card-line] > span:first-child { color:var(--benefit-ink); }
+}
+@media(min-width:64rem) and (max-height:50rem) {
+  html[data-lisiaro="support"] [data-mtc-advantage-photo] { block-size:min(24vh,11rem); }
+  html[data-lisiaro="support"] [data-mtc-advantages-heading] { padding-block-start:1rem; }
+  html[data-lisiaro="support"] [data-mtc-advantages-inner] { gap:1rem; }
+}

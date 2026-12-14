@@ -1,0 +1,141 @@
+import { locales } from '@make-the-change/core/i18n'
+import type { MetadataRoute } from 'next'
+import { getPublicAppUrl } from '@/lib/public-url'
+import { isMockDataSource } from '@/lib/mock/data-source'
+import { createStaticClient } from '@/lib/supabase/static'
+import { getMockProducts } from '@/app/[locale]/(screens)/products/_features/mock-products'
+import { getMockProjects } from '@/app/[locale]/(tabs)/projects/_features/mock-projects'
+
+export const dynamic = 'force-static'
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = getPublicAppUrl()
+
+  // Base routes to include in sitemap
+  const routes = [
+    '',
+    '/about',
+    '/projects',
+    '/products',
+    '/advantages',
+    '/partners',
+    '/blog',
+  ]
+
+  const projects = isMockDataSource
+    ? getMockProjects().map((project) => ({
+        id: project.id,
+        slug: project.slug,
+        updated_at: project.updated_at,
+      }))
+    : await getDatabaseProjects()
+
+  const products = isMockDataSource
+    ? getMockProducts().map((product) => ({
+        id: product.id,
+        slug: product.slug,
+        updated_at: product.updated_at,
+      }))
+    : await getDatabaseProducts()
+
+  const posts = isMockDataSource
+    ? []
+    : await getDatabasePosts()
+
+  const sitemapEntry: MetadataRoute.Sitemap = []
+
+  // 1. Static Routes
+  routes.forEach((route) => {
+    locales.forEach((locale) => {
+      sitemapEntry.push({
+        url: `${baseUrl}/${locale}${route}`,
+        changeFrequency: 'weekly',
+        priority: route === '' ? 1 : 0.8,
+      })
+    })
+  })
+
+  // 2. Dynamic Projects
+  if (projects) {
+    projects.forEach((project) => {
+      const slugOrId = project.slug || project.id
+      locales.forEach((locale) => {
+        sitemapEntry.push({
+          url: `${baseUrl}/${locale}/projects/${slugOrId}`,
+          lastModified: project.updated_at ? new Date(project.updated_at) : undefined,
+          changeFrequency: 'daily',
+          priority: 0.9,
+        })
+      })
+    })
+  }
+
+  // 3. Dynamic Products
+  if (products) {
+    products.forEach((product) => {
+      const slugOrId = product.slug || product.id
+      locales.forEach((locale) => {
+        sitemapEntry.push({
+          url: `${baseUrl}/${locale}/products/${slugOrId}`,
+          lastModified: product.updated_at ? new Date(product.updated_at) : undefined,
+          changeFrequency: 'daily',
+          priority: 0.9,
+        })
+      })
+    })
+  }
+
+  // 4. Dynamic Blog Posts
+  if (posts) {
+    posts.forEach((post) => {
+      const slugOrId = post.slug || post.id
+      const date = post.published_at ? new Date(post.published_at) : undefined
+
+      locales.forEach((locale) => {
+        sitemapEntry.push({
+          url: `${baseUrl}/${locale}/blog/${slugOrId}`,
+          lastModified: date,
+          changeFrequency: 'weekly',
+          priority: 0.7,
+        })
+      })
+    })
+  }
+
+  return sitemapEntry
+}
+
+// --- Helper DB functions (hoisted to bottom for top-down readability) ---
+
+async function getDatabaseProjects() {
+  const supabase = createStaticClient()
+  const { data } = await supabase
+    .schema('investment')
+    .from('projects')
+    .select('slug, id, updated_at')
+    .eq('status', 'active')
+
+  return data || []
+}
+
+async function getDatabaseProducts() {
+  const supabase = createStaticClient()
+  const { data } = await supabase
+    .schema('commerce')
+    .from('products')
+    .select('slug, id, updated_at')
+    .eq('is_active', true)
+
+  return data || []
+}
+
+async function getDatabasePosts() {
+  const supabase = createStaticClient()
+  const { data } = await supabase
+    .schema('content')
+    .from('blog_posts')
+    .select('slug, id, published_at')
+    .eq('status', 'published')
+
+  return data || []
+}

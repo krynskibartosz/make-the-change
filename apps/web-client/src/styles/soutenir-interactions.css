@@ -1,0 +1,179 @@
+/* Pointer feedback only when a desktop-sized viewport has a fine hover pointer.
+   These states signal existing click targets; they never reveal new content. */
+@media (min-width: 64rem) {
+  :where(html[data-lisiaro="support"] body[data-mtc-surface="support"])
+    :where(a[href], button, summary, [role="tab"], [role="radio"], input:not([type="hidden"]), select, textarea):focus-visible {
+    outline: 2px solid var(--lz-focus, hsl(var(--ring)));
+    outline-offset: 3px;
+  }
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] {
+    --lz-hover-ink: var(--lz-link, hsl(var(--foreground)));
+    --lz-hover-edge: color-mix(in srgb, var(--lz-hover-ink) 65%, var(--lz-control, hsl(var(--border))));
+    --lz-hover-wash: color-mix(in srgb, var(--lz-hover-ink) 12%, transparent);
+    --lz-hover-cta-light: color-mix(in srgb, white 16%, transparent);
+  }
+  html:not(.dark)[data-lisiaro="support"] body[data-mtc-surface="support"] {
+    --lz-hover-cta-light: color-mix(in srgb, black 10%, transparent);
+  }
+
+  /* Same destination: the title and boundary respond as one; secondary links do not. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    :is(a[data-mtc-project-card], a[data-mtc-preview-card], [data-lz-commerce-card] > a[href],
+        a[data-lz-commerce-card], a[data-mtc-advantage-card], a.lz-biodex-card,
+        [data-mtc-wide-biodex] a[data-biodex-taxon], a[data-mtc-catalog-record]):hover {
+    border-color: var(--lz-hover-edge);
+    box-shadow: inset 0 0 0 1px var(--lz-hover-edge);
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    :is(a[data-mtc-project-card], a[data-mtc-preview-card], [data-lz-commerce-card] > a[href],
+        a[data-lz-commerce-card], a[data-mtc-advantage-card], a.lz-biodex-card,
+        [data-mtc-wide-biodex] a[data-biodex-taxon], a[data-mtc-catalog-record]):hover
+    :where(h2, h3, [data-mtc-advantage-title], [data-lz-commerce-card-copy] strong) {
+    text-decoration: underline;
+    text-decoration-thickness: .075em;
+    text-underline-offset: .17em;
+  }
+
+  /* Filter chips, tabs, map and compact actions. A choice remains distinct from pointer position. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+   :is([data-mtc-discovery-filter] > button, [data-mtc-wide-shop-filter] :is(button,a[href]),
+       [data-mtc-mag-filters] :is(button,a[href]), [data-project-tabs-nav] [role="tab"],
+       [data-mtc-settings-theme-grid] button, [data-mtc-settings-theme-grid] label:has(input:not(:checked,:disabled)), [data-mtc-settings-screen] :is(summary,button[type="button"]),
+       .mtc-atlas-zoom button, [data-mtc-map-dock] button, [data-mtc-map-active] > button,
+       [data-mtc-project-sheet] :is(button[data-mtc-sheet-close], [data-mtc-sheet-toolbar] button),
+       [data-mtc-wide-screen-header-inner] :is(a[href],button):has(> svg:only-child),
+       [data-mtc-sheet-header] :is(a[href],button):has(> svg:only-child),
+       [data-lz-checkout-close] > :is(a[href],button), [data-lz-cart-quantity] button, [data-mtc-auth-card] button[aria-label],
+       [data-lisiaro-product-detail] :is(button[type="button"],button[type="submit"]),
+       [data-lisiaro-experience] button[type="button"], [data-lisiaro-discount] button[type="button"],
+       .pc-place-detail button, [data-mtc-wide-project-hero] button[aria-label],
+       [data-mtc-wide-project-detail] button[aria-label],
+       [data-mtc-wide-biodex-header] button, [data-mtc-wide-profile-tools] :is(button,a[href])):hover:not(:disabled,[aria-disabled="true"],[aria-pressed="true"],[aria-selected="true"],
+             [aria-current]:not([aria-current="false"]),[data-state="checked"],[data-state="active"]) {
+    border-color: var(--lz-hover-edge);
+    background-color: var(--lz-hover-wash);
+    box-shadow: inset 0 0 0 1px var(--lz-hover-edge);
+  }
+
+  /* The legacy authentication action scaled on hover even with reduced motion. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    :is([data-mtc-auth-card], [data-mtc-auth-form-area]) button[type="submit"] {
+    scale: none;
+    transition-property: background-color, border-color, box-shadow, color, filter;
+  }
+  .lz-settings [data-mtc-settings-theme-grid] label { border-radius: .5rem; }
+
+  /* Keep the CTA palette; use a very small pointer tint rather than scale or layout movement. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+   :is([data-project-map-trigger], .pc-cta, [data-mtc-auth-card] button[type="submit"], [data-mtc-auth-form-area] button[type="submit"],
+       [data-mtc-checkout] button[type="submit"], [data-mtc-checkout-primary], [data-lz-contribution-action],
+       [data-lz-checkout] button[type="submit"], [data-lz-cart-rail] :is(a[href],button)):hover:not(:disabled,[aria-disabled="true"]) {
+    box-shadow: inset 0 0 0 100rem var(--lz-hover-cta-light), inset 0 0 0 1px var(--lz-hover-edge);
+    filter: brightness(1.055);
+  }
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  /* Support choice cards: show an edge only, never mimic the selected fill or radio. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-mtc-checkout] :is([data-mtc-reward-options] button[aria-pressed], [data-mtc-checkout-choice] [role="radio"]):hover:not(:disabled,[aria-disabled="true"],[aria-checked="true"],[aria-pressed="true"],[data-state="checked"]) {
+    border-color: var(--lz-hover-edge);
+    box-shadow: inset 0 0 0 1px var(--lz-hover-edge);
+  }
+
+  /* Inputs don't move or acquire the keyboard outline on hover. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    :is([data-mtc-auth-card], [data-mtc-auth-form-area], [data-mtc-wide-biodex], [data-mtc-wide-shop-filter],
+        [data-mtc-settings-screen], [data-lz-checkout-fields], [data-mtc-checkout],
+        [data-mtc-wide-info], .lz-settings)
+    :is(input:not([type="hidden"],[type="checkbox"],[type="radio"],[type="range"],[type="file"],[data-mtc-amount]),
+        select, textarea):hover:not(:disabled,:read-only:not(select),:focus,[aria-disabled="true"],[aria-invalid="true"]) {
+    border-color: var(--lz-hover-edge);
+    box-shadow: inset 0 0 0 1px var(--lz-hover-edge);
+  }
+
+  /* Clear lower-priority links; the decorative plates, map canvas and status cards are excluded. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    :is([data-mtc-wide-profile], [data-mtc-settings-screen], [data-mtc-auth-card],
+        [data-mtc-wide-cart], [data-lz-cart-empty], [data-mtc-advantages],
+        [data-mtc-wide-shop], [data-mtc-wide-screen-header-inner], [data-mtc-wide-biodex],
+        [data-mtc-wide-project-detail], [data-mtc-wide-project-hero], [data-mtc-project-sheet],
+        [data-mtc-wide-info], [data-mtc-checkout], .lz-producer, .lz-privacy,
+        [data-lisiaro-product-detail], [data-lisiaro-experience], [data-lisiaro-discount])
+    :is(a[href]:not(:has(img,h2,h3), [data-mtc-project-card], [data-mtc-advantage-card],
+                              .lz-biodex-card, [data-mtc-nav-lockup], .pc-cta,
+                              :has(> svg:only-child), [aria-disabled="true"],
+                              [aria-current]:not([aria-current="false"])), summary):hover {
+    text-decoration-line: underline;
+    text-decoration-color: var(--lz-hover-ink);
+    text-decoration-thickness: .075em;
+    text-underline-offset: .2em;
+  }
+}
+
+/* UI transitions are short and don't delay the application of the selected state. */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(html[data-lisiaro="support"] body[data-mtc-surface="support"])
+    :is([data-mtc-discovery-filter] > button, [data-project-map-trigger], [data-mtc-checkout-primary],
+        [data-lz-contribution-action], [data-mtc-reward-options] button[aria-pressed]) {
+    transition: background-color 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out, filter 140ms ease-out, transform 140ms ease-out;
+  }
+}
+
+/* Contextual actions in the field journal and map. Static labels, measurements,
+   selected options, and the map canvas must not look like additional controls. */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  /* These routes already underline plain links; keep the feedback visible when
+     a link was underlined at rest, and keep the active chapter untouched. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    :is(.project-carnet :is(.pc-partner > a[href], .pc-index a[href],
+        [data-project-partner-profile], [data-project-faq-jump], [data-project-faq-list] > a[href]),
+        [data-project-map-desktop-dock] .lz-map-owner a[href],
+        [data-project-inline-follow-up] .pc-follow-up-summary > a[href]):hover:not([aria-disabled="true"],[aria-current]:not([aria-current="false"])) {
+    text-decoration-line: underline;
+    text-decoration-color: var(--lz-hover-ink);
+    text-decoration-thickness: .14em;
+    text-underline-offset: .2em;
+  }
+
+  /* Same destination for the clickable species plate or recap portrait and title.
+     Do not put motion or a hover effect on educational illustrations themselves. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    :is(.project-carnet .pc-project-recap[href], [data-project-inline-follow-up] .pc-follow-up-species li > a[href]):hover:not([aria-disabled="true"]) {
+    background-color: var(--lz-hover-wash);
+    box-shadow: inset 0 0 0 1px var(--lz-hover-edge);
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    :is(.project-carnet .pc-project-recap[href]:hover:not([aria-disabled="true"]) > span, [data-project-inline-follow-up] .pc-follow-up-species li > a[href]:hover:not([aria-disabled="true"]) :is(strong, h4)) {
+    text-decoration-line: underline;
+    text-underline-offset: .18em;
+  }
+
+  /* Support option rows have their own click destination, distinct from links
+     to the partner shop. Do not change their price or selected state. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    a[data-project-reward-row]:hover:not([aria-disabled="true"],[aria-current]:not([aria-current="false"])) {
+    background-color: var(--lz-hover-wash);
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    a[data-project-reward-row]:hover:not([aria-disabled="true"]) [data-project-reward-copy] h3 {
+    text-decoration-line: underline;
+    text-decoration-thickness: .08em;
+    text-underline-offset: .18em;
+  }
+
+  /* Keep the established map palette; only the button boundaries increase.
+     The disabled loader, attribution text and geographical canvas are untouched. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    :is([data-project-map-desktop-dock] :is(button.lz-map-launch, .lz-map-list button,
+        .lz-map-back, .lz-map-panel-heading button), [data-mtc-map-fallback] button):hover:not(:disabled,[aria-disabled="true"],[aria-pressed="true"],[aria-expanded="true"]) {
+    box-shadow: inset 0 0 0 1px var(--lz-hover-edge);
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-project-map-desktop-dock] .lz-map-cta[href]:hover:not([aria-disabled="true"]) {
+    box-shadow: inset 0 0 0 2px var(--lz-hover-edge);
+  }
+}

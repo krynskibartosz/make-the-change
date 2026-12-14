@@ -1,0 +1,114 @@
+html[data-lisiaro="support"] [data-lz-pending-link] { position: relative; }
+[data-lz-link-wait] {
+  position: absolute;
+  pointer-events: none;
+  inset-inline: max(8%, .35rem);
+  inset-block-end: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transform-origin: start;
+  opacity: 0;
+  animation: lz-wait-enter 120ms 180ms ease-out forwards;
+}
+@keyframes lz-wait-enter { from { opacity: 0; transform: scaleX(.55); } to { opacity: .8; transform: scaleX(1); } }
+@keyframes lz-wait-static { to { opacity: .8; } }
+
+[data-lz-pending-mark] {
+  display: inline-block;
+  flex: none;
+  inline-size: 1.15em;
+  block-size: .45em;
+  border-block-start: 2px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+[data-lz-content-pending] { color: var(--benefit-muted, var(--lz-text-muted, var(--foreground))); }
+[data-lz-content-pending] > [role="status"] {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 .65rem;
+  font-size: .875rem;
+  font-weight: 650;
+}
+[data-lz-pending-blocks] { display: grid; gap: 1rem; }
+[data-lz-loading-card] {
+  overflow: hidden;
+  border: 1px solid var(--benefit-rule, var(--border));
+  border-radius: .55rem;
+  background: var(--benefit-plate, var(--card));
+}
+[data-lz-loading-media] {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--benefit-soft, var(--muted));
+}
+[data-lz-loading-media]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(124deg, transparent 0 13px, currentColor 13px 14px, transparent 14px 22px);
+  opacity: .09;
+  mask-image: linear-gradient(140deg, #000, transparent 56%);
+}
+[data-lz-loading-copy] { padding: clamp(1.05rem,2vw,1.8rem); display: grid; gap: .55rem; min-block-size: 7rem; }
+[data-lz-loading-copy] > i {
+  display: block;
+  background: var(--benefit-soft, var(--muted));
+  border-radius: .2rem;
+  max-inline-size: 23rem;
+  inline-size: 38%;
+  block-size: .55rem;
+}
+[data-lz-loading-copy] > i:nth-child(2) { inline-size: 83%; block-size: .95rem; }
+[data-lz-loading-copy] > i:nth-child(3) { inline-size: 27%; }
+[data-lz-content-pending="activity"] [data-lz-loading-media],
+[data-lz-content-pending="community"] [data-lz-loading-media] { display: none; }
+[data-lz-content-pending="home"] [data-lz-loading-media] { aspect-ratio: 16 / 8; }
+[data-lz-content-pending="home"], [data-lz-content-pending="activity"], [data-lz-content-pending="community"] {
+  width: min(100% - 2rem, 76rem);
+  margin: 1.5rem auto;
+}
+@media (min-width: 64rem) {
+  [data-lz-content-pending="offers"] [data-lz-pending-blocks],
+  [data-lz-content-pending="home"] [data-lz-pending-blocks] { grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1.3rem,2.7vw,2.5rem); }
+  [data-lz-content-pending="offers"] [data-lz-loading-media] { aspect-ratio: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lz-link-wait] { animation: lz-wait-static 1ms 180ms linear forwards; }
+}
+
+/* Avantages: pending cards share the same width, spacing and media height as real cards. */
+[data-lz-content-pending="offers"] { position: relative; }
+[data-lz-content-pending="offers"] > [role="status"] {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: .65rem;
+  inset-inline-start: .65rem;
+  max-inline-size: calc(100% - 1.3rem);
+  margin: 0;
+  padding: .38rem .55rem;
+  border-radius: .35rem;
+  background: var(--benefit-plate, var(--card));
+  color: var(--benefit-ink, var(--foreground));
+  border: 1px solid var(--benefit-rule, var(--border));
+}
+[data-lz-content-pending="offers"] [data-lz-pending-blocks] { gap: 3rem; }
+[data-lz-wallet-placeholder] { min-block-size: 6rem; }
+[data-lisiaro-benefit-balance][data-lz-wallet-placeholder] [data-lz-loading-copy] {
+  min-block-size: 0;
+  padding: .3rem 0;
+}
+@media (min-width: 64rem) {
+  [data-lz-content-pending="offers"] [data-lz-pending-blocks] { gap: clamp(1rem, 2.3vw, 2rem); }
+  [data-lz-content-pending="offers"] [data-lz-loading-media] { aspect-ratio: auto; block-size: clamp(10.5rem, 19vw, 18.75rem); }
+}
+@media (min-width: 64rem) and (max-height: 50rem) {
+  [data-lz-content-pending="offers"] [data-lz-loading-media] { block-size: min(24vh, 11rem); }
+}
+[data-mtc-floating-dock] [data-lz-link-wait] { inset-inline: 32%; inset-block-end: 1px; }
+[data-mtc-advantage-card] [data-lz-link-wait],
+[data-lz-commerce-card] [data-lz-link-wait] { inset-inline: .5rem; inset-block-end: 0; }

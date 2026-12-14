@@ -1,0 +1,86 @@
+.plate {
+  container: field-triptych / inline-size;
+  min-inline-size: 0;
+  color: var(--pcc-text, var(--lz-text));
+}
+.figure { margin: 0; }
+.wide {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 2.6;
+  object-fit: cover;
+  border-radius: .4rem;
+  background: var(--lz-surface);
+}
+.caption {
+  margin-block-start: .7rem;
+  color: var(--pcc-accent, var(--lz-link));
+  font: 730 .7rem/1.35 system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.55rem, 1.3vw, 1.1rem);
+  margin: .65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  min-inline-size: 0;
+  padding-block-start: .6rem;
+  border-block-start: 1px solid var(--pcc-line, var(--lz-line));
+}
+.steps h4 {
+  font: 400 clamp(1.13rem, 1.55vw, 1.5rem)/1.13 var(--pcc-serif, Georgia, serif);
+  color: inherit;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.steps p {
+  margin: .32rem 0 0;
+  color: var(--pcc-muted, var(--lz-muted));
+  font-size: .865rem;
+  line-height: 1.48;
+}
+.number {
+  display: block;
+  margin-block-end: .38rem;
+  color: var(--pcc-accent, var(--lz-link));
+  font: 720 .72rem/1.3 system-ui, sans-serif;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+}
+.thumbnail { display: none; }
+@container field-triptych (max-width: 31rem) {
+  .wide { display: none; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .steps li {
+    display: grid;
+    grid-template-columns: clamp(4.5rem, 26cqi, 6.35rem) minmax(0, 1fr);
+    gap: .13rem .7rem;
+    align-content: start;
+  }
+  .thumbnail {
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    inline-size: 100%;
+    aspect-ratio: .9;
+    border-radius: .33rem;
+    background: var(--lz-surface) var(--plate-strip) no-repeat;
+    background-size: 300% 100%;
+  }
+  .steps h4, .steps p, .number { grid-column: 2; }
+  .number { margin-block-end: .14rem; }
+  .steps p { margin-block-start: .13rem; }
+}
+
+.desktopCaption, .desktopNumber { display: none; }
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  :global(.project-carnet) .desktopCaption { display: inline; }
+  :global(.project-carnet) .desktopNumber { display: block; }
+  :global(.project-carnet) .handheldCaption { display: none; }
+}

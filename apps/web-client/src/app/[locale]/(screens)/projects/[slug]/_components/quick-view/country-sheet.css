@@ -1,0 +1,157 @@
+.pc-location-atlas {
+  --location-ink: var(--lz-text, hsl(var(--foreground)));
+  --location-muted: var(--lz-muted, hsl(var(--muted-foreground)));
+  --location-line: var(--lz-line, hsl(var(--border)));
+  --location-paper: var(--lz-surface, hsl(var(--background)));
+  --location-water: #eef3ed;
+  color: var(--location-ink);
+}
+.dark .pc-location-atlas { --location-water: #152720; }
+
+body[data-mtc-surface="support"] [data-mtc-project-sheet][data-mtc-ui]:has(.pc-location-atlas) {
+  color: var(--lz-text, hsl(var(--foreground)));
+  border-color: var(--lz-line, hsl(var(--border)));
+  background: var(--lz-surface, hsl(var(--background)));
+  backdrop-filter: none;
+}
+[data-mtc-project-sheet]:has(.pc-location-atlas) [data-mtc-sheet-title] {
+  color: inherit;
+  font: 520 clamp(1.35rem, 3vw, 2.25rem)/1.1 var(--font-display, Georgia), serif;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+[data-mtc-project-sheet]:has(.pc-location-atlas) [data-mtc-sheet-close] {
+  inline-size: 44px;
+  block-size: 44px;
+  flex: none;
+  margin-inline-start: .45rem;
+  color: inherit;
+  border: 1px solid var(--lz-line, hsl(var(--border)));
+  background: transparent;
+}
+[data-mtc-project-sheet]:has(.pc-location-atlas) [data-mtc-sheet-scroll] {
+  max-block-size: min(78dvh, calc(100dvh - 5.25rem));
+}
+
+.pc-location-atlas__eyebrow,
+.pc-location-atlas__related > p {
+  margin-block: 0 .45rem;
+  color: var(--location-muted);
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.pc-location-map {
+  overflow: hidden;
+  border: 1px solid var(--location-line);
+  border-radius: .6rem;
+  background: var(--location-paper);
+}
+.pc-location-map__frame {
+  position: relative;
+  block-size: clamp(8.5rem, 27dvh, 12.5rem);
+  overflow: hidden;
+  background: var(--location-water);
+}
+.pc-location-map__canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pc-location-map__pin {
+  position: relative;
+  display: block;
+  inline-size: .875rem;
+  block-size: .875rem;
+  border: 2px solid #16372d;
+  border-radius: 50%;
+  background: #d7edb5;
+  box-shadow: 0 0 0 1px #eff4dc, 0 0 0 6px #16372d38;
+}
+.pc-location-map__city {
+  position: absolute;
+  inset-inline-start: 1.0625rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  max-inline-size: clamp(7ch, 28vw, 19ch);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: .2rem .4rem;
+  border: 1px solid var(--location-line);
+  border-radius: .25rem;
+  color: var(--location-ink);
+  background: var(--location-paper);
+  font-size: .72rem;
+  font-weight: 700;
+}
+.pc-location-map__credits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .1rem .24rem;
+  margin: 0;
+  padding: .28rem .4rem;
+  border-top: 1px solid var(--location-line);
+  color: var(--location-muted);
+  font-size: .625rem;
+}
+.pc-location-map__credits a { text-decoration: underline; text-underline-offset: .15em; }
+.pc-location-atlas__no-map { padding: .6rem 0; color: var(--location-muted); }
+.pc-location-map__state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .55rem;
+  background: var(--location-water);
+  color: var(--location-ink);
+  text-align: center;
+  font-size: .84rem;
+}
+.pc-location-map__state button {
+  min-block-size: 44px;
+  padding-inline: .65rem;
+  border: 1px solid var(--location-line);
+  border-radius: .3rem;
+  background: var(--location-paper);
+  font-weight: 680;
+}
+.pc-location-atlas__link {
+  display: flex;
+  gap: .55rem;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 44px;
+  margin-block-start: .6rem;
+  padding-inline: .67rem;
+  border: 1px solid var(--location-line);
+  border-radius: .35rem;
+  color: var(--location-ink);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.pc-location-atlas__link:hover { background: var(--lz-raised, var(--location-paper)); }
+.pc-location-atlas__related { margin-block-start: .85rem; }
+.pc-location-atlas__project + .pc-location-atlas__project { border-block-start: 1px solid var(--location-line); }
+.pc-location-atlas :is(a,button):focus-visible,
+[data-mtc-project-sheet]:has(.pc-location-atlas) [data-mtc-sheet-close]:focus-visible {
+  outline: 2px solid var(--lz-focus, currentColor);
+  outline-offset: -2px;
+}
+@media (min-width: 56rem) {
+  body[data-mtc-surface="support"] [data-mtc-project-sheet][data-mtc-ui]:has(.pc-location-atlas) {
+    width: min(43rem, calc(100vw - 3rem));
+    max-width: none;
+  }
+  .pc-location-map__frame { block-size: clamp(10rem, 36dvh, 20rem); }
+  .pc-location-atlas__link { width: fit-content; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-mtc-surface="support"] [data-mtc-project-sheet][data-mtc-ui]:has(.pc-location-atlas) { transition: none; }
+}

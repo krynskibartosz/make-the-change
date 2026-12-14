@@ -1,0 +1,283 @@
+/*
+ * Soutenir uses older dark-first utilities alongside the shared design tokens.
+ * Bridge the older surfaces in light mode only. Learn, the dark palette and
+ * the independently art-directed marketing pages keep their existing styles.
+ * Photo labels and galleries can opt out with data-mtc-media.
+ */
+html.light body[data-mtc-surface="support"] [data-mtc-ui] {
+  --mtc-paper: #f6f3eb;
+  --mtc-panel: #fffdf7;
+  --mtc-surface: #ebeade;
+  --mtc-ink: #172a21;
+  --mtc-muted-ink: #4a574c;
+  --mtc-rule: #cbd0bd;
+  --mtc-action: #315329;
+  --mtc-success: #16614e;
+  --mtc-warm-ink: #775005;
+  --mtc-water-ink: #205a72;
+  --mtc-error-ink: #992e37;
+  --mtc-modal-bg: var(--mtc-paper);
+  --mtc-lime: #d3ec8f;
+  --mtc-lime-hover: #c5e17c;
+  --mtc-moss-wash: #e3e9d8;
+  --mtc-focus: #456b37;
+  --mtc-shadow: 0 1px 2px rgb(23 42 33 / 6%), 0 10px 24px rgb(23 42 33 / 7%);
+  --background: 44 38% 94%;
+  --foreground: 151 29% 13%;
+  --card: 45 100% 98%;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --muted: 54 25% 90%;
+  --muted-foreground: 129 8% 32%;
+  --border: 76 17% 78%;
+  --input: 76 17% 78%;
+  --primary: 109 34% 24%;
+  --primary-foreground: 0 0% 100%;
+  --color-background: var(--mtc-paper);
+  --color-foreground: var(--mtc-ink);
+  --color-card: var(--mtc-panel);
+  --color-card-foreground: var(--mtc-ink);
+  --color-muted: var(--mtc-surface);
+  --color-muted-foreground: var(--mtc-muted-ink);
+  --color-popover: var(--mtc-panel);
+  --color-popover-foreground: var(--mtc-ink);
+  --color-border: var(--mtc-rule);
+  --color-input: var(--mtc-rule);
+  --color-primary: var(--mtc-action);
+  --color-primary-foreground: var(--mtc-panel);
+}
+
+/* CSS nesting keeps the adaptation local to the support chrome and overlays. */
+html.light body[data-mtc-surface="support"] {
+  & :where([data-mtc-ui]) {
+    font-family: var(--font-inter, ui-sans-serif), system-ui, sans-serif;
+  }
+
+  & :where([data-mtc-ui], [data-mtc-ui] *) {
+    &:where(:not([data-mtc-media], [data-mtc-media] *)) {
+      &:where([class~="bg-[#0B0F15]"], [class~="bg-[#05070A]"], [class~="bg-[#050505]"], [class~="bg-[#08111A]"], [class~="bg-[#0b1715]"], [class~="bg-[#071016]"], [class~="bg-[#061018]"]) {
+        background-color: var(--mtc-paper);
+      }
+      &:where([class~="bg-[#141C26]"], [class~="bg-[#1C1C22]"], [class^="bg-white/"], [class*=" bg-white/"]) {
+        background-color: var(--mtc-surface);
+      }
+      &:where([class^="bg-[#0B0F15]/"], [class*=" bg-[#0B0F15]/"], [class~="bg-[#05070A]/35"]) {
+        background-color: color-mix(in srgb, var(--mtc-paper) 94%, transparent);
+      }
+      &:where([class*="bg-[#182A1D]/"], [class*="bg-[#123225]/"]) {
+        background-color: #e9f1e4;
+      }
+      &:where([class*="bg-[#0E2A3B]/"]) {
+        background-color: #e7f2f4;
+      }
+      &:where([class^="border-white/"], [class*=" border-white/"], [class~="border-[#0B0F15]"]) {
+        border-color: var(--mtc-rule);
+      }
+      &:where([class~="text-white"], [class~="text-white/90"], [class~="text-white/88"], [class~="text-white/85"], [class~="text-white/82"], [class~="text-white/80"], [class~="text-white/75"], [class~="text-white/72"], [class~="text-white/70"]) {
+        color: var(--mtc-ink);
+      }
+      &:where([class^="text-white/"], [class*=" text-white/"]):not(:where([class~="text-white/90"], [class~="text-white/88"], [class~="text-white/85"], [class~="text-white/82"], [class~="text-white/80"], [class~="text-white/75"], [class~="text-white/72"], [class~="text-white/70"])) {
+        color: var(--mtc-muted-ink);
+      }
+      &:where([class^="text-lime-"], [class*=" text-lime-"]) {
+        color: var(--mtc-action);
+      }
+      &:where([class^="text-emerald-"], [class*=" text-emerald-"], [class^="text-teal-"], [class*=" text-teal-"]) {
+        color: var(--mtc-success);
+      }
+      &:where([class^="text-amber-"], [class*=" text-amber-"], [class^="text-orange-"], [class*=" text-orange-"]) {
+        color: var(--mtc-warm-ink);
+      }
+      &:where([class^="text-sky-"], [class*=" text-sky-"], [class^="text-cyan-"], [class*=" text-cyan-"], [class^="text-blue-"], [class*=" text-blue-"]) {
+        color: var(--mtc-water-ink);
+      }
+      &:where([class^="text-red-"], [class*=" text-red-"], [class^="text-rose-"], [class*=" text-rose-"]) {
+        color: var(--mtc-error-ink);
+      }
+      &:where([class~="peer-checked:text-lime-300"]):is(input:checked ~ *) {
+        color: var(--mtc-action);
+      }
+      &:where(input[data-mtc-amount]) {
+        font-size: clamp(2.4rem, 11vw, 3.5rem);
+        caret-color: var(--mtc-action);
+      }
+      &:where(input)::placeholder {
+        color: var(--mtc-muted-ink);
+      }
+      &:where(a, button, input, select, textarea, [tabindex="0"]):focus-visible {
+        outline: 2px solid var(--mtc-focus);
+        outline-offset: 3px;
+      }
+    }
+
+    /* Keep captions legible over photos and keep global dialog backdrops intact. */
+    &:where([class~="bg-black/40"], [class~="bg-black/45"], [class~="bg-black/50"], [class~="bg-black/55"], [class~="bg-black/60"], [class~="bg-black/70"]):not(:where([data-mtc-media], [data-mtc-media] *, [class~="inset-0"])) {
+      --mtc-ink: #fff;
+      --mtc-muted-ink: #eef4ed;
+      --mtc-action: #d7fba7;
+      --mtc-success: #a7ecda;
+      --mtc-warm-ink: #ffe1a3;
+      --mtc-water-ink: #b6e6ff;
+      --mtc-error-ink: #ffcad0;
+      background-color: #242f28ed;
+      color: #fff;
+    }
+  }
+
+  /* Shared control states, limited to the project/support app and outside photos. */
+  & [data-mtc-ui] :where(button[class~="bg-lime-400"], a[class~="bg-lime-400"]):not(:where([data-mtc-media], [data-mtc-media] *)) {
+    background-color: var(--mtc-lime);
+    color: var(--mtc-ink);
+    box-shadow: inset 0 0 0 1px rgb(49 83 41 / 14%);
+  }
+
+  & [data-mtc-ui] :where(button[class~="bg-lime-400"], a[class~="bg-lime-400"]):not(:where([data-mtc-media], [data-mtc-media] *, :disabled)):hover {
+    background-color: var(--mtc-lime-hover);
+  }
+
+  /* Map is a view switch, not the primary action on the catalogue. */
+  & [data-mtc-ui] [aria-label="Afficher la carte des projets"]:where(:not([data-mtc-media], [data-mtc-media] *)) {
+    background-color: var(--mtc-panel);
+    color: var(--mtc-action);
+    box-shadow: inset 0 0 0 1px var(--mtc-rule);
+  }
+
+  & [data-mtc-ui] [aria-label="Afficher la carte des projets"]:hover {
+    background-color: var(--mtc-moss-wash);
+  }
+
+  /* Only the legacy full-width dock has a painted wrapper. */
+  & [data-mtc-dock]:not([data-mtc-floating-dock]) {
+    background-color: var(--mtc-panel);
+    border-color: var(--mtc-rule);
+    box-shadow: 0 -3px 20px rgb(23 42 33 / 6%), var(--mtc-shadow);
+    color: var(--mtc-muted-ink);
+    backdrop-filter: none;
+  }
+
+  & [data-mtc-dock] [aria-current="page"] {
+    color: var(--mtc-action);
+  }
+
+  & [data-mtc-dock] [aria-current="page"] > span:first-child {
+    background-color: var(--mtc-moss-wash);
+    --tw-ring-color: var(--mtc-rule);
+  }
+
+  & [data-mtc-dock] [aria-current="page"] svg {
+    filter: none;
+  }
+
+  & [data-mtc-catalogue], & [data-mtc-advantages] {
+    background-image: linear-gradient(180deg, #f8f7ef 0, var(--mtc-paper) 21rem);
+  }
+
+  & [data-mtc-catalogue] [data-mtc-project-intro] {
+    width: min(100%, 74rem);
+    margin-inline: auto;
+    padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) 2rem;
+  }
+
+  & [data-mtc-catalogue] h1, & [data-mtc-advantages] h1 {
+    font-size: clamp(2.15rem, 4.5vw, 3.75rem);
+    letter-spacing: -.055em;
+    font-weight: 750;
+    line-height: 1.05;
+  }
+
+  & [data-mtc-catalogue] :where(h2, h3), & [data-mtc-advantages] h2 {
+    letter-spacing: -.032em;
+    font-weight: 720;
+  }
+
+  & [data-mtc-project-section] {
+    width: min(100%, 74rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  & [data-mtc-project-section] > div:first-child {
+    border-block-start: 1px solid var(--mtc-rule);
+    padding-block-start: 1.25rem;
+  }
+
+  & [data-mtc-project-section] > div:first-child p {
+    max-width: 46ch;
+    margin-top: .5rem;
+    color: var(--mtc-muted-ink);
+  }
+
+  & [data-mtc-project-card] > div:first-child {
+    border-radius: 1.25rem;
+    box-shadow: var(--mtc-shadow);
+    outline: 1px solid rgb(23 42 33 / 9%);
+    outline-offset: -1px;
+  }
+
+  @media (min-width: 60rem) {
+    & [data-mtc-project-grid] {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.25rem 1.5rem;
+    }
+
+    & [data-mtc-project-grid]:has(> :only-child) {
+      grid-template-columns: minmax(0, 44rem);
+    }
+
+    & [data-mtc-project-card] > div:first-child {
+      max-height: 20rem;
+    }
+  }
+
+  & [data-mtc-amount]:focus-visible {
+    outline-offset: .4rem;
+  }
+
+  & [data-flow-step="impact"] :has(> input[data-mtc-amount]) {
+    background-color: var(--mtc-panel);
+    box-shadow: inset 0 0 0 1px var(--mtc-rule), var(--mtc-shadow);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & [data-mtc-sheet-header] {
+    background-color: var(--mtc-panel);
+    border-color: var(--mtc-rule);
+    box-shadow: 0 2px 14px rgb(23 42 33 / 7%);
+  }
+
+  & [data-mtc-floating-media] {
+    background-color: rgb(11 15 21 / 68%);
+    border-color: rgb(255 255 255 / 42%);
+  }
+
+  & .mtc-cover-fade {
+    background-image: linear-gradient(to top, var(--mtc-paper), transparent 54%);
+  }
+
+  & [data-mtc-species-hero] .mtc-species-image-shade {
+    background-image: linear-gradient(to top, var(--mtc-paper, #f6f3eb) 0%, #f6f3eb 34%, #f6f3eb99 53%, transparent 78%);
+  }
+
+  & [data-mtc-species-hero] [data-mtc-species-title] {
+    color: #172a21;
+  }
+
+  & [data-mtc-species-hero] [data-mtc-species-latin] {
+    color: #4a574c;
+  }
+
+  & [data-mtc-species-hero] [data-mtc-species-role] {
+    color: #315329;
+  }
+}
+
+/* Only the published cutout family gets a display matte. Opaque imagery is unchanged. */
+body[data-mtc-surface="support"] [data-mtc-species-plate]:has(> img[src^="/images/dioramas/transparent/"]) {
+  background: radial-gradient(ellipse at 50% 46%, #263b32, #15231d 76%);
+}
+
+html.light body[data-mtc-surface="support"] [data-mtc-species-plate]:has(> img[src^="/images/dioramas/transparent/"]) {
+  background: radial-gradient(ellipse at 50% 46%, #fffaf0, #eae7d9 76%);
+}
