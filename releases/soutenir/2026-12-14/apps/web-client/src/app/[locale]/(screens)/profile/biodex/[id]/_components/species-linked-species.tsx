@@ -37,7 +37,7 @@ export function SpeciesLinkedSpecies({
       <p className='mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-white/35'>
         {label}
       </p>
-      <ul className='flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden m-0 list-none'>
+      <ul className='flex gap-3 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden m-0 list-none'>
         {otherSpecies.map((sp) => {
           const imageUrl = getBiodexPortrait(sp.id)?.thumbnail ?? sanitizeImageUrl(sp.icon)
           return (

@@ -37,7 +37,7 @@ export function SpeciesLinkedProducts({ producers }: SpeciesLinkedProductsProps)
       </div>
 
       <ul
-        className='mt-3 flex snap-x gap-3 overflow-x-auto px-5 scroll-pl-5 pb-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden m-0 list-none'
+        className='mt-3 flex snap-x gap-3 overflow-x-auto overscroll-x-contain px-5 scroll-pl-5 pb-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden m-0 list-none'
         aria-label='Produits du partenaire'
       >
         {allProducts.map((product) => {
