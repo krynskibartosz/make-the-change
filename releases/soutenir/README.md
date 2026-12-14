@@ -4,8 +4,8 @@ Le dossier [2026-12-14](./2026-12-14/) reproduit le workspace autonome de cette 
 
 | Repère | Référence |
 |---|---|
-| Source de la livraison | `80a6f04a6417146546ee336552e67da616907bf2` (`lisiaro/soutenir-production-2026-12-14`) |
-| Déploiement contrôlé lors de la livraison | `dpl_HQ5GBzmXzU5uUDaLyyzKMnn62PvW` |
+| Source de la livraison | `2c65cfb4007f9c8dc31afebdee63b9407d7533ba` (`lisiaro/soutenir-production-2026-12-14`) |
+| Déploiement contrôlé lors de la livraison | `dpl_7qUBJjyaWaacPLiYd8k4qsaGidJk` |
 | Destination active lors de la livraison | [Lisiaro Soutenir](https://lisiaro-soutien.vercel.app) |
 | Outillage du snapshot | Node.js 24 recommandé, pnpm 10.34.1, Next.js 16.5.1, React 19.3.1 |
 
@@ -28,3 +28,5 @@ La commande ci-dessus utilise le mode de simulation local, pas les services de p
 - Le workspace racine conserve son lock, son pipeline, `apps/web`, `apps/web-client`, `packages/core`, et les autres sources historiques sans changement. La liste explicite de ses workspaces ne contient pas ce dossier.
 - L’archive inclut seulement la surface Soutenir et sa dépendance `core`. Ce n’est ni une intégration au workspace racine ni une migration de Studio ou d’Atlas.
 - Aucun changement des réglages GitHub/Vercel, des liens de projet ou des domaines. Ne pas lancer `vercel link`/un déploiement depuis le dépôt principal pour ce snapshot. Si un déploiement est demandé ultérieurement, isoler la release et contrôler précisément projet, environnement et domaines avant toute publication.
+
+L’entrée de revue Stripe est facultative et temporaire : variable serveur `LISIARO_STRIPE_REVIEW_ENTRY=1`, seul projet cible Soutenir, lien vers le labo indépendant protégé, aucun paiement réel, arrêt automatique le 17 décembre 2026 à 14:44:28 UTC. Aucun identifiant d’accès n’est dans cette release.
