@@ -1,4 +1,5 @@
 import { Suspense } from 'react'
+import { memberConfig } from '@/lib/lisiaro/member-config'
 import { DialogTitle } from '@make-the-change/core/ui'
 import { getTranslations } from 'next-intl/server'
 import '@/app/[locale]/(auth)/soutenir-auth-desktop.css'
@@ -27,7 +28,7 @@ export default async function InterceptedLogin() {
         <figcaption>Antsirabe · Madagascar</figcaption>
       </figure>}
       <Suspense fallback={null}>
-        <LoginForm modal verified={supportPilotEnabled} trialAvailable={trialAvailable} offerVerified={supportVerifiedAccountEnabled && !supportPilotEnabled} />
+        <LoginForm modal memberAccess={Boolean(memberConfig())} verified={supportPilotEnabled} trialAvailable={trialAvailable} offerVerified={supportVerifiedAccountEnabled && !supportPilotEnabled} />
       </Suspense>
     </InterceptedRouteDialog>
   )

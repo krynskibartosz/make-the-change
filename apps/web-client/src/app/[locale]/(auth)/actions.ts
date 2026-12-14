@@ -1,6 +1,7 @@
 'use server'
 
 import { supportPilotEnabled, supportVerifiedAccountEnabled } from '@/lib/support-pilot/config'
+import { getCurrentMember, endMemberSession } from '@/lib/lisiaro/member-session'
 import { publicSupportTrialAvailable, publicTrialOnlyMessage } from '@/lib/support-pilot/public-trial'
 import { getSupportPilotProfile, signInSupportPilot, signOutSupportPilot } from '@/lib/support-pilot/session'
 import { revalidatePath } from 'next/cache'
@@ -48,7 +49,7 @@ export async function startPublicTrial(_state: AuthState, formData: FormData): P
   if (process.env.NEXT_PUBLIC_MTC_DATA_SOURCE !== 'mock' || process.env.MTC_APP_SURFACE !== 'support' || supportPilotEnabled) {
     return { error: 'trial_unavailable' }
   }
-  if (supportVerifiedAccountEnabled && await getSupportPilotProfile()) {
+  if (await getCurrentMember() || (supportVerifiedAccountEnabled && await getSupportPilotProfile())) {
     return { error: 'verified_session_active' }
   }
   await setMockViewerSession(getMockExistingViewerSession())
@@ -234,6 +235,7 @@ export async function forgotPassword(
 export async function logout() {
   const locale = await getLocale()
 
+  if (await getCurrentMember()) await endMemberSession()
   if (isMockDataSource) {
     if (supportVerifiedAccountEnabled) await signOutSupportPilot()
     await clearMockViewerSession()

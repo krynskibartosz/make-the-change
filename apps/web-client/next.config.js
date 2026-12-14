@@ -96,6 +96,11 @@ const nextConfig = {
           },
         ],
       },
+      { source: '/:locale/member/:view', headers: [
+        { key: 'Cache-Control', value: 'private, no-store' },
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        { key: 'Referrer-Policy', value: 'origin' }
+      ] },
       { source: '/fr/presentation', headers: presentationHeaders },
       { source: '/presentation/:resource*', headers: presentationHeaders },
     ]

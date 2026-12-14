@@ -1,3 +1,5 @@
+import { getCurrentMember } from '@/lib/lisiaro/member-session'
+import { redirect } from 'next/navigation'
 import { getLocale } from 'next-intl/server'
 import { ArrowLeft, ShieldCheck, UserRound } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
@@ -14,6 +16,7 @@ import { AvatarEditor } from './avatar-editor'
 import { AccountClient } from './_features/account-client'
 
 export default async function AccountPage() {
+  if (await getCurrentMember()) redirect('/' + await getLocale() + '/member/profile')
   if (supportPilotEnabled || isMockDataSource) {
     const [profile, locale] = await Promise.all([supportVerifiedAccountEnabled ? getSupportPilotProfile() : null, getLocale()])
     const trial = !profile && !supportPilotEnabled && Boolean(await getCurrentViewer())
