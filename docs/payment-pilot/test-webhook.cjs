@@ -8,7 +8,7 @@ async function main() {
     LISIARO_PILOT_ORIGIN: 'https://sandbox.example',
     LISIARO_PILOT_SUPABASE_URL: 'https://fixture.supabase.co',
     LISIARO_PILOT_SUPABASE_SECRET: 'sb_secret_fixture_only',
-    LISIARO_PILOT_STRIPE_TEST_KEY: 'sk_test_FixtureOnly',
+    LISIARO_PILOT_STRIPE_TEST_KEY: 'rkcs_test_FixtureOnly0123456789',
     LISIARO_PILOT_STRIPE_WEBHOOK_SECRET: 'whsec_FixtureOnly',
   }
   const stripe = new Stripe(config.LISIARO_PILOT_STRIPE_TEST_KEY)
@@ -22,7 +22,7 @@ async function main() {
   }
   const session = {
     object: 'checkout.session', id: 'cs_test_Fixture', livemode: false, mode: 'payment',
-    payment_intent: 'pi_Fixture', currency: 'eur', payment_status: 'paid', amount_total: 1350,
+    client_reference_id: '78e5158d-4c65-487b-b980-18b0417e39d5', payment_intent: 'pi_Fixture', currency: 'eur', payment_status: 'paid', amount_total: 1350,
     metadata: { lisiaro_intake: 'sandbox-order-v1', lisiaro_order_id: '78e5158d-4c65-487b-b980-18b0417e39d5' },
   }
   const event = { type: 'checkout.session.completed', id: 'evt_Fixture', livemode: false, data: { object: session } }

@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   const { LISIARO_PILOT_ORIGIN: allowedOrigin, LISIARO_PILOT_SUPABASE_URL: dbUrl,
     LISIARO_PILOT_SUPABASE_SECRET: dbKey, LISIARO_PILOT_STRIPE_TEST_KEY: stripeKey,
     LISIARO_PILOT_STRIPE_WEBHOOK_SECRET: secret } = process.env
-  if (!matches(stripeKey, /^(sk|rk)_test_[A-Za-z0-9]+$/) || !matches(secret, /^whsec_[A-Za-z0-9]+$/) ||
+  if (!matches(stripeKey, /^(?:rkcs|sk|rk)_test_[A-Za-z0-9_]{20,220}$/) || !matches(secret, /^whsec_[A-Za-z0-9]+$/) ||
       !matches(dbKey, /^sb_secret_[A-Za-z0-9_-]+$/) ||
       !matches(dbUrl, /^https:\/\/[a-z0-9]+\.supabase\.co$/) ||
       dbUrl === process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, '') ||
@@ -58,6 +58,7 @@ export async function POST(request: Request) {
   if (session?.metadata?.lisiaro_intake !== 'sandbox-order-v1') return respond(204)
   const order = session.metadata.lisiaro_order_id
   if (session.object !== 'checkout.session' || session.livemode !== false || session.mode !== 'payment' ||
+      session.client_reference_id !== order ||
       !matches(event.id, /^evt_[A-Za-z0-9]+$/) ||
       !matches(session.id, /^cs_test_[A-Za-z0-9]+$/) ||
       !matches(session.payment_intent, /^pi_[A-Za-z0-9]+$/) ||
