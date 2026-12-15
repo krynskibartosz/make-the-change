@@ -554,7 +554,11 @@ body[data-mtc-surface="support"] [data-mtc-auth-form-area] > div:has([data-lisia
     align-content: stretch;
     align-items: center;
   }
-  [data-lisiaro-login-page] section { grid-area: 1 / 2; }
+  [data-lisiaro-login-page] section {
+    grid-area: 1 / 2;
+    align-self: start;
+    margin-block-start: clamp(2rem, 11vh, 7.5rem);
+  }
   [data-lisiaro-login-field] {
     grid-area: 1 / 1;
     align-self: stretch;
@@ -597,7 +601,7 @@ body[data-mtc-surface="support"] [data-mtc-auth-form-area] > div:has([data-lisia
 [data-lisiaro-auth-progress] { display: flex; align-items: baseline; gap: .65rem; line-height: 1.55; }
 [data-lisiaro-auth-progress] span { flex: 0 0 .5rem; block-size: .5rem; border-radius: 50%; background: currentColor; }
 [data-lisiaro-login-page][data-lisiaro-auth-compact] { grid-template-columns: minmax(0,1fr); min-height: 0; padding: 0; }
-[data-lisiaro-login-page][data-lisiaro-auth-compact] > section { grid-area: 1 / 1; padding-block: .65rem 1rem; }
+[data-lisiaro-login-page][data-lisiaro-auth-compact] > section { grid-area: 1 / 1; margin-block-start: 0; padding-block: .65rem 1rem; }
 @media (max-width: 40rem) {
   [data-lisiaro-login-page] { align-content: start; }
   [data-lisiaro-login-page] section { padding-block: 1.1rem 1rem; }
