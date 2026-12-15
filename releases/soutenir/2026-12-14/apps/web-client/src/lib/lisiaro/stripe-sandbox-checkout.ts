@@ -79,7 +79,13 @@ function matchingLabSession(session: Stripe.Checkout.Session, viewer: string, co
 export async function startStripeSandboxSession(choice: ValidChoice, quote: VerifiedQuote, viewer: string, config: Config) {
   const resultPage = `${config.origin}/api/stripe-sandbox/result`
   const cancel = `${resultPage}?cancel=1&locale=${choice.locale}${quote.slug ? '&project=' + quote.slug : ''}`
-  const session = await provider(config).checkout.sessions.create({
+  const stripe = provider(config)
+  // For the Netlify route verify the account's queried mode before creating
+  // any Checkout Session. A denied read or any non-test response fails closed.
+  if (config.confirmTestMode && (await stripe.balance.retrieve()).livemode !== false) {
+    throw new Error('Stripe sandbox mode not verified')
+  }
+  const session = await stripe.checkout.sessions.create({
     mode: 'payment',
     locale: choice.locale,
     adaptive_pricing: { enabled: false },
@@ -97,7 +103,8 @@ export async function startStripeSandboxSession(choice: ValidChoice, quote: Veri
       viewer: labMac(config, 'viewer', viewer), amount: String(quote.amountCents),
     },
   }, { idempotencyKey: labMac(config, 'attempt', viewer + ':' + choice.attempt) })
-  if (!matchingLabSession(session, viewer, config) || session.status !== 'open' || !isStripeHostedCheckout(session.url)) {
+  if (!matchingLabSession(session, viewer, config) || session.amount_total !== quote.amountCents ||
+      session.status !== 'open' || !isStripeHostedCheckout(session.url)) {
     throw new Error('Stripe sandbox session not available')
   }
   return session.url

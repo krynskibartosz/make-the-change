@@ -5,7 +5,17 @@ type AppSurface = 'support' | 'learn'
 const learnRoots = new Set(['learn', 'academy'])
 const learningExperiments = new Set(['kinnu', 'kinnu-v2'])
 
-export function getSurfaceRedirect(pathname: string, surface: AppSurface): string | null {
+const atlasOrigin = 'https://lisiaro-atlas.vercel.app'
+const legacyAtlasPath = /^\/(fr|en|nl)\/(learn(?:\/[a-z0-9][a-z0-9-]*)*|academy)\/?$/
+
+export function getSurfaceRedirect(pathname: string, surface: AppSurface, method = 'GET'): string | null {
+  // Keep old public bookmarks on the corresponding Atlas page. Only safe navigation
+  // methods may cross origins; callers pass the pathname, never query or cookie data.
+  if (surface === 'support' && (method === 'GET' || method === 'HEAD')) {
+    const match = legacyAtlasPath.exec(pathname)
+    if (match) return `${atlasOrigin}/${match[1]}/${match[2]}`
+  }
+
   const segments = pathname.split('/').filter(Boolean)
   const locale = isLocale(segments[0] ?? '') ? segments.shift()! : defaultLocale
   const root = segments[0] ?? ''
