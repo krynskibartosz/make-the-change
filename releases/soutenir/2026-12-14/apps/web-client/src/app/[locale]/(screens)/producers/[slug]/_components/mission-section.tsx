@@ -12,20 +12,21 @@
 import { ChevronUp } from 'lucide-react'
 import { useState } from 'react'
 import { useLocale } from 'next-intl'
-import './mission-editorial-sheet.css'
+import './partner-sheets.css'
+import { partnerSheetWords } from './partner-sheet-copy'
 import type { MissionPillar } from '@/app/[locale]/(site)/producers/_features/mock-producers'
 import { MobileSheet } from '@/components/ui/mobile-sheet'
 import { producerTypography as typo } from './producer-typography'
 
 type MissionSectionProps = {
+  partnerName: string
   pillars?: MissionPillar[]
   subtitle?: string
 }
 
-export function MissionSection({ pillars, subtitle }: MissionSectionProps) {
+export function MissionSection({ partnerName, pillars, subtitle }: MissionSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
-  const locale = useLocale()
-  const editorial = locale === 'en' ? { expand:'Show details', collapse:'Show summary' } : locale === 'nl' ? { expand:'Details tonen', collapse:'Samenvatting tonen' } : { expand:'Afficher le détail', collapse:'Afficher le résumé' }
+  const copy = partnerSheetWords(useLocale())
 
   if (!pillars || pillars.length === 0) return null
 
@@ -46,6 +47,7 @@ export function MissionSection({ pillars, subtitle }: MissionSectionProps) {
             <button
               key={index}
               type="button"
+              aria-haspopup="dialog"
               onClick={() => setOpenIndex(index)}
               className={`flex w-full items-center gap-3 rounded-lg px-2 py-3.5 -mx-2 text-left transition-all active:bg-white/[0.04] active:opacity-70 ${
                 index < displayPillars.length - 1 ? 'border-b border-white/[0.10]' : ''
@@ -78,47 +80,29 @@ export function MissionSection({ pillars, subtitle }: MissionSectionProps) {
         isOpen={openIndex !== null}
         onClose={() => setOpenIndex(null)}
         title={activePillar?.title}
-        editorial={editorial}
+        partner={{ kind: 'mission', label: openIndex === null ? copy.mission : `${copy.mission} · ${String(openIndex + 1).padStart(2, '0')}`, close: copy.close }}
       >
         {activePillar && (
-          <div className="pb-2 pt-1">
-            {/* Description */}
-            <p className={typo.modalBody}>{activePillar.description}</p>
-
-            <div data-mtc-editorial-details>
-            {/* Points clés */}
+          <div>
+            <p className="lz-partner-sheet-source">{partnerName}</p>
+            <p className="lz-partner-sheet-lead">{activePillar.description}</p>
+            {activePillar.sourceLabel && activePillar.sourceLabel !== partnerName && (
+              <p className="lz-partner-sheet-source">{activePillar.sourceLabel}</p>
+            )}
             {activePillar.keyPoints && activePillar.keyPoints.length > 0 && (
-              <div className="mt-5">
-                <p className={`mb-3 ${typo.modalLabel}`}>Points clés</p>
-                <ul className="flex flex-col gap-2">
-                  {activePillar.keyPoints.map((point, i) => (
-                    <li
-                      key={i}
-                      className="flex items-start gap-2 text-[14px] leading-relaxed text-white/66"
-                    >
-                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-amber-300/50" />
-                      {point}
-                    </li>
-                  ))}
+              <section className="lz-partner-sheet-section">
+                <h3>{copy.highlights}</h3>
+                <ul className="lz-partner-sheet-list">
+                  {activePillar.keyPoints.map((point, i) => <li key={i}>{point}</li>)}
                 </ul>
-              </div>
+              </section>
             )}
-
-            {/* Pourquoi c'est important */}
             {activePillar.whyItMatters && (
-              <div className="mt-5">
-                <p className={`mb-2.5 ${typo.modalLabel}`}>Pourquoi c'est important</p>
-                <p className={typo.modalBodyMuted}>{activePillar.whyItMatters}</p>
-              </div>
+              <section className="lz-partner-sheet-section">
+                <h3>{copy.relevance}</h3>
+                <p>{activePillar.whyItMatters}</p>
+              </section>
             )}
-
-            {/* Label source — garde-fou */}
-            {activePillar.sourceLabel && (
-              <p className="mt-6 text-[12px] leading-snug text-white/50">
-                {activePillar.sourceLabel}
-              </p>
-            )}
-            </div>
           </div>
         )}
       </MobileSheet>

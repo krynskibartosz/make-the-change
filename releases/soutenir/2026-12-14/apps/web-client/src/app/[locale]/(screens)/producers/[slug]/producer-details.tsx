@@ -112,6 +112,7 @@ export function ProducerDetails({ producer, producerAdvantages, enablePhotoGalle
               <PartnerMission pillars={producer.missionPillars} subtitle={producer.editorialIdentity?.missionIntro} locale={locale} />
               <div className="lz-partner-handheld">
               <MissionSection
+                partnerName={producer.name_default}
                 pillars={producer.missionPillars}
                 subtitle={producer.editorialIdentity?.missionIntro}
               />
@@ -125,7 +126,7 @@ export function ProducerDetails({ producer, producerAdvantages, enablePhotoGalle
             {isTrilogy
               ? <TrilogyFieldNote locale={locale} hasProject={producer.projects.length > 0} />
               : <PartnerPractices cards={producer.proofCards ?? []} locale={locale} heading={hasMethodPlate ? methodNotesTitle : undefined} />}
-            <div className="lz-partner-handheld"><ProofGrid cards={producer.proofCards} heading={hasMethodPlate ? methodNotesTitle : undefined} /></div>
+            <div className="lz-partner-handheld"><ProofGrid partnerSlug={producer.slug} partnerName={producer.name_default} cards={producer.proofCards} heading={hasMethodPlate ? methodNotesTitle : undefined} /></div>
           </div>
 
           {galleryPhotos.length >= 2 && (
