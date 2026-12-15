@@ -14,8 +14,13 @@ try {
   }
 } catch {}
 
+const codespaceDevOrigin = process.env.MTC_CODESPACE_DEV_ORIGIN
+const isCodespaceDevOrigin = process.env.NODE_ENV === 'development' &&
+  /^[a-z0-9](?:[a-z0-9-]{0,56}[a-z0-9])?-3001\.app\.github\.dev$/.test(codespaceDevOrigin ?? '')
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(isCodespaceDevOrigin ? { allowedDevOrigins: [codespaceDevOrigin] } : {}),
   ...(process.env.NODE_ENV === 'development' && process.env.MTC_APP_SURFACE === 'learn' ? { distDir: '.next-learn' } : {}),
   outputFileTracingRoot: path.join(__dirname, '../../'),
   ...(process.env.MTC_SUPPORT_AUTH_PILOT_FIXTURE === '1' ? { distDir: process.env.MTC_SUPPORT_AUTH_INVITED === '1' ? '.next-avatar-invited' : '.next-avatar-pilot' } : {}),

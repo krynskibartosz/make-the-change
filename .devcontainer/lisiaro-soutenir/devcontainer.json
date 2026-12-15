@@ -1,0 +1,22 @@
+{
+  "name": "Lisiaro Soutenir (démo privée)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:5.2.3-24-bookworm",
+  "remoteUser": "node",
+  "forwardPorts": [3001],
+  "portsAttributes": {
+    "3001": {
+      "label": "Lisiaro Soutenir (démo privée)",
+      "onAutoForward": "silent"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "postCreateCommand": "cd releases/soutenir/2026-12-14 && npm exec --yes --package=pnpm@10.34.1 -- pnpm install --frozen-lockfile",
+  "waitFor": "postCreateCommand",
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["docs/LISIARO-SOUTENIR-CODESPACES.md"]
+    }
+  }
+}

@@ -18,7 +18,7 @@
   "scripts": {
     "build": "turbo build --filter=@make-the-change/web --filter=@make-the-change/web-client",
     "build:vercel": "turbo build --filter=@make-the-change/web --filter=@make-the-change/web-client",
-    "dev:soutenir": "NEXT_PUBLIC_MTC_DATA_SOURCE=mock pnpm --filter @make-the-change/web-client dev --hostname 127.0.0.1",
+    "dev:soutenir": "node ./scripts/dev-soutenir.mjs",
     "dev:learn": "MTC_APP_SURFACE=learn NEXT_PUBLIC_MTC_DATA_SOURCE=mock pnpm --filter @make-the-change/web-client exec next dev --turbo -p 3002 --hostname 127.0.0.1",
     "dev:back-office": "pnpm --filter @make-the-change/web dev --hostname 127.0.0.1",
     "dev": "turbo dev --filter=@make-the-change/web --filter=@make-the-change/web-client",
