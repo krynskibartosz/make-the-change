@@ -1,5 +1,6 @@
 'use client'
 
+import { LisiaroBrand } from '@/components/lisiaro/brand'
 import { useState, type FormEvent } from 'react'
 import { getSettings, login, logout, signup } from '@netlify/identity'
 import { netlifyIdentityAvailable, validIdentityPassword } from '@/lib/lisiaro/netlify-account-rules'
@@ -37,6 +38,12 @@ const copy = {
   },
 } as const
 
+const loginCopy = {
+  fr: { kicker: 'Ton espace Lisiaro', description: 'Accède à ton profil Lisiaro.', newHere: 'Première visite ?', show: 'Afficher', hide: 'Masquer', pending: 'Connexion…', caption: 'Ruchers d’Antsirabe · Madagascar' },
+  en: { kicker: 'Your Lisiaro space', description: 'Access your Lisiaro profile.', newHere: 'New here?', show: 'Show', hide: 'Hide', pending: 'Signing in…', caption: 'Antsirabe apiaries · Madagascar' },
+  nl: { kicker: 'Jouw Lisiaro-omgeving', description: 'Ga naar je Lisiaro-profiel.', newHere: 'Nieuw hier?', show: 'Tonen', hide: 'Verbergen', pending: 'Bezig met inloggen…', caption: 'Bijenstanden van Antsirabe · Madagaskar' },
+} as const
+
 type Locale = keyof typeof copy
 
 function localeCode(locale: string): Locale {
@@ -54,6 +61,7 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false }:
   const t = copy[language]
   const [status, setStatus] = useState<null | 'invalid' | 'mismatch' | 'sent' | 'unavailable' | 'expired'>(confirmationFailed ? 'expired' : null)
   const [busy, setBusy] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
   const registering = view === 'register'
   const other = registering ? 'login' : 'register'
 
@@ -105,6 +113,43 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false }:
     } finally {
       setBusy(false)
     }
+  }
+
+  if (!registering) {
+    const design = loginCopy[language]
+    return <div data-lisiaro-login-page>
+      <section data-lisiaro-netlify-account="login" aria-labelledby="netlify-login-title">
+        <a data-lisiaro-login-brand href={'/' + language}>
+          <LisiaroBrand surface="support" className="h-9 w-[132px]" />
+        </a>
+        <header>
+          <p data-lisiaro-login-kicker>{design.kicker}</p>
+          <h1 id="netlify-login-title">{t.login}</h1>
+          <p data-lisiaro-login-description>{design.description}</p>
+        </header>
+        <form method="post" onSubmit={submit}>
+          <label htmlFor="netlify-login-email">{t.email}</label>
+          <input id="netlify-login-email" name="email" type="email" autoComplete="username" maxLength={254} required />
+          <label htmlFor="netlify-login-password">{t.password}</label>
+          <div data-lisiaro-login-password>
+            <input id="netlify-login-password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" maxLength={256} required />
+            <button type="button" aria-controls="netlify-login-password" aria-label={(showPassword ? design.hide : design.show) + ': ' + t.password} onClick={() => setShowPassword(!showPassword)}>
+              {showPassword ? design.hide : design.show}
+            </button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">{status && <p data-lisiaro-login-error>{t[status]}</p>}</div>
+          <button data-lisiaro-login-submit type="submit" disabled={busy}>{busy ? design.pending : t.login}</button>
+        </form>
+        <p data-lisiaro-login-new>{design.newHere} <a href={'/' + language + '/register'}>{t.register}</a></p>
+        <div data-lisiaro-login-other>
+          <a data-lisiaro-login-guest href={'/' + language + '/projects'}>{t.guest}<span aria-hidden="true">→</span></a>
+          <a href={'/' + language + '/privacy'}>{t.privacy}</a>
+        </div>
+      </section>
+      <figure data-lisiaro-login-field>
+        <figcaption>{design.caption}</figcaption>
+      </figure>
+    </div>
   }
 
   return <section data-mtc-auth-card data-lisiaro-netlify-account={view} className="grid gap-4 rounded-2xl border border-border bg-card p-5 text-foreground sm:p-8">
