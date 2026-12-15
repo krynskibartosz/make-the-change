@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import styles from './field-triptych.module.css'
 
-export type FieldTriptychKind = 'ruchers' | 'oliveraie' | 'recif'
+export type FieldTriptychKind = 'ruchers' | 'oliveraie' | 'recif' | 'manakara' | 'mobiles' | 'habeebee'
 
 type FieldTriptychProps = {
   kind: FieldTriptychKind
