@@ -19,7 +19,7 @@ export default async function InterceptedLogin() {
   const title = trialAvailable ? ({ fr: 'Essayer Lisiaro', en: 'Try Lisiaro', nl: 'Probeer Lisiaro' }[locale as 'fr' | 'en' | 'nl'] ?? 'Essayer Lisiaro') : t('login')
   return (
     <InterceptedRouteDialog
-      title={title}
+      title={trialAvailable ? (({ fr: 'Mode démo', en: 'Demo mode', nl: 'Demomodus' })[locale as 'fr' | 'en' | 'nl'] ?? 'Mode démo') : title}
       headerMode={trialAvailable ? 'responsive-close' : 'back'}
       fallbackHref="/profile"
       className={DARK_APP_MODAL_CLASSNAME + ' mtc-auth-dialog' + (trialAvailable ? ' mtc-trial-dialog' : '')}
