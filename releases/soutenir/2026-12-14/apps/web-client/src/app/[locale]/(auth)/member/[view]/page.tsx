@@ -1,7 +1,7 @@
 import { cookies, headers } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
-import { memberConfig, MEMBER_ORIGIN } from '@/lib/lisiaro/member-config'
+import { memberConfigForHost } from '@/lib/lisiaro/member-config'
 import { getCurrentMember } from '@/lib/lisiaro/member-session'
 import { memberLocale, memberToken, RECOVERY_COOKIE } from '@/lib/lisiaro/member-rules'
 import { MemberSubmit } from '../submit'
@@ -41,10 +41,9 @@ export default async function MemberPage({
   searchParams: Promise<{ status?: string; token_hash?: string; type?: string }>
 }) {
   const { locale: localeParam, view: rawView } = await params
-  const config = memberConfig()
+  const config = memberConfigForHost((await headers()).get('host'))
   const view = views.find(item => item === rawView)
-  if (!config || !view || (mailViews.includes(view) && !config.email) ||
-      (await headers()).get('host') !== new URL(MEMBER_ORIGIN).host) notFound()
+  if (!config || !view || (mailViews.includes(view) && !config.email)) notFound()
   const locale = memberLocale(localeParam)
   const t = copy[locale]
   const { status, token_hash: tokenHash, type } = await searchParams
