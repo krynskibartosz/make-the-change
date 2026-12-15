@@ -2,6 +2,7 @@
 import { useLocale } from 'next-intl'
 import { getBiodexPortrait } from '@/lib/images/biodex-portrait'
 import { Link } from '@/i18n/navigation'
+import { photoSrcSet } from '@/lib/media/photo-srcset'
 import { sanitizeImageUrl } from '@/lib/image-url'
 import type { LinkedProject } from './species-linked-projects'
 
@@ -33,13 +34,14 @@ export function SpeciesLinkedSpecies({
   if (otherSpecies.length === 0) return null
 
   return (
-    <section aria-label={label} className='mx-5'>
+    <section aria-label={label} className='mx-5' data-species-related-rail='species'>
       <p className='mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-white/35'>
         {label}
       </p>
       <ul className='flex gap-3 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden m-0 list-none'>
         {otherSpecies.map((sp) => {
-          const imageUrl = getBiodexPortrait(sp.id)?.thumbnail ?? sanitizeImageUrl(sp.icon)
+          const portrait = getBiodexPortrait(sp.id)
+          const imageUrl = portrait?.thumbnail ?? sanitizeImageUrl(sp.icon)
           return (
             <li key={sp.id} className='w-[80px] shrink-0'>
               <Link
@@ -51,9 +53,11 @@ export function SpeciesLinkedSpecies({
                   {imageUrl ? (
                     <img
                       src={imageUrl}
+                      {...(!portrait ? photoSrcSet(imageUrl, 'small') : {})}
                       alt=''
                       className='h-full w-full object-cover'
                       loading='lazy'
+                      decoding='async'
                     />
                   ) : (
                     <div className='h-full w-full' aria-hidden='true' />

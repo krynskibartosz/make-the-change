@@ -1,4 +1,28 @@
 .kicker,.desktopLocation,.desktopType,.mediaFallback{display:none}
+/* Keep the grid track and partner names readable when mobile text is enlarged. */
+@media (width < 48rem) {
+  :global(html[data-lisiaro="support"] body[data-mtc-surface="support"]) .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :global(html[data-lisiaro="support"] body[data-mtc-surface="support"]) .cardMeta {
+    flex-wrap: wrap;
+    gap: .3rem;
+  }
+  :global(html[data-lisiaro="support"] body[data-mtc-surface="support"]) .cardMeta :is(div, h2, span) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  :global(html[data-lisiaro="support"] body[data-mtc-surface="support"]) .mobileType {
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (40rem <= width < 48rem) {
+  :global(html[data-lisiaro="support"] body[data-mtc-surface="support"]) .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media(min-width:48rem){
   :global(html[data-lisiaro="support"]) .directory{
     padding-block-start:0;background:var(--lz-canvas);color:var(--lz-text);

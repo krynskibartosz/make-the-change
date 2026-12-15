@@ -1,8 +1,10 @@
+import { EditorialThemeMenu } from '../../_components/editorial-theme-menu'
 import { ANTSIRABE_MEDIA, SASSARI_MEDIA } from '@/lib/media/project-media-roles'
 // French public field journal. The app landing and other locales stay on their existing routes.
 import { LisiaroMobileMenu, LisiaroNavigationLinks, LisiaroMenuGlyph } from './lisiaro-navigation-plate'
 import { AccueilInteractions } from './lisiaro-accueil-interactions'
 import './lisiaro-accueil-final.css'
+import './lisiaro-accueil-theme.css'
 
 export function LisiaroAccueilFinal() {
   return (
@@ -12,6 +14,7 @@ export function LisiaroAccueilFinal() {
 <a className={"brand"} href={"/fr"} aria-label={"Lisiaro, site public"}><svg aria-hidden={"true"} viewBox={"0 0 64 64"} fill={"currentColor"}><path d={"M8 16Q8 10 15 10H52L55 17C44 15 40 20 34 25Q22 38 8 36Z"}></path><path d={"M8 48C25 51 30 39 41 36Q48 33 56 33V47Q56 54 49 54H15Q9 54 8 48Z"}></path></svg>{"Lisiaro"}</a>
 <div className={"links"}><a href={"/fr/projects"}>{"Projets"}</a><a href={"/fr/blog"}>{"Le journal"}</a><a href={"/fr/about"}>{"À propos"}</a><a href={"/fr/partners"}>{"Devenir partenaire"}</a><a href={"/fr/contact"}>{"Contact"}</a></div>
 <div className={"top-actions"}>
+<div className="home-theme-control"><EditorialThemeMenu locale="fr" /></div>
 <a className={"app"} href={"/fr/accueil"}>{"Ouvrir l’app "}<span aria-hidden={"true"}>{"↗"}</span></a>
 <details className={"top-menu"}><summary aria-label={"Menu de navigation"}><LisiaroMenuGlyph /><svg viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} aria-hidden={"true"}><path className={"menu-open-icon"} d={"M5 8h14M5 16h14"}></path><path className={"menu-close-icon"} d={"M6 6l12 12M18 6 6 18"}></path></svg><span>{"Menu"}</span></summary>
 <LisiaroNavigationLinks /></details></div>
@@ -24,7 +27,7 @@ export function LisiaroAccueilFinal() {
 </div>
 <figure>
 <div id={"visuel"} className={"stage"}>
-<div className={"frame photo"} id={"photo"} aria-hidden={"false"}><img src={"/images/lisiaro/carnet-v1/cilik-800.webp"} alt={"Plusieurs personnes maintiennent une structure destinée à recevoir des fragments de corail, au niveau de l’eau."} width={"1152"} height={"648"} fetchPriority={"high"} srcSet={"/images/lisiaro/carnet-v1/cilik-480.webp 480w, /images/lisiaro/carnet-v1/cilik-800.webp 800w, /images/lisiaro/carnet-v1/cilik-1120.webp 1120w, /images/lisiaro/carnet-v1/cilik-1152.webp 1152w"} sizes={"(max-width: 760px) calc(100vw - 36px), (max-width: 1530px) 85vw, 1360px"} decoding={"async"} /></div>
+<div className={"frame photo"} id={"photo"} aria-hidden={"false"}><img src={"/images/lisiaro/carnet-v1/cilik-800.webp"} alt={"Plusieurs personnes maintiennent une structure destinée à recevoir des fragments de corail, au niveau de l’eau."} width={"1152"} height={"648"} fetchPriority={"high"} srcSet={"/images/lisiaro/carnet-v1/cilik-480.webp 480w, /images/lisiaro/carnet-v1/cilik-720.webp 720w, /images/lisiaro/carnet-v1/cilik-800.webp 800w, /images/lisiaro/carnet-v1/cilik-1120.webp 1120w, /images/lisiaro/carnet-v1/cilik-1152.webp 1152w"} sizes={"(max-width: 350px) calc(100vw - 30px), (max-width: 760px) calc(100vw - 36px), (max-width: 1140px) calc(100vw - 64px), (max-width: 1530px) 85vw, 1360px"} decoding={"async"} /></div>
 <div className={"frame diagram"} id={"diagramme"} hidden aria-hidden={"true"}><img src={"/images/lisiaro/carnet-v1/schema-800.webp"} alt={"Coupe illustrée d’une structure immergée. De petits fragments de corail sont fixés aux tiges, un rayon éclaire celui du centre."} width={"1500"} height={"600"} srcSet={"/images/lisiaro/carnet-v1/schema-480.webp 480w, /images/lisiaro/carnet-v1/schema-800.webp 800w, /images/lisiaro/carnet-v1/schema-1280.webp 1280w"} sizes={"(max-width: 760px) calc(100vw - 36px), 1360px"} decoding={"async"} loading={"lazy"} /><span className={"badge"}>{"Illustration de la restauration"}</span></div>
 </div>
 <figcaption>

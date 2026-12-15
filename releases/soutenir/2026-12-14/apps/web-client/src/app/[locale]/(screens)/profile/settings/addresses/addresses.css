@@ -132,3 +132,233 @@
     outline: 2px solid var(--lz-focus); outline-offset: 2px;
   }
 }
+
+.lz-address-trial-kicker,
+.lz-address-trial-caption,
+.lz-address-form-help {
+  display: none;
+}
+
+@media (width < 64rem) {
+  html[data-lisiaro="support"] .lz-address-modal {
+    background: var(--lz-canvas);
+    color: var(--lz-text);
+  }
+
+  html[data-lisiaro="support"] .lz-address-pane {
+    padding-block-start: clamp(1.3rem, 5vw, 2.25rem);
+  }
+
+  html[data-lisiaro="support"] .lz-address-pane > div.px-4 {
+    padding-inline: clamp(1rem, 5.5vw, 2rem);
+  }
+
+  html[data-lisiaro="support"] .lz-address-hero {
+    max-inline-size: 25rem;
+    margin-inline: auto;
+  }
+
+  html[data-lisiaro="support"] .lz-address-hero [data-lisiaro-empty-state] {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--lz-text);
+    text-align: start;
+  }
+
+  html[data-lisiaro="support"] .lz-address-hero [data-lisiaro-empty-state] > div:first-child {
+    margin: 0;
+    inline-size: clamp(80px, 25vw, 112px);
+  }
+
+  html[data-lisiaro="support"] .lz-address-hero img { display: block; inline-size: 100%; }
+
+  html[data-lisiaro="support"] .lz-address-trial-kicker {
+    display: block;
+    padding-block-start: .72rem;
+    margin-block-end: .12rem;
+    border-block-start: 1px solid var(--lz-line);
+    color: var(--lz-muted);
+    font-size: .73rem;
+    font-weight: 720;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+  }
+
+  html[data-lisiaro="support"] .lz-address-hero h2 {
+    margin-block: .15rem .55rem;
+    color: var(--lz-text);
+    font: 400 clamp(1.85rem, calc(1.48rem + 1.65vw), 2.15rem)/1.1 Georgia, "Times New Roman", serif;
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-lisiaro="support"] .lz-address-hero h2 + p {
+    margin: 0;
+    max-inline-size: 32ch;
+    color: var(--lz-muted);
+    font-size: 1rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-lisiaro="support"] .lz-address-pane :is([data-lz-address-opener="add"], .lz-address-save:not(:disabled)) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: min(.55rem, 2vw);
+    inline-size: 100%;
+    block-size: auto;
+    min-block-size: 48px;
+    padding: .7rem min(.85rem, 3vw);
+    border: 1px solid hsl(var(--primary));
+    border-radius: .66rem;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    font: 720 .94rem/1.3 var(--font-inter, Inter), system-ui, sans-serif;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    box-shadow: none;
+  }
+
+  html[data-lisiaro="support"] .lz-address-pane [data-lz-address-opener="add"] svg {
+    flex: none;
+    margin: 0;
+  }
+
+  html[data-lisiaro="support"] .lz-address-trial-caption {
+    display: flex;
+    align-items: flex-start;
+    gap: .42rem;
+    margin-block-start: .9rem;
+    color: var(--lz-muted);
+    font-size: .875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-lisiaro="support"] .lz-address-trial-caption svg,
+  html[data-lisiaro="support"] .lz-address-form-help svg {
+    flex: none;
+    margin-block-start: .17em;
+  }
+
+  html[data-lisiaro="support"] .lz-address-modal [data-mtc-mobile-header] p {
+    min-inline-size: 0;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-lisiaro="support"] .lz-address-modal [data-mtc-mobile-header] button {
+    flex: none;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding: clamp(10px, 4vw, 16px);
+  }
+  html[data-lisiaro="support"] .lz-address-modal [data-mtc-mobile-header] button svg { inline-size: 24px; block-size: 24px; }
+
+  html[data-lisiaro="support"] .lz-address-modal :is(button, input, select, .lz-address-form-help):focus-visible {
+    outline: 2px solid var(--lz-focus);
+    outline-offset: 3px;
+  }
+
+  html[data-lisiaro="support"] .lz-address-editor {
+    max-inline-size: 25rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 5.5vw, 2rem);
+  }
+
+  html[data-lisiaro="support"] .lz-address-fields { padding: 0; }
+
+  html[data-lisiaro="support"] .lz-address-form-help {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    margin-block-end: 1.25rem;
+    padding: .75rem;
+    border-inline-start: 2px solid var(--lz-line);
+    color: var(--lz-text);
+    background: var(--lz-surface);
+    font-size: .9rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-lisiaro="support"] .lz-address-fields-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  html[data-lisiaro="support"] .lz-address-fields-pair > * { inline-size: auto; min-inline-size: 0; }
+
+  html[data-lisiaro="support"] .lz-address-editor label {
+    color: var(--lz-text);
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-lisiaro="support"] .lz-address-editor :is(input, select) {
+    inline-size: 100%;
+    block-size: auto;
+    min-block-size: 48px;
+    padding: .65rem .75rem;
+    border: 1px solid var(--lz-control);
+    border-radius: .62rem;
+    background-color: var(--lz-surface);
+    color: var(--lz-text);
+    font-size: 1rem;
+  }
+
+  html[data-lisiaro="support"] .lz-address-modal [data-modal-scroll-root]:has(.lz-address-editor) {
+    padding-block-end: 0;
+  }
+
+  /* Keep the actions in the scroll flow so the keyboard and large text do not hide fields. */
+  html[data-lisiaro="support"] .lz-address-form-actions {
+    position: static;
+    max-inline-size: 25rem;
+    margin: .85rem auto 0;
+  }
+  html[data-lisiaro="support"] .lz-address-form-actions > :first-child { display: none; }
+  html[data-lisiaro="support"] .lz-address-form-actions > :last-child {
+    padding-inline: clamp(1rem, 5.5vw, 2rem);
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  html[data-lisiaro="support"] .lz-address-save:disabled {
+    min-block-size: 48px;
+    block-size: auto;
+    padding: .65rem;
+    box-shadow: none;
+    background: var(--lz-surface);
+    color: var(--lz-muted);
+  }
+
+  html[data-lisiaro="support"] .lz-address-cancel {
+    min-block-size: 44px;
+    block-size: auto;
+    padding: .58rem;
+    color: var(--lz-text);
+  }
+
+  html[data-lisiaro="support"] .lz-address-pane .lz-address-card {
+    border-color: var(--lz-line);
+    background: var(--lz-surface);
+  }
+  html[data-lisiaro="support"] .lz-address-card p { color: var(--lz-text); overflow-wrap: anywhere; }
+  html[data-lisiaro="support"] .lz-address-card p + p { color: var(--lz-muted); }
+  html[data-lisiaro="support"] .lz-address-card span {
+    background: var(--lz-raised);
+    color: var(--lz-text);
+  }
+  html[data-lisiaro="support"] .lz-address-card-actions,
+  html[data-lisiaro="support"] .lz-address-card-actions div { flex-wrap: wrap; }
+  html[data-lisiaro="support"] .lz-address-card-actions button { min-block-size: 44px; min-inline-size: 44px; }
+  html[data-lisiaro="support"] .lz-address-card-actions button:not(.text-red-400),
+  html[data-lisiaro="support"] .lz-address-card-actions button svg { color: var(--lz-text); }
+}
+
+@media (width < 24rem) {
+  html[data-lisiaro="support"] .lz-address-fields-pair { grid-template-columns: minmax(0, 1fr); }
+}

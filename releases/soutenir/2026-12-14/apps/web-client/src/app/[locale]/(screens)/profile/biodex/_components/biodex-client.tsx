@@ -124,7 +124,7 @@ export function BiodexClient({ species, projects, children, unavailable }: {
                 <div key={item.id} data-biodex-taxon={item.id} data-biodex-filtered={!visible.has(item.id) || undefined}>
                   <SpeciesCardEnhanced
                     species={item}
-                    imagePriority={index === 0}
+                    imagePriority={index === 0 ? 'high' : index === 1 ? 'auto' : undefined}
                     relatedLabel={item.projectSlugs.length ? desktopCopy.related(item.projectSlugs.length) : undefined}
                   />
                 </div>

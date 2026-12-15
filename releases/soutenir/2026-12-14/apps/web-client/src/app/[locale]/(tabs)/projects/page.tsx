@@ -38,10 +38,19 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
     ...(params.search !== undefined ? { search: params.search } : {}),
   })
 
+  const hasDefaultListTeaser = status === 'all' && initialFamily === 'all' && !params.search
+  const catalogueTeaser = initialView === 'grid' && hasDefaultListTeaser ? (
+    <Suspense fallback={null}>
+      <PublishedCatalogueTeaser kind="project" locale={await getLocale()} knownSlugs={new Set(getMockProjects().map(project => project.slug))} />
+    </Suspense>
+  ) : null
+
   return (
-    <>
-      {initialView === 'grid' && status === 'all' && initialFamily==='all' && !params.search && <Suspense fallback={null}><PublishedCatalogueTeaser kind="project" locale={await getLocale()} knownSlugs={new Set(getMockProjects().map(project => project.slug))} /></Suspense>}
-      <ProjectsClient projects={projects} initialView={initialView} initialFamily={initialFamily} />
-    </>
+    <ProjectsClient
+      projects={projects}
+      initialFamily={initialFamily}
+      catalogueTeaser={catalogueTeaser}
+      needsListTeaserOnReturn={initialView === 'map' && hasDefaultListTeaser}
+    />
   )
 }

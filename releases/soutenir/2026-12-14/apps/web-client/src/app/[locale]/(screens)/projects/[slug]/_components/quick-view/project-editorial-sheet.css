@@ -42,6 +42,7 @@
   .pc-project-editorial-identity p, .pc-project-editorial-fact p, .pc-project-editorial-details p { font-size: .9375rem; }
   .pc-project-editorial-fact { border: 1px solid var(--support-phone-line); border-radius: .7rem; padding: .7rem .85rem; }
   .pc-project-editorial-fact strong { display: block; margin-bottom: .2rem; }
+  .pc-project-editorial-story { display: grid; gap: .75rem; }
   .pc-project-editorial-details section { border-top: 1px solid var(--support-phone-line); padding-top: 1rem; }
   .pc-project-editorial-details h3 { margin: 0 0 .6rem; font: 600 1.2rem/1.25 Georgia, serif; }
   .pc-project-editorial-details h4 { margin: 0; font: inherit; font-weight: 650; }

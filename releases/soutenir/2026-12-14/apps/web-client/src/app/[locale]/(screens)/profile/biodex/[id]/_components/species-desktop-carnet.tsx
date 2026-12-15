@@ -13,7 +13,7 @@ import type { LinkedProject } from './species-linked-projects'
 import type { SpeciesLinkedPartnerData } from './species-linked-partners'
 import styles from './species-editorial.module.css'
 import { fieldLanguage, fieldLanguages } from './species-desktop-copy'
-import { speciesReadingLabels, type SpeciesReading } from './species-reading'
+import { type EcologyDetails, speciesReadingLabels, type SpeciesReading } from './species-reading'
 import { sanitizeImageUrl } from '@/lib/image-url'
 
 type Chapter = { id: string; label: string }
@@ -65,6 +65,19 @@ function FieldNav({ chapters, label, name, portrait }: { chapters: readonly Chap
   </nav>
 }
 
+function EcologyEntry({ label, details }: { label: string; details: EcologyDetails }) {
+  if (details.length === 0) return null
+  return <div>
+    <dt>{label}</dt>
+    <dd>{typeof details === 'string' ? details : <ul className={styles.ecologyList} role="list">
+      {details.map((item, index) => <li key={index}>
+        {index > 0 && <span className={styles.ecologySeparator} aria-hidden="true"> · </span>}
+        {item}
+      </li>)}
+    </ul>}</dd>
+  </div>
+}
+
 export function SpeciesCarnet({ species, reading, projects, partners, locale, children }: { children?: ReactNode; species: SpeciesContext; reading:SpeciesReading; projects: LinkedProject[]; partners: SpeciesLinkedPartnerData[]; locale: string }) {
   const t = fieldLanguages[fieldLanguage(locale)]
   const copy = speciesReadingLabels(locale)
@@ -91,13 +104,13 @@ export function SpeciesCarnet({ species, reading, projects, partners, locale, ch
           </div>}
           <SpeciesFieldPlate latin={species.scientific_name || ''} locale={locale} />
         </section>
-        <section id="espece-milieu" tabIndex={-1}>
-          <div className={styles.carnetIndex}>02 / {t.ecology}</div>
-          <h2>{t.ecology}</h2>
+        <section id="espece-milieu" className={styles.ecologyChapter} aria-labelledby="espece-milieu-titre" tabIndex={-1}>
+          <div className={styles.carnetIndex} aria-hidden="true">02<span className={styles.ecologyIndexLabel}> / {t.ecology}</span></div>
+          <h2 id="espece-milieu-titre">{t.ecology}</h2>
           {reading.ecology && <p>{reading.ecology}</p>}
-          {reading.habitat || reading.pressures ? <dl className={styles.carnetFacts}>
-            {reading.habitat && <div><dt>{t.habitat}</dt><dd>{reading.habitat}</dd></div>}
-            {reading.pressures && <div><dt>{t.fragile}</dt><dd>{reading.pressures}</dd></div>}
+          {reading.habitat.length > 0 || reading.pressures.length > 0 ? <dl className={`${styles.carnetFacts} ${styles.ecologyFacts}`}>
+            <EcologyEntry label={t.habitat} details={reading.habitat} />
+            <EcologyEntry label={t.fragile} details={reading.pressures} />
           </dl> : !reading.ecology && <p>{copy.empty}</p>}
         </section>
         {hasLinks && <section id="espece-projets" tabIndex={-1}>
@@ -106,8 +119,9 @@ export function SpeciesCarnet({ species, reading, projects, partners, locale, ch
           <ul className={styles.carnetLinks}>
             {projects.filter(p=>p.slug).map(p => {
               const image = sanitizeImageUrl(p.hero_image_url)
+              const responsive = photoSrcSet(image, 'newsThumb')
               return <li key={p.id ?? p.slug}><Link href={`/projects/${p.slug}`} prefetch={false} data-lz-pending-link="">
-                {image && <img className={styles.carnetLinkPhoto} alt="" src={image} {...photoSrcSet(image,'newsThumb')} width={64} height={48} loading="lazy" decoding="async" />}
+                {image && <img className={styles.carnetLinkPhoto} alt="" src={image} {...responsive} sizes={responsive.srcSet ? '4.25rem' : undefined} width={64} height={48} loading="lazy" decoding="async" />}
                 <span><small>{t.project}</small>{getLocalizedContent(p.name_i18n,locale,p.name_default || t.project)}</span><ArrowRight size={17} aria-hidden="true"/><NavigationPending />
               </Link></li>
             })}

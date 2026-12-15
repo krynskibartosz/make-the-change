@@ -12,7 +12,7 @@ import { ArrowLeft, ArrowUpRight, List, Map as MapIcon, MapPin } from 'lucide-re
 import dynamic from 'next/dynamic'
 import { useSearchParams } from 'next/navigation'
 import { useLocale } from 'next-intl'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import { sanitizeImageUrl } from '@/lib/image-url'
 import { resolveLocationDisplay } from '@/lib/location'
@@ -42,8 +42,9 @@ type ServerProjectPayload = {
 
 interface ProjectsClientProps {
   projects: ServerProjectPayload[]
-  initialView: 'grid' | 'map'
   initialFamily: ProjectFamily
+  catalogueTeaser: ReactNode
+  needsListTeaserOnReturn: boolean
 }
 
 type ClientProject = {
@@ -195,7 +196,7 @@ function ProjectCard({ project, locale }: { project: ClientProject; locale: stri
 const byProgressDesc = (a: ClientProject, b: ClientProject) =>
   Number(b.publication_pilot)-Number(a.publication_pilot)||(b.funding_progress ?? 0) - (a.funding_progress ?? 0)
 
-export function ProjectsClient({ projects, initialView, initialFamily }: ProjectsClientProps) {
+export function ProjectsClient({ projects, initialFamily, catalogueTeaser, needsListTeaserOnReturn }: ProjectsClientProps) {
   const locale = useLocale()
   const router = useRouter()
   const pathname = usePathname()
@@ -217,9 +218,7 @@ export function ProjectsClient({ projects, initialView, initialFamily }: Project
     producteurs: normalizedProjects.filter(project=>familyOf(project)==='producteurs').length,
     all: normalizedProjects.length,
   }),[normalizedProjects])
-  const queryView = searchParams.get('view')
-  const viewMode = queryView === 'map' || (!queryView && initialView === 'map') ? 'map' : 'grid'
-  const isMapView = viewMode === 'map'
+  const isMapView = searchParams.get('view') === 'map'
   const [shouldMountMap, setShouldMountMap] = useState(isMapView)
   const [isMapShellReady, setIsMapShellReady] = useState(false)
   const mapTrigger = useRef<HTMLButtonElement>(null)
@@ -240,20 +239,28 @@ export function ProjectsClient({ projects, initialView, initialFamily }: Project
 
   const updateViewMode = useCallback(
     (nextView: 'grid' | 'map') => {
-      const params = new URLSearchParams(searchParams.toString())
+      const url = new URL(window.location.href)
 
       if (nextView === 'map') {
         setShouldMountMap(true)
-        params.set('view', 'map')
+        url.searchParams.set('view', 'map')
       } else {
         shouldRestoreMapTrigger.current = true
-        params.delete('view')
+        url.searchParams.delete('view')
       }
 
-      const nextQuery = params.toString()
-      router.replace(nextQuery ? `${pathname}?${nextQuery}` : pathname, { scroll:false })
+      // A standalone map only received its map data, not the default list’s
+      // published-catalogue teaser. Fetch that slot on its first return.
+      if (nextView === 'grid' && needsListTeaserOnReturn) {
+        router.replace(`${pathname}${url.search}${url.hash}`, { scroll: false })
+        return
+      }
+
+      // An already-loaded catalogue is the same in both views. Next keeps
+      // useSearchParams and Back/Forward in sync without another RSC fetch.
+      window.history.replaceState(null, '', url)
     },
-    [pathname, router, searchParams],
+    [needsListTeaserOnReturn, pathname, router],
   )
 
   const selectFamily = (family: ProjectFamily) => {
@@ -287,6 +294,7 @@ export function ProjectsClient({ projects, initialView, initialFamily }: Project
 
   return (
     <LayoutGroup id="projects-view-layout">
+      {!isMapView && catalogueTeaser}
       {isMapView && (
         <header data-mtc-map-active data-mtc-media className="mtc-atlas-chrome">
           <div className="mtc-atlas-title">
