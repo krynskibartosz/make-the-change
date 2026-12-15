@@ -119,7 +119,7 @@ const RAW_MOCK_SPECIES: SpeciesContext[] = [
     threats: [
       'Déforestation massive (tavy)',
       'Varroa destructor (introduction 2010)',
-      'Intoxication agrochimique (65-85% des ruchers exposés)',
+      'Risque d’exposition aux produits agrochimiques',
       'Changement climatique',
       'Pratiques traditionnelles destructrices',
       'Insécurité rurale (vols, destruction)',
