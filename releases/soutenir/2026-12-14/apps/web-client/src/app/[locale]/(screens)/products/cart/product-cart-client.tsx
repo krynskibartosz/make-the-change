@@ -1,5 +1,7 @@
 'use client'
 
+import { CommerceFlowContext } from '../checkout/_components/commerce-flow-header'
+
 import { indicativeVisualLabel, isIndicativeHoneyPackshot } from '@/lib/media/product-media-role'
 
 import '@/styles/soutenir-commerce-desktop.css'
@@ -120,6 +122,7 @@ export function ProductCartClient({
       </div>
       {cartError && <p role="alert" className="mb-3 text-sm text-red-300">{cartError}</p>}
       {!quote.available && <p role="alert" className="mb-3 text-sm text-amber-300">Un article n’est plus disponible dans cette quantité ou les règles ont changé. Vérifie ton panier ou réessaie.</p>}
+      <CommerceFlowContext locale={locale} current={1} total={simulationWithoutDetails ? 3 : 4} />
       <div data-lz-cart-heading className="flex items-center justify-between">
         <h1 className="text-2xl font-black text-white">Panier</h1>
         {confirmClear ? (

@@ -2,3 +2,22 @@
 @media(prefers-color-scheme:dark){:root{--paper:#14271f;--card:#20362b;--ink:#f7f2e5;--soft:#bacbbd;--line:#587260;--accent:#d2edab;--mark:#2b4939;--btn:#d2edab;--btn-ink:#172a23}}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.53 system-ui,sans-serif}a{color:inherit;text-underline-offset:.25em}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.frame{width:min(68rem,100% - 2rem);margin-inline:auto}header{border-bottom:1px solid var(--line);padding-block:.8rem}header a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;text-decoration:none}.brand{font:bold 1.65rem Georgia,serif;letter-spacing:-.04em}main{padding-block:clamp(1.35rem,5vw,4rem)}.result,.next{background:var(--card);border:1px solid var(--line);border-radius:1.4rem;overflow:hidden}.result{max-width:43rem;margin-inline:auto}.result.editorial{display:grid;grid-template-columns:1fr .92fr;max-width:none}.summary{min-width:0;padding:clamp(1.15rem,4vw,3rem)}.symbol{display:grid;place-items:center;width:2.5rem;height:2.5rem;margin-block-end:1rem;border-radius:50%;background:var(--mark);color:var(--accent);font-weight:bold;font-size:1.25rem}.eyebrow{margin:0;color:var(--accent);font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;font-weight:750}h1,h2{font:500 clamp(2.1rem,4.7vw,3.8rem)/1.01 Georgia,serif;letter-spacing:-.055em;text-wrap:balance;margin:.4rem 0 .65rem}h2{font-size:clamp(1.55rem,3vw,2.4rem)}.lead,.note{color:var(--soft)}.note{font-size:.88rem;margin-block:1.1rem}.action{display:inline-flex;align-items:center;gap:.65em;min-height:44px;padding:.5rem .85rem;border-radius:.55rem;background:var(--btn);color:var(--btn-ink);font-weight:700;text-decoration:none}dl{margin-block:1.3rem 0;padding-block:.65rem;border-block:1px solid var(--line);font-size:.94rem}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:.5rem;align-items:baseline}dl div+div{margin-top:.45rem}dt{color:var(--soft)}dd{margin:0;text-align:end;font-weight:670;overflow-wrap:anywhere}figure{position:relative;min-width:0;margin:0;background:var(--mark)}figure img{display:block;width:100%;height:100%;object-fit:cover}figcaption{position:absolute;inset:auto auto 1rem 1rem;padding:.38rem .55rem;border-radius:.25rem;background:#172a23;color:#fff;font-size:.81rem}.next{padding:1.2rem clamp(1.15rem,4vw,3rem);margin-top:1rem}.next a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--accent);font-weight:700}
 @media(max-width:43rem){.result.editorial{grid-template-columns:minmax(0,1fr)}figure{aspect-ratio:2/1}figcaption{inset:auto auto .55rem .65rem}}
+
+/* Boutique: compatible with the exact existing read-only Stripe result model. */
+.cart-result-rail { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0 .8rem; }
+.cart-result-rail > span { display:inline-flex; align-items:center; gap:.45rem; color:var(--soft); font-size:.86rem; }
+.cart-result-rail > a { font-size:.86rem; font-weight:650; }
+.cart-result-rail > a:hover { text-decoration:underline; }
+.cart-result-main > .eyebrow { margin-block-end:.8rem; }
+.result.cart-result { margin-inline:0; }
+.result.cart-result.editorial { grid-template-columns:minmax(0,1.15fr) minmax(0,.82fr); }
+.cart-result .note { border-block-start:1px solid var(--line); padding-block-start:.8rem; }
+.cart-result-amount { display:grid; align-content:center; min-width:0; border-inline-start:1px solid var(--line); padding:clamp(1.15rem,4vw,3rem); background:color-mix(in srgb,var(--card),var(--mark) 32%); }
+.cart-result-amount dl { margin:0; padding:0; border:0; }
+.cart-result-amount dt { font-size:.76rem; letter-spacing:.075em; font-weight:650; text-transform:uppercase; }
+.cart-result-amount dd { font:500 clamp(2.2rem,4.7vw,4.45rem)/1.12 Georgia,serif; text-align:start; letter-spacing:-.04em; }
+.cart-result-amount p { margin:.45rem 0 0; color:var(--soft); font-size:.84rem; }
+@media(max-width:43rem) {
+  .result.cart-result.editorial { grid-template-columns:minmax(0,1fr); }
+  .cart-result-amount { border-inline-start:0; border-block-start:1px solid var(--line); }
+}

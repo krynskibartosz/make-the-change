@@ -8,12 +8,23 @@ const maxLabLife = 7 * 24 * 3600
 type LabConfig = { origin: string; projectId: string; stripeKey: string; signingKey: string; accessHash: string; expires: number }
 const hex = (x: unknown): x is string => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x)
 
-const canonicalOrigin = 'https://lisiaro-soutien.vercel.app'
-const canonicalProjectId = 'prj_2YSk2HbJ6GmLDakfEqFWjZfixCnn'
+// Bind each protected review to its own Vercel project and public origin.
+const canonicalReviews = [
+  { projectId: 'prj_2YSk2HbJ6GmLDakfEqFWjZfixCnn', host: 'lisiaro-soutien.vercel.app', staging: /^lisiaro-soutien-[a-z0-9-]+-bartosz14\.vercel\.app$/ },
+  { projectId: 'prj_lDWS6HgrfEvZ21Le76XuoPPtlAxQ', host: 'lisiaro.vercel.app', staging: /^lisiaro-soutien-[a-z0-9-]+-krynskirafal8-7579s-projects\.vercel\.app$/ },
+] as const
+
+function canonicalStripeReview() {
+  return canonicalReviews.find(({ projectId, host }) =>
+    process.env.VERCEL_PROJECT_ID === projectId && process.env.VERCEL_PROJECT_PRODUCTION_URL === host)
+}
+
+export function isCanonicalStripeReview() {
+  return Boolean(canonicalStripeReview())
+}
 
 export function getStripeSandboxConfig(requestOrigin?: string): LabConfig | null {
-  const dedicatedReview = process.env.VERCEL_PROJECT_ID === canonicalProjectId &&
-    process.env.VERCEL_PROJECT_PRODUCTION_URL === new URL(canonicalOrigin).host
+  const dedicatedReview = canonicalStripeReview()
   const raw = dedicatedReview ? process.env.LISIARO_STRIPE_CANONICAL_TEST : process.env.LISIARO_STRIPE_SANDBOX
   if (
     !raw ||
@@ -34,7 +45,7 @@ export function getStripeSandboxConfig(requestOrigin?: string): LabConfig | null
     const { origin, projectId, stripeKey, signingKey, accessHash, expires } = JSON.parse(raw)
     const now = epoch()
     if (typeof origin !== 'string' ||
-        (dedicatedReview ? origin !== canonicalOrigin : !/^https:\/\/lisiaro-soutien-stripe-[a-z0-9-]+\.vercel\.app$/.test(origin)) ||
+        (dedicatedReview ? origin !== 'https://' + dedicatedReview.host : !/^https:\/\/lisiaro-soutien-stripe-[a-z0-9-]+\.vercel\.app$/.test(origin)) ||
         origin !== `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` ||
         typeof projectId !== 'string' || !/^prj_[A-Za-z0-9]+$/.test(projectId) || projectId !== process.env.VERCEL_PROJECT_ID ||
         !validateTestKey(stripeKey) || (dedicatedReview && !/^rk(?:cs)?_test_/.test(stripeKey)) ||
@@ -43,7 +54,7 @@ export function getStripeSandboxConfig(requestOrigin?: string): LabConfig | null
     if (requestOrigin && requestOrigin !== origin) {
       // Only the deployment's own protected Vercel URL can run pre-promotion checks.
       const stage = process.env.VERCEL_URL
-      if (!dedicatedReview || !stage || !/^lisiaro-soutien-[a-z0-9-]+-bartosz14\.vercel\.app$/.test(stage) ||
+      if (!dedicatedReview || !stage || !dedicatedReview.staging.test(stage) ||
           requestOrigin !== `https://${stage}`) return null
       return { origin: requestOrigin, projectId, stripeKey, signingKey, accessHash, expires }
     }
