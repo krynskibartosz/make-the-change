@@ -362,6 +362,8 @@ export function ProjectBiodexSheet({
   const [compactLandscape, setCompactLandscape] = useState(false)
   const edition = projectEditorial && editorialSheetCopy(projectEditorial)
   const editorialActive = Boolean(useEditorial && edition)
+  const apiary = edition && 'support' in edition.content ? edition.content : undefined
+  const story = apiary && 'story' in apiary ? apiary.story : description
 
   function openSheet() {
     setUseEditorial(Boolean(edition) && !window.matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)').matches)
@@ -495,7 +497,7 @@ export function ProjectBiodexSheet({
               {projectEditorial.image && <img src={projectEditorial.image} alt="" width="56" height="56" />}
               <div>
                 <h3>{projectEditorial.title}</h3>
-                {(producerName || producerLocation) && <p>{[producerName, producerLocation].filter(Boolean).join(' · ')}</p>}
+                {(producerName || (!apiary && producerLocation)) && <p>{[producerName, apiary ? undefined : producerLocation].filter(Boolean).join(' · ')}</p>}
               </div>
             </div>
             <p>{edition.content.lead}</p>
@@ -519,15 +521,25 @@ export function ProjectBiodexSheet({
                 <h3>{edition.controls.limits}</h3>
                 <p>{edition.content.limits}</p>
               </section>
+              {apiary && <section>
+                <h3>{apiary.supportLabel}</h3>
+                <p>{apiary.support}</p>
+              </section>}
+              {apiary && story && <section>
+                <h3>{apiary.storyLabel}</h3>
+                <div className="pc-project-editorial-story">
+                  {story.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                </div>
+              </section>}
               {speciesWithContext.length > 0 && (
                 <section>
-                  <h3>{copy.species}</h3>
+                  <h3>{apiary?.speciesLabel ?? copy.species}</h3>
                   <div className="space-y-2">
                     {speciesWithContext.map((sp) => <SpeciesContextCard key={sp.id} species={sp} compact onNavigate={() => setIsOpen(false)} />)}
                   </div>
                 </section>
               )}
-              {inlineFollowUp && (
+              {inlineFollowUp && !apiary && (
                 <a className="pc-project-editorial-follow" href={inlineFollowUp.anchor}
                   onClick={() => setIsOpen(false)}>
                   {copy.link}<ArrowDown size={16} aria-hidden="true" />

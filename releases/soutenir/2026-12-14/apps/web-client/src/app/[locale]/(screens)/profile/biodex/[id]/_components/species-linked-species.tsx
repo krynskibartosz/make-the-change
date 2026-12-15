@@ -33,7 +33,7 @@ export function SpeciesLinkedSpecies({
   if (otherSpecies.length === 0) return null
 
   return (
-    <section aria-label={label} className='mx-5'>
+    <section aria-label={label} className='mx-5' data-species-related-rail='species'>
       <p className='mb-3 text-[11px] font-black uppercase tracking-[0.16em] text-white/35'>
         {label}
       </p>

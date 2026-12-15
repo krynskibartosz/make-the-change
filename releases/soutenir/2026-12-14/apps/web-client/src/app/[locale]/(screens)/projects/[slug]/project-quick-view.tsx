@@ -29,7 +29,7 @@ import { getCountryDisplayName, resolveCountryCode } from '@/lib/location'
 import { HABEEBEE_PATHS } from '@/lib/media/habeebee'
 import { ILANGA_PATHS } from '@/lib/media/ilanga'
 import { TRILOGY_PATHS } from '@/lib/media/trilogy'
-import { MOCK_PRODUCER_HABEEBEE_SLUG, MOCK_PRODUCER_ILANGA_SLUG, MOCK_PRODUCER_TRILOGY_SLUG } from '@/lib/mock/mock-ids'
+import { MOCK_PROJECT_ANTSIRABE_SLUG, MOCK_PRODUCER_HABEEBEE_SLUG, MOCK_PRODUCER_ILANGA_SLUG, MOCK_PRODUCER_TRILOGY_SLUG } from '@/lib/mock/mock-ids'
 import { getLocalizedContent } from '@/lib/utils'
 import { getEntityViewTransitionName } from '@/lib/view-transition'
 import { projectCarnetEditorial } from './_components/project-carnet-editorial'
@@ -524,6 +524,7 @@ export async function ProjectQuickView({
   const inlineSupport = process.env.MTC_LISIARO_PREVIEW === '1'
   const biodexBridge = inlineSupport && process.env.MTC_APP_SURFACE === 'support'
     ? selectProjectBiodexBridge(project.slug, species, locale) : null
+  const apiarySheet = inlineSupport && project.is_mock === true && project.slug === MOCK_PROJECT_ANTSIRABE_SLUG
   const fieldDetail = inlineSupport && !reef && !producerPlan ? projectInlineSupport(project.slug, locale) : undefined
   const followUpAnchor = reef ? 'reef-field-note' : 'suivi'
   const heroMedia = projectHeroMedia(project.slug, coverImage, galleryMedia, locale)
@@ -894,9 +895,9 @@ export async function ProjectQuickView({
               description={narrativeDescription}
               producerName={project.producer ? producerName : undefined}
               producerLocation={projectLocationLabel ?? undefined}
-              projectEditorial={inlineSupport && (orchardLead || reef) ? {
-                kind: reef ? 'reef' : 'olive',
-                title: projectName,
+              projectEditorial={inlineSupport && (orchardLead || reef || apiarySheet) ? {
+                kind: reef ? 'reef' : apiarySheet ? 'apiary' : 'olive',
+                title: apiarySheet && locale === 'nl' ? 'Bijenstanden van onafhankelijke imkers' : projectName,
                 locale,
                 image: sanitizeImageUrl(heroMedia.compact ?? heroMedia.cover) ?? undefined,
               } : undefined}

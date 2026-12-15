@@ -1,5 +1,5 @@
 export type ProjectEditorial = {
-  kind: 'olive' | 'reef'
+  kind: 'olive' | 'reef' | 'apiary'
   title: string
   locale: string
   image?: string
@@ -61,5 +61,45 @@ const copy = {
 
 export function editorialSheetCopy(project: ProjectEditorial) {
   const language = copy[project.locale === 'en' || project.locale === 'nl' ? project.locale : 'fr']
+  if (project.kind === 'apiary') {
+    return { controls: language.controls, content: apiary[project.locale === 'en' || project.locale === 'nl' ? project.locale : 'fr'] }
+  }
   return { controls: language.controls, content: language[project.kind] }
 }
+
+const apiary = {
+  fr: {
+    lead: 'Ilanga Nature accompagne des apiculteurs indépendants avec du matériel, de la formation et des débouchés pour leur miel.',
+    factLabel: '45 ruches dans le récit',
+    fact: 'C’est le nombre indiqué pour Andraina et son assistant, pas un nombre de ruches financées par Lisiaro. Le récit évoque Analamazoatra, alors que la fiche est repérée à Antsirabe.',
+    steps: [['Équiper les apiculteurs', 'Ilanga Nature fournit des ruches et du matériel.'], ['Former et valoriser le miel', 'Le partenaire apporte de la formation et un accès aux circuits de valorisation du miel.']],
+    limits: 'La réserve et les espèces citées donnent un contexte. Elles ne prouvent ni l’emplacement exact des 45 ruches ni un effet mesuré sur la biodiversité.',
+    supportLabel: 'Soutien et nouvelles',
+    support: 'Le parcours de soutien est une simulation : aucun débit. Les nouvelles de terrain dépendent des informations partagées par Ilanga Nature.',
+    storyLabel: 'Récit de la fiche',
+    speciesLabel: 'Espèces de contexte',
+  },
+  en: {
+    lead: 'Ilanga Nature helps independent beekeepers with equipment, training and access to markets for their honey.',
+    factLabel: '45 hives in the account',
+    fact: 'This is the count given for Andraina and his assistant, not a count of hives funded by Lisiaro. The account mentions Analamazoatra, while the project page is marked in Antsirabe.',
+    steps: [['Equip beekeepers', 'Ilanga Nature supplies hives and equipment.'], ['Train beekeepers and find markets for honey', 'The partner provides training and access to honey processing and distribution networks.']],
+    limits: 'The reserve and the species mentioned provide context. They do not establish the exact location of the 45 hives or show a measured effect on biodiversity.',
+    supportLabel: 'Support and field updates',
+    support: 'The support flow is a simulation: no payment is taken. Field updates depend on the information Ilanga Nature shares.',
+    storyLabel: 'The project page’s account',
+    speciesLabel: 'Species mentioned for context',
+  },
+  nl: {
+    lead: 'Ilanga Nature helpt onafhankelijke imkers met materiaal, opleiding en afzetmogelijkheden voor hun honing.',
+    factLabel: '45 bijenkasten in het verhaal',
+    fact: 'Dit is het aantal dat het verhaal noemt voor Andraina en zijn assistent, niet het aantal door Lisiaro gefinancierde kasten. Het verhaal noemt Analamazoatra, maar op de kaart staat het project bij Antsirabe.',
+    steps: [['Imkers uitrusten', 'Ilanga Nature levert bijenkasten en materiaal.'], ['Imkers opleiden en honing helpen afzetten', 'De partner biedt opleiding en toegang tot netwerken voor de verwerking en verkoop van honing.']],
+    limits: 'Het reservaat en de genoemde soorten geven context. Ze bewijzen niet waar de 45 bijenkasten precies staan of dat er een meetbaar effect op de biodiversiteit is.',
+    supportLabel: 'Steun en nieuws van het terrein',
+    support: 'Steunen is hier een simulatie: er wordt niets afgeschreven. Nieuws hangt af van wat Ilanga Nature deelt.',
+    storyLabel: 'Het verhaal op de projectfiche',
+    speciesLabel: 'Soorten als achtergrond',
+    story: 'Andraina en zijn assistent beheren 45 bijenkasten op een terrein achter zijn woning, op een paar meter van het speciale reservaat Analamazoatra.\n\nDit tropische woud herbergt veel biodiversiteit: lemuren, waaronder de indri, kameleons, meer dan honderd vogelsoorten en diverse endemische amfibieën en planten.\n\nIlanga Nature levert de bijenkasten en ondersteunt duurzame lokale bijenteelt met materiaal, opleiding en toegang tot netwerken voor de verwerking en verkoop van honing.',
+  },
+} as const

@@ -9,7 +9,7 @@ import {
   Input,
 } from '@make-the-change/core/ui'
 import { useLocale } from 'next-intl'
-import { LockKeyhole, MapPin, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Info, LockKeyhole, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState, useTransition, type FormEvent } from 'react'
 import type { MockUserAddress } from '@/lib/mock/mock-addresses'
 import { FullScreenSlideModal } from '@/app/[locale]/@modal/_components/full-screen-slide-modal'
@@ -35,57 +35,92 @@ type Mode =
 
 const EMPTY_FORM: AddressForm = { street: '', postalCode: '', city: '', country: 'BE' }
 
+const addressCopy = {
+  fr: {
+    demo: 'Mode démo', demoNote: 'Les adresses d’essai restent dans ce navigateur.',
+    empty: 'Essaie le formulaire avec une adresse fictive.',
+    formHint: 'Utilise uniquement une adresse fictive.',
+    add: 'Nouvelle adresse', edit: 'Modifier l’adresse',
+    country: 'Pays', street: 'Rue et numéro', postcode: 'Code postal', city: 'Ville',
+    saving: 'Enregistrement…', save: 'Enregistrer', cancel: 'Annuler',
+    setDefault: 'Définir par défaut', confirm: 'Confirmer', remove: 'Supprimer l’adresse',
+  },
+  en: {
+    demo: 'Demo mode', demoNote: 'Demo addresses stay in this browser.',
+    empty: 'Add a fictional address to try the form.',
+    formHint: 'Use a fictional address only.',
+    add: 'New address', edit: 'Edit address',
+    country: 'Country', street: 'Street and house number', postcode: 'Postcode', city: 'City',
+    saving: 'Saving…', save: 'Save', cancel: 'Cancel',
+    setDefault: 'Set as default', confirm: 'Confirm', remove: 'Delete address',
+  },
+  nl: {
+    demo: 'Demomodus', demoNote: 'Testadressen blijven in deze browser.',
+    empty: 'Probeer het formulier met een fictief adres.',
+    formHint: 'Gebruik alleen een fictief adres.',
+    add: 'Nieuw adres', edit: 'Adres bewerken',
+    country: 'Land', street: 'Straat en huisnummer', postcode: 'Postcode', city: 'Plaats',
+    saving: 'Opslaan…', save: 'Opslaan', cancel: 'Annuleren',
+    setDefault: 'Als standaard instellen', confirm: 'Bevestigen', remove: 'Adres verwijderen',
+  },
+} as const
+
+type AddressCopy = (typeof addressCopy)[keyof typeof addressCopy]
+
 function AddressFields({
   form,
   onChange,
+  copy,
+  locale,
 }: {
   form: AddressForm
   onChange: (f: AddressForm) => void
+  copy: AddressCopy
+  locale: string
 }) {
+  const regions = new Intl.DisplayNames(locale, { type: 'region' })
   return (
     <div className="lz-address-fields space-y-4 px-4 pt-4">
       <div className="space-y-1.5">
-        <label htmlFor="lz-address-country" className="block text-xs font-bold text-white/55">Pays</label>
+        <label htmlFor="lz-address-country" className="block text-xs font-bold text-white/55">{copy.country}</label>
         <select
           id="lz-address-country"
           name="country"
-          autoComplete="country"
+          autoComplete="off"
           value={form.country}
           onChange={(event) => onChange({ ...form, country: event.target.value })}
           className="lz-address-country h-13 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 text-base text-white"
         >
           {CHECKOUT_COUNTRIES.map(({ code, label }) => (
-            <option key={code} value={code}>{label}</option>
+            <option key={code} value={code}>{regions.of(code) ?? label}</option>
           ))}
         </select>
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="lz-address-street" className="block text-xs font-bold text-white/55">Rue et numéro</label>
+        <label htmlFor="lz-address-street" className="block text-xs font-bold text-white/55">{copy.street}</label>
         <input
           id="lz-address-street"
           value={form.street}
           name="street"
-          autoComplete="address-line1"
+          autoComplete="off"
           required
           maxLength={140}
-          placeholder="Rue de la Paix 10"
           className="h-13 rounded-xl border border-white/10 bg-white/[0.04] px-4 text-base text-white placeholder:text-white/25 w-full"
           onChange={(event) => onChange({ ...form, street: event.target.value })}
         />
       </div>
 
-      <div className="flex gap-3">
+      <div className="lz-address-fields-pair flex gap-3">
         <Field name="postalCode" className="w-[38%]">
           <FieldLabel className="block text-xs font-bold text-white/55 mb-1.5">
-            Code postal
+            {copy.postcode}
           </FieldLabel>
           <FieldControl
             render={<Input variant="ghost" size="lg" />}
             value={form.postalCode}
             onChange={(e) => onChange({ ...form, postalCode: (e.target as HTMLInputElement).value })}
-            placeholder="1000"
-            autoComplete="postal-code"
+            autoComplete="off"
             required
             maxLength={16}
           />
@@ -93,14 +128,13 @@ function AddressFields({
         </Field>
         <Field name="city" className="flex-1">
           <FieldLabel className="block text-xs font-bold text-white/55 mb-1.5">
-            Ville
+            {copy.city}
           </FieldLabel>
           <FieldControl
             render={<Input variant="ghost" size="lg" />}
             value={form.city}
             onChange={(e) => onChange({ ...form, city: (e.target as HTMLInputElement).value })}
-            placeholder="Bruxelles"
-            autoComplete="address-level2"
+            autoComplete="off"
             required
             maxLength={100}
           />
@@ -116,6 +150,7 @@ export function AddressesClient({ addresses }: Props) {
   const [mode, setMode] = useState<Mode>({ type: 'list' })
   const locale = useLocale()
   const emptyCopy = illustratedEmptyCopy(locale)
+  const copy = addressCopy[locale === 'en' || locale === 'nl' ? locale : 'fr']
   const [form, setForm] = useState<AddressForm>(EMPTY_FORM)
   const [pendingId, setPendingId] = useState<string | null>(null)
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
@@ -125,16 +160,22 @@ export function AddressesClient({ addresses }: Props) {
 
   const addressPane = useRef<HTMLDivElement>(null)
   const returnTarget = useRef<string | null>(null)
+  const formIntro = useRef<HTMLParagraphElement>(null)
   const isFormMode = mode.type === 'add' || mode.type === 'edit'
   const canSave = Boolean(form.street.trim() && form.postalCode.trim() && form.city.trim())
 
   const modalTitle =
-    mode.type === 'edit' ? "Modifier l'adresse" :
-    mode.type === 'add' ? 'Nouvelle adresse' :
+    mode.type === 'edit' ? copy.edit :
+    mode.type === 'add' ? copy.add :
     settingsLabels(locale).addresses
 
   useEffect(() => {
-    if (isFormMode || returnTarget.current === null) return
+    if (isFormMode) {
+      const intro = formIntro.current
+      if (intro?.getClientRects().length) intro.focus()
+      return
+    }
+    if (returnTarget.current === null) return
     const id = returnTarget.current
     returnTarget.current = null
     const candidates = addressPane.current?.querySelectorAll<HTMLButtonElement>("[data-lz-address-opener]")
@@ -233,11 +274,11 @@ export function AddressesClient({ addresses }: Props) {
         <div>
           <p className="lz-settings-eyebrow">{settingsLabels(locale).title}</p>
           <h1>{modalTitle}</h1>
-          <p>{isFormMode ? 'Renseigne ton adresse de livraison.' : 'Retrouve les adresses que tu utilises pour tes livraisons.'}</p>
+          <p>{isFormMode ? copy.formHint : copy.demoNote}</p>
         </div>
         {!isFormMode && addresses.length > 0 && (
           <button type="button" className="lz-address-primary" onClick={openAdd} data-lz-address-opener="add">
-            <Plus size={17} aria-hidden /> Ajouter une adresse
+            <Plus size={17} aria-hidden /> {emptyCopy.addAddress}
           </button>
         )}
       </header>
@@ -251,17 +292,21 @@ export function AddressesClient({ addresses }: Props) {
           )}
 
           {addresses.length === 0 && !actionError && (
-            <IllustratedEmptyState art="projets" title={emptyCopy.address} description={emptyCopy.addressDescription} compact>
-              <button type="button" className={emptyActionClass} onClick={openAdd} data-lz-address-opener="add">
-                <Plus size={16} className="mr-2" aria-hidden="true" />{emptyCopy.addAddress}
-              </button>
-            </IllustratedEmptyState>
+            <div className="lz-address-hero">
+              <p className="lz-address-trial-kicker">{copy.demo}</p>
+              <IllustratedEmptyState art="projets" title={emptyCopy.address} description={copy.empty} compact>
+                <button type="button" className={emptyActionClass} onClick={openAdd} data-lz-address-opener="add">
+                  <Plus size={18} aria-hidden="true" /><span>{emptyCopy.addAddress}</span>
+                </button>
+                <p className="lz-address-trial-caption"><Info size={15} aria-hidden /> <span>{copy.demoNote}</span></p>
+              </IllustratedEmptyState>
+            </div>
           )}
           {addresses.length === 0 && actionError && (
             <button type="button" className={emptyActionClass} onClick={openAdd} data-lz-address-opener="add">{emptyCopy.addAddress}</button>
           )}
 
-          <ul className="lz-address-list mt-4 space-y-3">
+          {addresses.length > 0 && <ul className="lz-address-list mt-4 space-y-3">
             {addresses.map((address) => {
               const rowPending = pendingId === address.id
               const isConfirmingDelete = confirmDeleteId === address.id
@@ -278,7 +323,7 @@ export function AddressesClient({ addresses }: Props) {
                         disabled={rowPending}
                         className="text-xs font-semibold text-white/50 hover:text-white/80 disabled:opacity-40"
                       >
-                        Définir par défaut
+                        {copy.setDefault}
                       </button>
                     )}
 
@@ -286,10 +331,10 @@ export function AddressesClient({ addresses }: Props) {
                       <button
                         type="button"
                         onClick={() => openEdit(address)}
-                          data-lz-address-opener={address.id}
+                        data-lz-address-opener={address.id}
                         disabled={rowPending}
                         className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 transition hover:bg-white/10 active:scale-95 disabled:opacity-40"
-                        aria-label={`Modifier l’adresse : ${address.street}`}
+                        aria-label={`${copy.edit} : ${address.street}`}
                       >
                         <Pencil className="h-3.5 w-3.5 text-white/50" aria-hidden="true" />
                       </button>
@@ -301,7 +346,7 @@ export function AddressesClient({ addresses }: Props) {
                             onClick={() => setConfirmDeleteId(null)}
                             className="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-white/60 active:bg-white/5"
                           >
-                            Annuler
+                            {copy.cancel}
                           </button>
                           <button
                             type="button"
@@ -309,7 +354,7 @@ export function AddressesClient({ addresses }: Props) {
                             disabled={rowPending}
                             className="rounded-lg border border-red-500/30 bg-red-500/15 px-3 py-1.5 text-xs font-bold text-red-400 active:bg-red-500/25 disabled:opacity-40"
                           >
-                            Confirmer
+                            {copy.confirm}
                           </button>
                         </div>
                       ) : (
@@ -318,7 +363,7 @@ export function AddressesClient({ addresses }: Props) {
                           onClick={() => handleRemove(address.id)}
                           disabled={rowPending}
                           className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 transition active:bg-red-500/20 disabled:opacity-40"
-                          aria-label={`Supprimer l’adresse : ${address.street}`}
+                          aria-label={`${copy.remove} : ${address.street}`}
                         >
                           <Trash2 className="h-3.5 w-3.5 text-red-400/70" aria-hidden="true" />
                         </button>
@@ -328,7 +373,7 @@ export function AddressesClient({ addresses }: Props) {
                 </li>
               )
             })}
-          </ul>
+          </ul>}
 
           {addresses.length > 0 && <button
             type="button"
@@ -336,15 +381,16 @@ export function AddressesClient({ addresses }: Props) {
             className="lz-address-add-mobile mt-4 flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-white/20 py-4 text-sm font-semibold text-white/50 transition active:bg-white/5"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
-            Ajouter une adresse
+            {emptyCopy.addAddress}
           </button>}
         </div>
       )}
 
       {/* Mode formulaire */}
       {isFormMode && (
-        <form className="lz-address-editor" id="lz-address-editor" onSubmit={handleSave}>
-          <AddressFields form={form} onChange={setForm} />
+        <form className="lz-address-editor" id="lz-address-editor" autoComplete="off" onSubmit={handleSave}>
+          <p ref={formIntro} tabIndex={-1} className="lz-address-form-help"><Info size={16} aria-hidden /> <span>{copy.formHint}</span></p>
+          <AddressFields form={form} onChange={setForm} copy={copy} locale={locale} />
           {formError && (
             <p role="alert" className="mt-3 px-4 text-xs text-red-400/80">{formError}</p>
           )}
@@ -352,12 +398,12 @@ export function AddressesClient({ addresses }: Props) {
       )}
 
       <p className="lz-address-note">
-        <LockKeyhole size={15} aria-hidden /> Les adresses enregistrées restent dans ce navigateur.
+        <LockKeyhole size={15} aria-hidden /> {copy.demoNote}
       </p>
 
-      {/* Barre fixe bas — mode formulaire uniquement */}
+      {/* Actions du formulaire. */}
       {isFormMode && (
-        <div className="fixed inset-x-0 bottom-0 z-50 flex flex-col lg:static lg:mt-4">
+        <div className="lz-address-form-actions fixed inset-x-0 bottom-0 z-50 flex flex-col lg:static lg:mt-4">
           <div className="h-8 w-full bg-gradient-to-t from-[#0B0F15] to-transparent pointer-events-none lg:hidden" />
           <BottomActionBar className="lg:flex lg:flex-wrap lg:gap-3 lg:border-0 lg:bg-transparent lg:backdrop-blur-none">
             <button
@@ -370,14 +416,14 @@ export function AddressesClient({ addresses }: Props) {
                   : 'bg-white/5 text-white/30'
               }`}
             >
-              {isSaving ? 'Sauvegarde…' : mode.type === 'edit' ? 'Enregistrer' : 'Sauvegarder'}
+              {isSaving ? copy.saving : copy.save}
             </button>
             <button
               type="button"
               onClick={closeForm}
               className="lz-address-cancel mt-2 h-11 w-full text-sm font-semibold text-white/40 active:text-white/60 lg:mt-0 lg:h-14 lg:w-auto lg:px-5"
             >
-              Annuler
+              {copy.cancel}
             </button>
           </BottomActionBar>
         </div>
