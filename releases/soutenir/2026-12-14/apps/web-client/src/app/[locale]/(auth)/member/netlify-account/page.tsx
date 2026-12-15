@@ -1,6 +1,6 @@
 import { notFound, redirect } from 'next/navigation'
 import { NetlifySignOut } from '@/components/lisiaro/netlify-account-ui'
-import { getNetlifyMember, netlifyAccountEnabledForRequest } from '@/lib/lisiaro/netlify-account'
+import { getNetlifyMember, isNetlifyMemberOwner, netlifyAccountEnabledForRequest } from '@/lib/lisiaro/netlify-account'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,8 +17,24 @@ export default async function NetlifyMemberPage({ params }: { params: Promise<{ 
   const member = await getNetlifyMember()
   if (!member) redirect('/' + locale + '/login')
   const t = copy[locale]
+  const owner = await isNetlifyMemberOwner()
   return <section data-mtc-auth-card data-lisiaro-netlify-account="profile" className="grid gap-4 rounded-2xl border border-border bg-card p-5 text-foreground sm:p-8">
-    <h1 className="text-3xl font-bold">{t[0]}</h1>
+    <div className="flex items-center gap-4">
+      {owner ? (
+        <img
+          src="https://bartoszkrynski.vercel.app/media/bartek-accueil-portrait.webp"
+          alt=""
+          width={64}
+          height={64}
+          referrerPolicy="no-referrer"
+          className="size-16 shrink-0 rounded-full object-cover object-[50%_42%]"
+        />
+      ) : <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-full bg-muted text-xl font-bold">{member.email.slice(0, 1).toUpperCase()}</span>}
+      <div className="min-w-0">
+        <h1 className="text-3xl font-bold">{t[0]}</h1>
+        {owner && <p className="mt-1 text-sm font-medium text-muted-foreground">Bartosz Krynski</p>}
+      </div>
+    </div>
     <p className="break-all"><strong>{t[1]}</strong><br />{member.email}</p>
     <p className="text-sm text-muted-foreground">{t[2]}</p>
     <NetlifySignOut locale={locale} />
