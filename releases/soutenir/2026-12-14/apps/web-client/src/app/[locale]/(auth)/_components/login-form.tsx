@@ -18,7 +18,7 @@ import {
   PasswordVisibilityToggle,
 } from '@make-the-change/core/ui'
 import { LisiaroBrand } from '@/components/lisiaro/brand'
-import { Lock, Mail } from 'lucide-react'
+import { ArrowRight, Lock, Mail } from 'lucide-react'
 import { AuthSubmitButton } from '@/app/[locale]/(auth)/_components/auth-submit-button'
 import { FormErrorAlert } from '@/app/[locale]/(auth)/_components/form-error-alert'
 import { useSearchParams } from 'next/navigation'
@@ -67,10 +67,10 @@ export function LoginForm({ modal = false, verified = false, offerVerified = fal
 
   if (trialEntry) {
     const content = locale === 'en'
-      ? { tag:'LISIARO · TRIAL ACCESS', title:'Try Lisiaro', about:'Explore your journal, the projects and partner benefits with a demo profile.', action:'Continue with a demo profile', pending:'Opening the trial…', detail:'No email or password needed. No payment or real booking.', resume:'You’ll return to the experience and review your slot before continuing.', error:'The trial is currently unavailable.', active:'A verified session is already active. Sign out of that account first if you want to try the demo.' }
+      ? { tag:'DEMO MODE', title:'Try Lisiaro', about:'Explore your journal, the projects and partner benefits with a demo profile.', action:'Start the demo', pending:'Opening the trial…', detail:'No email or password needed. No payment or real booking.', resume:'You’ll return to the experience and review your slot before continuing.', error:'The trial is currently unavailable.', active:'A verified session is already active. Sign out of that account first if you want to try the demo.' }
       : locale === 'nl'
-        ? { tag:'LISIARO · PROEFTOEGANG', title:'Probeer Lisiaro', about:'Ontdek je logboek, projecten en partnervoordelen met een demoprofiel.', action:'Doorgaan met een demoprofiel', pending:'Proefsessie wordt geopend…', detail:'Geen e-mail of wachtwoord nodig. Geen betaling of echte reservering.', resume:'Je keert terug naar de activiteit en controleert je tijdslot voor je doorgaat.', error:'De proefsessie is momenteel niet beschikbaar.', active:'Er is al een geverifieerde sessie actief. Meld je eerst af als je de demo wilt proberen.' }
-        : { tag:'LISIARO · ACCÈS D’ESSAI', title:'Essayer Lisiaro', about:'Explore le carnet, les projets et les avantages partenaires avec un profil fictif.', action:'Continuer avec un profil fictif', pending:'Ouverture de la session…', detail:'Sans e-mail ni mot de passe. Aucun paiement ni réservation réelle.', resume:'Tu retrouveras l’expérience et pourras vérifier ton créneau avant de continuer.', error:'La session d’essai est momentanément indisponible.', active:'Un compte vérifié est déjà connecté. Déconnecte-toi de ce compte avant d’essayer la démo.' }
+        ? { tag:'DEMONSTRATIE', title:'Probeer Lisiaro', about:'Ontdek je logboek, projecten en partnervoordelen met een demoprofiel.', action:'Start de demo', pending:'Proefsessie wordt geopend…', detail:'Geen e-mail of wachtwoord nodig. Geen betaling of echte reservering.', resume:'Je keert terug naar de activiteit en controleert je tijdslot voor je doorgaat.', error:'De proefsessie is momenteel niet beschikbaar.', active:'Er is al een geverifieerde sessie actief. Meld je eerst af als je de demo wilt proberen.' }
+        : { tag:'MODE DÉMO', title:'Essayer Lisiaro', about:'Explore le carnet, les projets et les avantages partenaires avec un profil fictif.', action:'Commencer l’essai', pending:'Ouverture de la session…', detail:'Sans e-mail ni mot de passe. Aucun paiement ni réservation réelle.', resume:'Tu retrouveras l’expérience et pourras vérifier ton créneau avant de continuer.', error:'La session d’essai est momentanément indisponible.', active:'Un compte vérifié est déjà connecté. Déconnecte-toi de ce compte avant d’essayer la démo.' }
     const trialPurposeCopy = locale === 'en'
       ? { register: 'This trial creates no account and collects no email or password.', recovery: 'The trial has no password to reset. No email will be sent.', member: 'Sign in to my account' }
       : locale === 'nl'
@@ -87,16 +87,20 @@ export function LoginForm({ modal = false, verified = false, offerVerified = fal
       en: { experience: content.resume, benefit: 'You’ll return to the benefit and its terms. Nothing will unlock automatically.', history: 'You’ll return to your trial history.', wallet: 'You’ll return to the wallet and its demo balance.', settings: 'You’ll return to your trial settings.' },
       nl: { experience: content.resume, benefit: 'Je keert terug naar het voordeel en de voorwaarden. Er wordt niets automatisch ontgrendeld.', history: 'Je keert terug naar je proefgeschiedenis.', wallet: 'Je keert terug naar je portefeuille en fictief saldo.', settings: 'Je keert terug naar je proefinstellingen.' },
     }[locale === 'en' || locale === 'nl' ? locale : 'fr']
-    return <section data-lisiaro-trial-entry className="w-full text-foreground">
-      <p className="text-xs font-bold tracking-widest text-primary">{content.tag}</p>
-      <h1 className="mt-3 text-4xl">{content.title}</h1>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{trialPurpose ? trialPurposeCopy[trialPurpose] : content.about}</p>
+    return <section data-lisiaro-trial-entry>
+      <div data-trial-visual aria-hidden="true" />
+      <p data-trial-eyebrow>{content.tag}</p>
+      <h1>{content.title}</h1>
+      <p data-trial-intro>{trialPurpose ? trialPurposeCopy[trialPurpose] : content.about}</p>
       {context && <p className="mt-3 border-s border-primary ps-3 text-sm leading-relaxed">{contextCopy[context]}</p>}
       <form className="mt-5 grid gap-2" action={trialAction}>
         <input type="hidden" name="returnTo" value={returnTo} />
         {trial.error && <p role="alert" className="text-sm text-destructive">{trial.error === 'verified_session_active' ? content.active : content.error}</p>}
-        <button type="submit" disabled={trialPending} className="min-h-12 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-foreground disabled:opacity-70">{trialPending ? content.pending : content.action}</button>
-        <p className="text-xs leading-relaxed text-muted-foreground">{content.detail}</p>
+        <button data-trial-start type="submit" disabled={trialPending}>
+          <span>{trialPending ? content.pending : content.action}</span>
+          {!trialPending && <ArrowRight size={18} aria-hidden="true" />}
+        </button>
+        <p data-trial-note>{content.detail}</p>
       </form>
       {memberAccess && <div className="mt-6 border-t border-border pt-4">
         <Link prefetch={false} href="/member/login" className="inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">{trialPurposeCopy.member}</Link>
