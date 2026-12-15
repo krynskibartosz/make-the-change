@@ -1,3 +1,4 @@
+import { stripeTestPaymentHrefForSoutenir } from '@/app/[locale]/(site)/revue-stripe/payment-link'
 import { ProjectCompleted } from '@/components/lisiaro/project-completed'
 import { notFound, redirect } from 'next/navigation'
 import { getLocale } from 'next-intl/server'
@@ -59,6 +60,7 @@ export default async function SupportPage({ params, searchParams }: SupportPageP
         supportRewardTiers: project.support_reward_tiers,
       }}
       presentation="page"
+      fixedStripeTestHref={stripeTestPaymentHrefForSoutenir(process.env)}
       isAuthenticated={user !== null}
       initialAmount={toOptionalAmount(query.amount)}
       initialTierId={toOptionalString(query.tier)}
