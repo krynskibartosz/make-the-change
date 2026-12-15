@@ -1,3 +1,4 @@
+import { journalStoryMetadata } from '../_features/journal-metadata'
 import { FieldJournalArticle } from '../_features/field-journal'
 import { photoSrcSet } from '@/lib/media/photo-srcset'
 import type { Locale } from '@make-the-change/core/i18n'
@@ -31,12 +32,12 @@ export async function generateMetadata({
   const localizedTitle = getLocalizedContent(post.titleI18n, locale, post.title)
   const localizedExcerpt = getLocalizedContent(post.excerptI18n, locale, post.excerpt)
 
+  const copy = journalStoryMetadata(locale, localizedTitle, localizedExcerpt, isMockDataSource)
+
   return {
-    title: localizedTitle,
-    description: localizedExcerpt,
+    ...copy,
     openGraph: {
-      title: localizedTitle,
-      description: localizedExcerpt,
+      ...copy,
       images: post.coverImage ? [post.coverImage] : [],
     },
   }

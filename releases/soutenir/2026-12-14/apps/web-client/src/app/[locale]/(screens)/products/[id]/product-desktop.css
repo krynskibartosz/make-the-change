@@ -71,3 +71,34 @@
 
 /* Keep all three jars visible when the same crop is opened in the handheld gallery. */
 [data-mtc-purchase-cover] > [data-pdp-crop] { object-fit:contain; }
+
+@media (max-width: 63.999rem) {
+  html[data-lisiaro="support"] [data-lisiaro-product-detail] [data-mtc-purchase-actions] {
+    color: var(--lz-text, #14251b);
+    background: var(--lz-surface, #fffdf7);
+    font-family: var(--font-inter, Inter), system-ui, sans-serif;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-product-detail] [data-mtc-purchase-actions] button {
+    background: var(--lz-action, #234b36);
+    color: var(--lz-on-action, white);
+  }
+  [data-lisiaro-product-detail] [data-mtc-purchase-actions] button:focus-visible {
+    outline: 2px solid var(--lz-focus, #2b6847);
+    outline-offset: 2px;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-product-detail] [data-lz-format-recap] p {
+    color: inherit;
+  }
+  [data-lisiaro-product-detail] [data-pdp-price-label] {
+    margin-top: 1rem;
+    font-size: .8125rem;
+    font-weight: 650;
+  }
+  [data-lisiaro-product-detail] [data-pdp-disclaimer] {
+    margin-top: .25rem;
+    color: var(--lz-text, inherit);
+    text-align: center;
+    font-size: .8125rem;
+    line-height: 1.4;
+  }
+}

@@ -5,6 +5,7 @@ import { CommerceFlowContext } from '../checkout/_components/commerce-flow-heade
 import { indicativeVisualLabel, isIndicativeHoneyPackshot } from '@/lib/media/product-media-role'
 
 import '@/styles/soutenir-commerce-desktop.css'
+import '../checkout/_components/commerce-review-mobile.css'
 
 import { useStripeSandboxCheckout } from '@/lib/lisiaro/stripe-sandbox-client'
 import { simulationCopy } from '../checkout/_components/simulation-copy'
