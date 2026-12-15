@@ -16,14 +16,15 @@ type MobileSheetProps = {
   onClose: () => void
   title?: string
   desktop?: 'center' | 'side'
-  editorial?: { expand: string; collapse: string }
+  editorial?: { expand: string; collapse: string; more?: string; close?: string; variant?: 'project'; startExpanded?: boolean }
   children: ReactNode
 }
 
 export function MobileSheet({ isOpen, onClose, title, desktop = 'center', editorial, children }: MobileSheetProps) {
   const drag = useRef<{ id: number; x: number; y: number } | null>(null)
   const [offset, setOffset] = useState(0)
-  const [expanded, setExpanded] = useState(false)
+  const [expanded, setExpanded] = useState(editorial?.startExpanded ?? false)
+  const titleRef = useRef<HTMLHeadingElement>(null)
   const scrollId = useId()
   const scroll = useRef<HTMLDivElement>(null)
   const swallowClick = useRef(false)
@@ -34,7 +35,7 @@ export function MobileSheet({ isOpen, onClose, title, desktop = 'center', editor
   }
 
   function close() {
-    setExpanded(false)
+    setExpanded(editorial?.startExpanded ?? false)
     clearDrag()
     onClose()
   }
@@ -76,7 +77,9 @@ export function MobileSheet({ isOpen, onClose, title, desktop = 'center', editor
       <DialogPortal>
         <DialogBackdrop data-mtc-sheet-backdrop className="fixed inset-0 z-[110] bg-black/70 backdrop-blur-sm transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
         <DialogPopup
+          initialFocus={editorial?.variant === 'project' ? titleRef : undefined}
           data-mtc-ui
+          data-mtc-editorial-variant={editorial?.variant}
           data-mtc-project-sheet={desktop}
           data-mtc-editorial-sheet={editorial ? (expanded ? 'detail' : 'peek') : undefined}
           style={offset > 0 ? { transform: `translateY(${offset}px)`, transition: 'none' } : undefined}
@@ -117,7 +120,7 @@ export function MobileSheet({ isOpen, onClose, title, desktop = 'center', editor
               <span data-mtc-sheet-grip className="h-1 w-9 rounded-full bg-muted-foreground/50" />
             </span>}
             {title ? (
-              <DialogTitle data-mtc-sheet-title className="text-base font-black text-white">{title}</DialogTitle>
+              <DialogTitle ref={editorial?.variant === 'project' ? titleRef : undefined} tabIndex={editorial?.variant === 'project' ? -1 : undefined} data-mtc-sheet-title className="text-base font-black text-white">{title}</DialogTitle>
             ) : (
               <span />
             )}
@@ -126,7 +129,7 @@ export function MobileSheet({ isOpen, onClose, title, desktop = 'center', editor
                 <button
                   {...props}
                   type="button"
-                  aria-label="Fermer"
+                  aria-label={editorial?.close ?? 'Fermer'}
                   data-mtc-sheet-close
                   className={`flex ${editorial ? 'h-11 w-11 lg:h-7 lg:w-7' : 'h-7 w-7'} shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-white/35 transition-colors hover:bg-white/10 hover:text-white/60`}
                 >
@@ -139,6 +142,14 @@ export function MobileSheet({ isOpen, onClose, title, desktop = 'center', editor
           <div ref={scroll} id={editorial ? scrollId : undefined} data-mtc-sheet-scroll className={`max-h-[78dvh] overflow-y-auto overscroll-contain px-5 pb-[max(2rem,env(safe-area-inset-bottom))] ${editorial ? 'min-h-0 max-lg:flex-1 max-lg:max-h-none' : ''}`}>
             {children}
           </div>
+          {editorial?.more && (
+            <div data-mtc-editorial-action>
+              <button type="button" aria-expanded={expanded} aria-controls={scrollId}
+                onClick={() => selectLevel(!expanded)}>
+                {expanded ? editorial.collapse : editorial.more}
+              </button>
+            </div>
+          )}
         </DialogPopup>
       </DialogPortal>
     </Dialog>
