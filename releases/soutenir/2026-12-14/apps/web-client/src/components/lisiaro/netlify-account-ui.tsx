@@ -1,0 +1,148 @@
+'use client'
+
+import { useState, type FormEvent } from 'react'
+import { getSettings, login, logout, signup } from '@netlify/identity'
+import { netlifyIdentityAvailable, validIdentityPassword } from '@/lib/lisiaro/netlify-account-rules'
+
+const copy = {
+  fr: {
+    login: 'Se connecter', register: 'Créer un compte', email: 'Adresse e-mail', password: 'Mot de passe',
+    passwordHelp: 'Au moins 15 caractères.', repeat: 'Confirmer le mot de passe', logout: 'Se déconnecter',
+    guest: 'Continuer sans compte', unavailable: 'Cette action est indisponible pour le moment. Réessaie plus tard.',
+    invalid: 'Connexion impossible. Vérifie ton adresse, ton mot de passe et la confirmation de ton compte.',
+    mismatch: 'Utilise deux mots de passe identiques d’au moins 15 caractères.',
+    sent: 'Si cette adresse peut être utilisée, un lien de confirmation va t’être envoyé. Vérifie aussi les indésirables.',
+    expired: 'Le lien de confirmation est invalide ou a expiré. Réessaie l’inscription ou la connexion.',
+    intro: 'Ton compte Lisiaro est distinct de la démo.',
+  },
+  en: {
+    login: 'Sign in', register: 'Create an account', email: 'Email address', password: 'Password',
+    passwordHelp: 'At least 15 characters.', repeat: 'Repeat your password', logout: 'Sign out',
+    guest: 'Continue without an account', unavailable: 'This action is unavailable right now. Try again later.',
+    invalid: 'Unable to sign in. Check your email, password and account confirmation.',
+    mismatch: 'Enter two matching passwords of at least 15 characters.',
+    sent: 'If this address can be used, a confirmation link will be sent. Check your spam folder too.',
+    expired: 'The confirmation link is invalid or expired. Try signing up or signing in again.',
+    intro: 'Your Lisiaro account is separate from the demo.',
+  },
+  nl: {
+    login: 'Inloggen', register: 'Account aanmaken', email: 'E-mailadres', password: 'Wachtwoord',
+    passwordHelp: 'Minstens 15 tekens.', repeat: 'Herhaal je wachtwoord', logout: 'Uitloggen',
+    guest: 'Zonder account doorgaan', unavailable: 'Deze actie is nu niet beschikbaar. Probeer het later opnieuw.',
+    invalid: 'Inloggen lukt niet. Controleer je e-mailadres, wachtwoord en accountbevestiging.',
+    mismatch: 'Voer twee gelijke wachtwoorden van minstens 15 tekens in.',
+    sent: 'Als dit adres bruikbaar is, ontvang je een bevestigingslink. Controleer ook je spammap.',
+    expired: 'De bevestigingslink is ongeldig of verlopen. Probeer je opnieuw te registreren of in te loggen.',
+    intro: 'Je Lisiaro-account staat los van de demo.',
+  },
+} as const
+
+type Locale = keyof typeof copy
+
+function localeCode(locale: string): Locale {
+  return locale === 'en' || locale === 'nl' ? locale : 'fr'
+}
+
+const action = 'min-h-12 rounded-lg bg-primary px-4 font-semibold text-primary-foreground disabled:opacity-70'
+const input = 'min-h-12 w-full rounded-lg border border-border bg-background px-3 text-base'
+const link = 'inline-flex min-h-11 items-center underline underline-offset-4'
+
+export function NetlifyAccountForm({ locale, view, confirmationFailed = false }: {
+  locale: string; view: 'login' | 'register'; confirmationFailed?: boolean
+}) {
+  const language = localeCode(locale)
+  const t = copy[language]
+  const [status, setStatus] = useState<null | 'invalid' | 'mismatch' | 'sent' | 'unavailable' | 'expired'>(confirmationFailed ? 'expired' : null)
+  const [busy, setBusy] = useState(false)
+  const registering = view === 'register'
+  const other = registering ? 'login' : 'register'
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (busy || !netlifyIdentityAvailable(window.location.host)) return
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const email = String(data.get('email') ?? '').trim()
+    const password = String(data.get('password') ?? '')
+    if (registering && (!validIdentityPassword(password) || password !== data.get('repeat'))) {
+      setStatus('mismatch')
+      return
+    }
+    setBusy(true)
+    setStatus(null)
+    try {
+      const settings = await getSettings()
+      if (settings.autoconfirm !== false || (registering && settings.disableSignup)) {
+        setStatus('unavailable')
+        return
+      }
+      if (registering) {
+        try {
+          const account = await signup(email, password)
+          if (account.confirmedAt) {
+            await logout()
+            setStatus('unavailable')
+            return
+          }
+        } catch (error) {
+          const status = (error as { status?: number } | null)?.status
+          setStatus(status === 400 || status === 409 || status === 422 ? 'sent' : 'unavailable')
+          return
+        }
+        form.reset()
+        setStatus('sent')
+      } else {
+        const user = await login(email, password)
+        if (!user.confirmedAt) {
+          await logout()
+          setStatus('invalid')
+          return
+        }
+        window.location.assign('/' + language + '/member/netlify-account')
+      }
+    } catch {
+      setStatus(registering ? 'unavailable' : 'invalid')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return <section data-mtc-auth-card data-lisiaro-netlify-account={view} className="grid gap-4 rounded-2xl border border-border bg-card p-5 text-foreground sm:p-8">
+    <h1 className="text-3xl font-bold">{t[view]}</h1>
+    <p className="text-sm text-muted-foreground">{t.intro}</p>
+    {status && <p role="status" className="rounded-lg border border-border bg-muted/50 p-3 text-sm">{t[status]}</p>}
+    <form method="post" onSubmit={submit} className="grid gap-4">
+      <label className="grid gap-1.5 text-sm font-medium">{t.email}
+        <input className={input} name="email" type="email" autoComplete="username" maxLength={254} required />
+      </label>
+      <label className="grid gap-1.5 text-sm font-medium">{t.password}
+        <input className={input} name="password" type="password" autoComplete={registering ? 'new-password' : 'current-password'} maxLength={registering ? 72 : 256} aria-describedby={registering ? 'netlify-password-hint' : undefined} required />
+      </label>
+      {registering && <>
+        <label className="grid gap-1.5 text-sm font-medium">{t.repeat}<input className={input} name="repeat" type="password" autoComplete="new-password" maxLength={72} required /></label>
+        <p id="netlify-password-hint" className="text-sm text-muted-foreground">{t.passwordHelp}</p>
+      </>}
+      <button className={action} type="submit" disabled={busy}>{t[view]}</button>
+    </form>
+    <nav className="flex flex-wrap gap-x-4 text-sm">
+      <a className={link} href={'/' + language + '/' + other}>{t[other]}</a>
+      <a className={link} href={'/' + language + '/projects'}>{t.guest}</a>
+    </nav>
+  </section>
+}
+
+export function NetlifySignOut({ locale }: { locale: string }) {
+  const language = localeCode(locale)
+  const t = copy[language]
+  const [failed, setFailed] = useState(false)
+  async function signOut() {
+    try {
+      await logout()
+      window.location.replace('/' + language + '/login')
+    } catch { setFailed(true) }
+  }
+  return <div className="grid gap-3">
+    {failed && <p role="status">{t.unavailable}</p>}
+    <button className={action} type="button" onClick={signOut}>{t.logout}</button>
+  </div>
+}

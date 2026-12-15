@@ -1,3 +1,5 @@
+import { NetlifyAccountForm } from '@/components/lisiaro/netlify-account-ui'
+import { netlifyAccountEnabledForRequest } from '@/lib/lisiaro/netlify-account'
 import { Suspense } from 'react'
 import { memberConfig } from '@/lib/lisiaro/member-config'
 import { DialogTitle } from '@make-the-change/core/ui'
@@ -16,13 +18,14 @@ export default async function InterceptedLogin() {
   const t = await getTranslations('auth')
   const trialAvailable = isMockDataSource && process.env.MTC_APP_SURFACE === 'support' && !supportPilotEnabled
   const locale = await getLocale()
-  const title = trialAvailable ? ({ fr: 'Essayer Lisiaro', en: 'Try Lisiaro', nl: 'Probeer Lisiaro' }[locale as 'fr' | 'en' | 'nl'] ?? 'Essayer Lisiaro') : t('login')
+  const publicAccounts = await netlifyAccountEnabledForRequest()
+  const title = publicAccounts ? t('login') : trialAvailable ? ({ fr: 'Essayer Lisiaro', en: 'Try Lisiaro', nl: 'Probeer Lisiaro' }[locale as 'fr' | 'en' | 'nl'] ?? 'Essayer Lisiaro') : t('login')
   return (
     <InterceptedRouteDialog
-      title={trialAvailable ? (({ fr: 'Mode démo', en: 'Demo mode', nl: 'Demomodus' })[locale as 'fr' | 'en' | 'nl'] ?? 'Mode démo') : title}
-      headerMode={trialAvailable ? 'responsive-close' : 'back'}
+      title={publicAccounts ? title : trialAvailable ? (({ fr: 'Mode démo', en: 'Demo mode', nl: 'Demomodus' })[locale as 'fr' | 'en' | 'nl'] ?? 'Mode démo') : title}
+      headerMode={trialAvailable && !publicAccounts ? 'responsive-close' : 'back'}
       fallbackHref="/profile"
-      className={DARK_APP_MODAL_CLASSNAME + ' mtc-auth-dialog' + (trialAvailable ? ' mtc-trial-dialog' : '')}
+      className={DARK_APP_MODAL_CLASSNAME + ' mtc-auth-dialog' + (trialAvailable && !publicAccounts ? ' mtc-trial-dialog' : '')}
       contentClassName={LOGIN_MODAL_CONTENT_CLASSNAME}
     >
       <DialogTitle className="sr-only">{title}</DialogTitle>
@@ -30,7 +33,7 @@ export default async function InterceptedLogin() {
         <figcaption>Antsirabe · Madagascar</figcaption>
       </figure>}
       <Suspense fallback={null}>
-        <LoginForm modal memberAccess={Boolean(memberConfig())} verified={supportPilotEnabled} trialAvailable={trialAvailable} offerVerified={supportVerifiedAccountEnabled && !supportPilotEnabled} />
+        {publicAccounts ? <NetlifyAccountForm locale={locale} view="login" /> : <LoginForm modal memberAccess={Boolean(memberConfig())} verified={supportPilotEnabled} trialAvailable={trialAvailable} offerVerified={supportVerifiedAccountEnabled && !supportPilotEnabled} />}
       </Suspense>
     </InterceptedRouteDialog>
   )
