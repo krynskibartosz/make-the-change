@@ -48,7 +48,7 @@ type Props = {
 
 const CATEGORIES = ['', 'coffrets', 'miels', 'soins'] as const
 
-const CART_DOCK_BOTTOM = 'calc(env(safe-area-inset-bottom) + 0.5rem)'
+const CART_DOCK_BOTTOM = 'calc(env(safe-area-inset-bottom) + 0.5rem + var(--lz-netlify-badge-clearance, 0rem))'
 
 export function ProductsClient({ products, pagination, initialQueryState, cartCount, categoryLabels, simulationAvailable }: Props) {
   const tProducts = useTranslations('products')
