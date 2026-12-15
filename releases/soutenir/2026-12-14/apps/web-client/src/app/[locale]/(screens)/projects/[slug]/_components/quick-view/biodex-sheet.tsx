@@ -6,6 +6,8 @@ import { ArrowDown, ChevronUp } from 'lucide-react'
 import type { ProjectSpecies } from '@/app/[locale]/(screens)/projects/_types/project'
 import { getBiodexPortrait } from '@/lib/images/biodex-portrait'
 import { sanitizeImageUrl } from '@/lib/image-url'
+import { editorialSheetCopy, type ProjectEditorial } from './project-editorial-copy'
+import './project-editorial-sheet.css'
 import { MobileSheet } from '../shared/mobile-sheet'
 import { getTagline, getSupportChips, getReceiveChips } from '../../_utils/project-labels'
 
@@ -17,6 +19,7 @@ type ProjectBiodexSheetProps = {
   description?: string
   producerName?: string
   producerLocation?: string
+  projectEditorial?: ProjectEditorial
   inlineFollowUp?: {
     locale: string
     anchor: '#suivi' | '#reef-field-note'
@@ -352,8 +355,19 @@ export function ProjectBiodexSheet({
   producerName,
   producerLocation,
   inlineFollowUp,
+  projectEditorial,
 }: ProjectBiodexSheetProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const [useEditorial, setUseEditorial] = useState(false)
+  const [compactLandscape, setCompactLandscape] = useState(false)
+  const edition = projectEditorial && editorialSheetCopy(projectEditorial)
+  const editorialActive = Boolean(useEditorial && edition)
+
+  function openSheet() {
+    setUseEditorial(Boolean(edition) && !window.matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)').matches)
+    setCompactLandscape(window.matchMedia('(max-height: 500px) and (orientation: landscape)').matches)
+    setIsOpen(true)
+  }
   const hasInlineFollowUp = Boolean(inlineFollowUp)
   useEffect(() => {
     if (!hasInlineFollowUp) return
@@ -430,7 +444,7 @@ export function ProjectBiodexSheet({
           )}
         </section>
       )}
-      <div data-project-original-summary={inlineFollowUp ? 'replaced' : undefined}>
+      <div data-project-sheet-pilot={edition ? 'true' : undefined} data-project-original-summary={inlineFollowUp ? 'replaced' : undefined}>
       {/* ── Header ── */}
       <div data-biodex-cycle-preview className="mb-5">
         <p className="text-[18px] font-black leading-none tracking-[-0.03em] text-white">
@@ -459,18 +473,70 @@ export function ProjectBiodexSheet({
       {/* ── Bouton ── */}
       <button
         type="button"
-        onClick={() => setIsOpen(true)}
+        onClick={openSheet}
         className="mt-5 flex w-full items-center gap-3 rounded-xl bg-white/[0.025] px-4 py-3 text-left transition-colors hover:bg-white/[0.04]"
       >
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-sm font-bold text-white/70">Voir le détail complet</span>
-          <span className="text-xs text-white/35">Histoire, cycle détaillé et suivi terrain</span>
+          <span className="text-sm font-bold text-white/70">
+            <span data-project-pilot-old>Voir le détail complet</span>
+            {edition && <span data-project-pilot-new>{edition.controls.title}</span>}
+          </span>
+          <span data-project-pilot-old className="text-xs text-white/35">Histoire, cycle détaillé et suivi terrain</span>
         </div>
         <ChevronUp className="h-4 w-4 shrink-0 text-white/25" />
       </button>
 
       {/* ── Sheet ── */}
-      <MobileSheet desktop="side" isOpen={isOpen} onClose={() => setIsOpen(false)} title="Comprendre ce projet">
+      {editorialActive && edition && projectEditorial ? (
+        <MobileSheet desktop="side" isOpen={isOpen} onClose={() => setIsOpen(false)}
+          title={edition.controls.title} editorial={{ ...edition.controls, variant: 'project', startExpanded: compactLandscape }}>
+          <div className="pc-project-editorial-content">
+            <div className="pc-project-editorial-identity">
+              {projectEditorial.image && <img src={projectEditorial.image} alt="" width="56" height="56" />}
+              <div>
+                <h3>{projectEditorial.title}</h3>
+                {(producerName || producerLocation) && <p>{[producerName, producerLocation].filter(Boolean).join(' · ')}</p>}
+              </div>
+            </div>
+            <p>{edition.content.lead}</p>
+            <aside className="pc-project-editorial-fact">
+              <strong>{edition.content.factLabel}</strong>
+              <p>{edition.content.fact}</p>
+            </aside>
+            <div className="pc-project-editorial-details" data-mtc-editorial-details>
+              <section>
+                <h3>{edition.controls.field}</h3>
+                <ol role="list">
+                  {edition.content.steps.map(([title, detail], index) => (
+                    <li key={title}>
+                      <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                      <div><h4>{title}</h4><p>{detail}</p></div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+              <section>
+                <h3>{edition.controls.limits}</h3>
+                <p>{edition.content.limits}</p>
+              </section>
+              {speciesWithContext.length > 0 && (
+                <section>
+                  <h3>{copy.species}</h3>
+                  <div className="space-y-2">
+                    {speciesWithContext.map((sp) => <SpeciesContextCard key={sp.id} species={sp} compact onNavigate={() => setIsOpen(false)} />)}
+                  </div>
+                </section>
+              )}
+              {inlineFollowUp && (
+                <a className="pc-project-editorial-follow" href={inlineFollowUp.anchor}
+                  onClick={() => setIsOpen(false)}>
+                  {copy.link}<ArrowDown size={16} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </div>
+        </MobileSheet>
+      ) : <MobileSheet desktop="side" isOpen={isOpen} onClose={() => setIsOpen(false)} title="Comprendre ce projet">
 
         {/* 1. Histoire */}
         {description ? (
@@ -545,7 +611,7 @@ export function ProjectBiodexSheet({
           </p>
         </div>
         <p className="mt-3 pb-2 text-[10px] leading-relaxed text-white/20">{step1Disclaimer}</p>
-      </MobileSheet>
+      </MobileSheet>}
       </div>
     </>
   )
