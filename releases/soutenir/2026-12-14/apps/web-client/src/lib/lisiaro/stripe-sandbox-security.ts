@@ -23,7 +23,45 @@ export function isCanonicalStripeReview() {
   return Boolean(canonicalStripeReview())
 }
 
+// Netlify exposes SITE_ID and SITE_NAME to Functions. CONTEXT and
+// DEPLOY_PRIME_URL are build-time values, so bind to one exact review origin.
+function getNetlifyStripeSandboxConfig(requestOrigin?: string): LabConfig | null {
+  const { SITE_ID: actualSiteId, SITE_NAME: siteName, LISIARO_STRIPE_NETLIFY_PREVIEW: raw } = process.env
+  if (
+    !raw || !actualSiteId || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(actualSiteId) ||
+    !siteName || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(siteName) ||
+    process.env.MTC_LISIARO_PREVIEW !== '1' ||
+    process.env.MTC_APP_SURFACE !== 'support' ||
+    process.env.NEXT_PUBLIC_MTC_DATA_SOURCE !== 'mock' ||
+    process.env.MTC_SUPPORT_AUTH_PILOT === '1' ||
+    process.env.MTC_SUPPORT_AUTH_INVITED === '1' ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.LISIARO_PAYMENT_PILOT ||
+    process.env.LISIARO_HOSTED_DATA === '1' ||
+    process.env.LISIARO_SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    process.env.SUPABASE_URL
+  ) return null
+  try {
+    const { origin, projectId, stripeKey, signingKey, accessHash, expires } = JSON.parse(raw)
+    const now = epoch()
+    if (typeof origin !== 'string' || !/^https:\/\/deploy-preview-[1-9][0-9]*--[a-z0-9-]+\.netlify\.app$/.test(origin) ||
+        !origin.endsWith(`--${siteName}.netlify.app`) ||
+        (requestOrigin !== undefined && requestOrigin !== origin) ||
+        projectId !== actualSiteId ||
+        !validateTestKey(stripeKey) || !/^rk(?:cs)?_test_/.test(stripeKey) ||
+        !hex(signingKey) || !hex(accessHash) ||
+        !Number.isSafeInteger(expires) || expires <= now || expires > now + 24 * 3600) return null
+    return { origin, projectId, stripeKey, signingKey, accessHash, expires }
+  } catch {
+    return null
+  }
+}
+
 export function getStripeSandboxConfig(requestOrigin?: string): LabConfig | null {
+  if (process.env.SITE_ID || process.env.LISIARO_STRIPE_NETLIFY_PREVIEW) {
+    return getNetlifyStripeSandboxConfig(requestOrigin)
+  }
   const dedicatedReview = canonicalStripeReview()
   const raw = dedicatedReview ? process.env.LISIARO_STRIPE_CANONICAL_TEST : process.env.LISIARO_STRIPE_SANDBOX
   if (
