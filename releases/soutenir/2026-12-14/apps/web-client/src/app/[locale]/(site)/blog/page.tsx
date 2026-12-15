@@ -1,3 +1,5 @@
+import type { Metadata, ResolvingMetadata } from 'next'
+import { lisiaroEditorialMetadata } from './_features/journal-metadata'
 import { FieldJournalIndex } from './_features/field-journal'
 import { isMockDataSource } from '@/lib/mock/data-source'
 import { photoSrcSet } from '@/lib/media/photo-srcset'
@@ -8,6 +10,15 @@ import { getBlogPosts } from '@/app/[locale]/(site)/blog/_features/blog-data'
 import { BlogShell } from '@/app/[locale]/(site)/blog/_features/blog-shell'
 import { Link } from '@/i18n/navigation'
 import { cn, formatDate, getLocalizedContent } from '@/lib/utils'
+
+export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
+  const copy = lisiaroEditorialMetadata('journal', await getLocale())
+  const { openGraph } = await parent
+  return {
+    ...copy,
+    openGraph: { ...copy, images: openGraph?.images ?? [] },
+  }
+}
 
 interface BlogPageProps {
   searchParams: Promise<{
