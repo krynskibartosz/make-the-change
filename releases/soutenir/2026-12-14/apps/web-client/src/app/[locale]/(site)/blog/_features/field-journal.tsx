@@ -189,7 +189,7 @@ export function FieldJournalArticle({ locale, post, readingTime, relatedProject,
         {example && <p className="lz-journal-evidence" data-lisiaro-editorial-only="">{t.editorialNote}</p>}
         {post.coverImage && <JournalImage image={post.coverImage} kind="article" />}
         <div className="lz-journal-article-body">
-          <RenderTipTapContent content={post.content} />
+          <RenderTipTapContent content={post.content} className="lz-journal-prose" />
           {relatedProject && <Link className="lz-journal-related" href={relatedProject.href}>{relatedProject.label}<ArrowUpRight size={17} aria-hidden="true" /></Link>}
           {post.tags[0] && <p className="lz-journal-topic" data-lisiaro-editorial-only="">
             <Link href={`/blog?category=${encodeURIComponent(post.tags[0])}`}>{t.exploreTopic} « {post.tags[0]} »<ArrowUpRight size={16} aria-hidden="true" /></Link>

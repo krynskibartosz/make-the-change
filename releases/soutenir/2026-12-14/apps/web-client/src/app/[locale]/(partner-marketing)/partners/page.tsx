@@ -54,12 +54,18 @@ export default async function PartnersPage({ params }: Props) {
             <h1 id="partner-title">{t.intro[0]}{' '}<em>{t.intro[1]}</em></h1>
             <p className={styles.lead}>{t.lead}</p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="#preparer">{t.cta}<span aria-hidden>↘</span></a>
+              <a className={styles.primary} href="#preparer" aria-describedby="partner-prep-note">{t.cta}<span aria-hidden>↘</span></a>
               <a className={styles.textLink + ' ' + styles.exampleJump} href="#exemple">{t.preview}<span aria-hidden>↓</span></a>
               <a className={styles.textLink} data-lisiaro-editorial-only="" href="#studio">{t.studio}<span aria-hidden>↓</span></a>
             </div>
+            <p className={styles.helper} id="partner-prep-note">{t.downloadMeta}</p>
           </div>
-          <figure className={styles.example} id="exemple">
+          <figure className={styles.example} id="exemple" tabIndex={-1}>
+            <div className={styles.art}>
+              <img src="/images/lisiaro/partenaire-carnet-recif.svg" width={800} height={520} fetchPriority="high" alt="" />
+              <span>{t.artLabel}</span>
+            </div>
+            <div className={styles.proof}>
             <div className={styles.exampleLabel}><span>01</span> {t.exampleLabel}</div>
             <article className={styles.draft}>
               <div className={styles.cardTop}><span>{t.draft}</span><span className={styles.badge}>{t.draftBadge}</span></div>
@@ -71,8 +77,20 @@ export default async function PartnersPage({ params }: Props) {
               <h2>{t.publicTitle}</h2><p>{t.publicText}</p>
               <p className={styles.next}><strong>{t.next}</strong> {t.publicNext}</p>
             </article>
+            </div>
             <figcaption>{t.exampleCaption}</figcaption>
           </figure>
+        </section>
+        <section className={styles.wrap + ' ' + styles.prep} id="preparer" tabIndex={-1} aria-labelledby="partner-prep">
+          <div><p className={styles.kicker}>{t.field}</p><h2 id="partner-prep">{t.fieldTitle}</h2><p className={styles.lead}>{t.fieldText}</p></div>
+          <div className={styles.checklist}>
+            <ul>{t.checklist.map(item => <li key={item}><span aria-hidden>✓</span>{item}</li>)}</ul>
+            <a className={styles.primary} href={briefUrl} download>{t.download}<span aria-hidden>↓</span></a>
+            <p className={styles.downloadMeta}>{t.downloadMeta}</p>
+            <a href={'mailto:hello@makethechange.app?subject=' + encodeURIComponent(t.title)} className={styles.textLink}>
+              {language === 'en' ? 'Contact us about your project' : language === 'nl' ? 'Neem contact op over je project' : 'Nous écrire au sujet du projet'}<span aria-hidden>↗</span>
+            </a>
+          </div>
         </section>
         <section data-lisiaro-partner-process="" className={styles.process} aria-labelledby="partner-steps">
           <div className={styles.wrap}>
@@ -82,18 +100,7 @@ export default async function PartnersPage({ params }: Props) {
             </ol>
           </div>
         </section>
-        <section className={styles.wrap + ' ' + styles.prep} id="preparer" aria-labelledby="partner-prep">
-          <div><p className={styles.kicker}>{t.field}</p><h2 id="partner-prep">{t.fieldTitle}</h2><p className={styles.lead}>{t.fieldText}</p></div>
-          <div className={styles.checklist}>
-            <ul>{t.checklist.map(item => <li key={item}><span aria-hidden>✓</span>{item}</li>)}</ul>
-            <a className={styles.primary} href={briefUrl} download>{t.download}<span aria-hidden>↓</span></a>
-            <p className={styles.downloadMeta}>{t.downloadMeta}</p>
-            <Link href="/contact" className={styles.textLink} data-lisiaro-editorial-only="">
-              {language === 'en' ? 'Contact us about your project' : language === 'nl' ? 'Neem contact op over je project' : 'Nous écrire au sujet du projet'}<span aria-hidden>↗</span>
-            </Link>
-          </div>
-        </section>
-        <section className={styles.studio} id="studio" aria-labelledby="partner-studio">
+        <section className={styles.studio} id="studio" tabIndex={-1} aria-labelledby="partner-studio">
           <div className={styles.wrap + ' ' + styles.studioInner}>
             <div><p className={styles.kicker}>{t.studio}</p><h2 id="partner-studio">{t.accessTitle}</h2><p>{t.access}</p></div>
             <a className={styles.secondary} href="https://lisiaro-studio-partenaire.vercel.app/" target="_blank" rel="noopener noreferrer">{t.studioSignIn}<span aria-hidden>↗</span></a>

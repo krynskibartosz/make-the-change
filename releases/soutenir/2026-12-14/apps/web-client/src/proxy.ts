@@ -1,3 +1,7 @@
+import { memberConfig } from '@/lib/lisiaro/member-config'
+import { createMemberClient } from '@/lib/lisiaro/member-client'
+import { isMemberCookie } from '@/lib/lisiaro/member-rules'
+import type { SetAllCookies } from '@supabase/ssr'
 import { defaultLocale, isLocale, locales } from '@make-the-change/core/i18n'
 import { type CookieOptions, createServerClient } from '@supabase/ssr'
 import { type NextRequest, NextResponse } from 'next/server'
@@ -25,6 +29,22 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(destination, request.url))
   }
 
+  const member = memberConfig()
+  if (member && request.cookies.getAll().some(cookie => isMemberCookie(cookie.name))) {
+    const changed: Parameters<SetAllCookies>[0] = []
+    const client = createMemberClient(member, () => request.cookies.getAll(), (items) => {
+      for (const cookie of items) {
+        request.cookies.set(cookie.name, cookie.value)
+        changed.push(cookie)
+      }
+    })
+    try { await client.auth.getUser() } catch { /* the private page independently verifies identity */ }
+    const response = handleI18nRouting(request)
+    for (const { name, value, options } of changed) response.cookies.set(name, value, options)
+    response.cookies.delete(MOCK_AUTH_COOKIE_NAME)
+    response.headers.set('Cache-Control', 'private, no-store')
+    return response
+  }
   const response = handleI18nRouting(request)
 
   if (supportPilotEnabled || (supportVerifiedAccountEnabled && request.cookies.has(SUPPORT_VERIFIED_COOKIE))) {
