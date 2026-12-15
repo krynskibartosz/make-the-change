@@ -15,3 +15,21 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# Netlify Next cannot rewrite a localized SSR request to a file in public/.
+# Keep the presentation demo static; its scripts cannot connect or submit forms.
+[[redirects]]
+  from = "/fr/presentation"
+  to = "/presentation/index.html"
+  status = 302
+  force = true
+
+[[headers]]
+  for = "/presentation/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"
