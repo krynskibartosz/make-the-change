@@ -1,5 +1,7 @@
 'use client'
 
+import { CommerceFlowContext } from '../_components/commerce-flow-header'
+
 import { useStripeSandboxCheckout } from '@/lib/lisiaro/stripe-sandbox-client'
 import { PendingMark } from '@/components/lisiaro/loading-states'
 import '@/styles/soutenir-commerce-desktop.css'
@@ -13,7 +15,6 @@ import { getSellerShippingProfile } from '@/lib/mock/mock-commerce'
 import type { MockCheckoutCustomer } from '@/lib/mock/mock-checkout-session'
 import { getCountryLabel } from '@/lib/checkout-countries'
 import { simulationCopy } from '../_components/simulation-copy'
-import { CheckoutSteps } from '../_components/checkout-steps'
 
 type Props = {
   simulationWithoutDetails: boolean
@@ -76,7 +77,7 @@ export function PaiementClient({ quote, customer, isConnected, locale, simulatio
   return (
     <div data-lz-checkout="review" className="px-4 pb-36 pt-5 lg:mx-auto lg:grid lg:max-w-[67rem] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-x-8 lg:px-8 lg:pb-16 lg:pt-8">
       <div data-lz-checkout-heading className="contents lg:col-span-2 lg:block">
-      <CheckoutSteps currentStep="paiement" simulationLocale={simulationWithoutDetails ? locale : undefined} />
+      <CommerceFlowContext locale={locale} current={simulationWithoutDetails ? 2 : 3} total={simulationWithoutDetails ? 3 : 4} />
 
       <h1 className="mt-1 text-2xl font-black text-white lg:text-4xl">{simulationWithoutDetails ? copy.review : "Simulation de commande"}</h1>
       <p className="mt-1 text-sm font-medium text-white/50">

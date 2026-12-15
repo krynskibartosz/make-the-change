@@ -1,5 +1,7 @@
 'use client'
 
+import { CommerceFlowContext } from '../_components/commerce-flow-header'
+
 import { PendingMark } from '@/components/lisiaro/loading-states'
 import '@/styles/soutenir-commerce-desktop.css'
 
@@ -27,7 +29,6 @@ import { CHECKOUT_COUNTRIES } from '@/lib/checkout-countries'
 import { BottomActionBar } from '@/app/[locale]/_components/bottom-action-bar'
 import { AddressAutocompleteInput } from '@/app/[locale]/(screens)/_components/address-autocomplete-input'
 import { SavedAddressesSheet } from './saved-addresses-sheet'
-import { CheckoutSteps } from '../_components/checkout-steps'
 
 type Props = {
   initialCustomer: MockCheckoutCustomer
@@ -169,7 +170,7 @@ export function InfosClient({ initialCustomer, isConnected, savedAddresses, loca
 
   return (
     <div data-lz-checkout="info" className="px-4 pb-40 pt-5 lg:mx-auto lg:max-w-[42rem] lg:px-8 lg:pb-16 lg:pt-8">
-      <CheckoutSteps currentStep="infos" />
+      <CommerceFlowContext locale={locale} current={2} total={4} />
 
       <h1 className="mt-1 text-2xl font-black text-white lg:text-4xl">Informations</h1>
       <p className="mt-1 text-sm font-medium text-white/50">

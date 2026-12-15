@@ -1,3 +1,4 @@
+import { EditorialThemeMenu } from './editorial-theme-menu'
 import { NavigationPending } from '@/components/lisiaro/navigation-pending'
 import { ArrowDownRight, ArrowUpRight, Mail } from 'lucide-react'
 import { LisiaroSupportHeaderBrand } from '@/components/lisiaro/brand'
@@ -108,7 +109,10 @@ export function EditorialMast({ active, locale, nested = false }: { active: Edit
         <nav aria-label={t.navigation}>
           <ul>{pages.map(([key, href], i) => <li key={key}><Link href={href} data-lz-pending-link="" aria-current={key === active ? nested ? 'location' : 'page' : undefined}>{t.nav[i]}<NavigationPending /></Link></li>)}</ul>
         </nav>
-        <Link href="/accueil" className="lz-editorial-projects">{t.app}<ArrowUpRight size={16} aria-hidden /></Link>
+        <div className="lz-editorial-actions">
+          <EditorialThemeMenu locale={locale} />
+          <Link href="/accueil" className="lz-editorial-projects">{t.app}<ArrowUpRight size={16} aria-hidden /></Link>
+        </div>
       </div>
     </header>
   )

@@ -29,7 +29,40 @@ function escape(value: string) {
 
 type Result = { locale: SandboxLocale; state: 'paid' | 'pending' | 'cancelled' | 'missing'; slug: string | null; amountCents?: number }
 
+
+const cartMessages = {
+  fr: { kicker:'Boutique · Mode test Stripe', brand:'Boutique partenaire', cart:'Retour au panier', benefits:'Revenir aux avantages', reload:'Vérifier le statut', cancelled:'Retour du paiement de test', cancelNote:'Aucun paiement de test n’est confirmé sur cette page. Vous pouvez revenir au panier sans lancer un autre paiement.', resume:'Reprendre mon panier', amountNote:'Montant de la session de test du panier, sans prélèvement réel.' },
+  en: { kicker:'Shop · Stripe test mode', brand:'Partner shop', cart:'Back to cart', benefits:'Back to benefits', reload:'Check status', cancelled:'Back from test checkout', cancelNote:'No test payment is confirmed on this page. You can return to your cart without starting another payment.', resume:'Return to my cart', amountNote:'The test session amount for this cart. No real charge.' },
+  nl: { kicker:'Winkel · Stripe-testmodus', brand:'Partnerwinkel', cart:'Terug naar de winkelwagen', benefits:'Terug naar voordelen', reload:'Status controleren', cancelled:'Terug van de testbetaling', cancelNote:'Op deze pagina is geen testbetaling bevestigd. Je kunt terug naar je winkelwagen zonder opnieuw te betalen.', resume:'Mijn winkelwagen openen', amountNote:'Het testbedrag van deze winkelwagen. Geen echte betaling.' },
+} as const
+
+// The result route only provides amounts after verified server-side session lookup.
+function cartResultView({ locale, state, amountCents }: Result) {
+  const t = messages[locale], c = cartMessages[locale], copy = sandboxCopy(locale)
+  const isPaid = state === 'paid'
+  const isPending = state === 'pending'
+  const title = isPaid ? copy.paid : isPending ? copy.waiting : c.cancelled
+  const lead = isPaid ? t.paid : isPending ? t.pending : c.cancelNote
+  const symbol = isPaid ? '✓' : isPending ? '…' : '–'
+  const amount = amountCents === undefined ? null : new Intl.NumberFormat(locale, { style:'currency', currency:'EUR' }).format(amountCents / 100)
+  const cart = `/${locale}/products/cart`
+  const action = isPaid ? `/${locale}/advantages` : isPending ? '' : cart
+  const label = isPaid ? c.benefits : isPending ? c.reload : c.resume
+  const right = amount ? `<aside class="cart-result-amount" aria-label="${escape(t.details)}"><dl><dt>${escape(isPaid ? t.simulated : t.expected)}</dt><dd>${escape(amount)}</dd></dl><p>${escape(c.amountNote)}</p></aside>` : ''
+  return new Response(`<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${escape(title)} · Lisiaro</title><link rel="icon" href="/brand/lisiaro-support-32.png"><link rel="stylesheet" href="/presentation/stripe-review-result.css"></head><body><header class="frame cart-result-rail"><a href="${cart}"><span aria-hidden="true">←</span> ${escape(c.cart)}</a><span><img src="/brand/lisiaro-support.svg" alt="" width="20" height="20">${escape(c.brand)}</span></header><main class="frame cart-result-main"><p class="eyebrow">${escape(c.kicker)}</p><section class="result cart-result${amount ? ' editorial' : ''}"><div class="summary"><span class="symbol" aria-hidden="true">${symbol}</span><h1>${escape(title)}</h1><p class="lead">${escape(lead)}</p><p class="note">${escape(copy.end)}</p><a class="action" href="${escape(action)}">${escape(label)}<span aria-hidden="true"> →</span></a></div>${right}</section></main></body></html>`, {
+    status: 200,
+    headers: {
+      ...sandboxHeaders,
+      'Content-Type': 'text/html; charset=utf-8',
+      'Content-Security-Policy': "default-src 'none'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'",
+    },
+  })
+}
+
 export function stripeSandboxResultView({ locale, state, slug, amountCents }: Result) {
+  if (!slug && (state === 'cancelled' || ((state === 'paid' || state === 'pending') && amountCents !== undefined))) {
+    return cartResultView({ locale, state, slug, amountCents: state === 'cancelled' ? undefined : amountCents })
+  }
   const t = messages[locale], copy = sandboxCopy(locale)
   const project = slug && Object.hasOwn(projects, slug) ? projects[slug as keyof typeof projects] : null
   const heading = state === 'paid' ? copy.paid : state === 'pending' ? copy.waiting : state === 'cancelled' ? copy.cancelled : t.missing

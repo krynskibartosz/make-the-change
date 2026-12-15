@@ -1,11 +1,12 @@
 'use client'
 
+import { CommerceFlowContext } from '../_components/commerce-flow-header'
+
 import '@/styles/soutenir-commerce-desktop.css'
 
 import { Check } from 'lucide-react'
 import Link from 'next/link'
 import { simulationCopy } from '../_components/simulation-copy'
-import { CheckoutSteps } from '../_components/checkout-steps'
 import { useEffect } from 'react'
 import { clearCheckoutSessionAction } from '@/app/[locale]/(screens)/products/checkout/_features/checkout-actions'
 import type { MockCheckoutCompletedOrder } from '@/lib/mock/mock-checkout-session'
@@ -30,7 +31,7 @@ export function ConfirmationClient({ completedOrder, isConnected, locale, simula
 
   return (
     <div data-lz-checkout="done" className="flex min-h-[100dvh] flex-col items-center px-5 pb-8 pt-16 text-center">
-      {simulationWithoutDetails && <CheckoutSteps currentStep="confirmation" simulationLocale={locale} />}
+      <CommerceFlowContext locale={locale} />
       <div data-lz-checkout-success className="flex h-20 w-20 items-center justify-center rounded-full bg-lime-300">
         <Check className="h-10 w-10 text-[#0B0F15]" aria-hidden="true" />
       </div>

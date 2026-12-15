@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { getStripeSandboxConfig } from '@/lib/lisiaro/stripe-sandbox-security'
+import { getStripeSandboxConfig, isCanonicalStripeReview } from '@/lib/lisiaro/stripe-sandbox-security'
 import './review.css'
 
 const access = '/api/stripe-sandbox/access'
@@ -47,7 +47,7 @@ export default async function StripeReviewPage() {
   if (
     process.env.LISIARO_STRIPE_REVIEW_ENTRY !== '1' ||
     process.env.MTC_APP_SURFACE !== 'support' ||
-    process.env.VERCEL_PROJECT_PRODUCTION_URL !== 'lisiaro-soutien.vercel.app' ||
+    !isCanonicalStripeReview() ||
     !getStripeSandboxConfig()
   ) notFound()
   const activeLocale = await getLocale()

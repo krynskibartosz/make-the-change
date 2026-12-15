@@ -1,6 +1,5 @@
+import { CommerceFlowHeader } from '../checkout/_components/commerce-flow-header'
 import { isMockDataSource } from '@/lib/mock/data-source'
-import { ArrowLeft } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
 import { Screen } from '@/app/[locale]/(screens)/_components/screen'
 import { getCurrentMockCart } from '@/lib/mock/mock-commerce-server'
 import { getSimulationRules } from '@/lib/lisiaro/lisiaro-data'
@@ -27,25 +26,8 @@ export default async function ProductCartPage({ params }: Props) {
   })
 
   return (
-    <Screen
-      header={
-        <div className="flex w-full items-center gap-3">
-          <Link
-            href="/products"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white"
-            aria-label="Retour à la boutique"
-          >
-            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-          </Link>
-          <div>
-            <p className="text-[10px] font-black uppercase text-white/35">Boutique partenaire</p>
-            <p className="text-sm font-black text-white">Panier et simulation</p>
-          </div>
-        </div>
-      }
-      className="bg-[#0B0F15]"
-      headerClassName="bg-[#0B0F15]/90"
-    >
+    <Screen className="bg-background" contentClassName="lz-commerce-flow">
+      <CommerceFlowHeader locale={locale} stage="cart" back="shop" />
       <ProductCartClient
         initialCart={cart}
         quote={quote}
