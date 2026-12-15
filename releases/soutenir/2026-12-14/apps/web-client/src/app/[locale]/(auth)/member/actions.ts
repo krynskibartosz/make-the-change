@@ -4,7 +4,7 @@ import { cookies, headers } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 import { clearMockViewerSession } from '@/lib/mock/mock-session-server'
 import { signOutSupportPilot } from '@/lib/support-pilot/session'
-import { memberConfig, MEMBER_ORIGIN } from '@/lib/lisiaro/member-config'
+import { memberConfigForHost } from '@/lib/lisiaro/member-config'
 import { memberCookieOptions } from '@/lib/lisiaro/member-client'
 import { endMemberSession, getCurrentMember, getMemberClient } from '@/lib/lisiaro/member-session'
 import {
@@ -19,10 +19,9 @@ async function safely<T>(call: () => Promise<T>): Promise<T | null> {
 }
 
 export async function memberAction(rawLocale: string, operation: string, data: FormData) {
-  const config = memberConfig()
+  const config = memberConfigForHost((await headers()).get('host'))
   const locale = memberLocale(rawLocale)
-  if (!config || !operations.has(operation) || (requiresEmail.has(operation) && !config.email) ||
-      (await headers()).get('host') !== new URL(MEMBER_ORIGIN).host) notFound()
+  if (!config || !operations.has(operation) || (requiresEmail.has(operation) && !config.email)) notFound()
   const client = await getMemberClient(true)
   if (!client) notFound()
   const jar = await cookies()
@@ -88,7 +87,7 @@ export async function memberAction(rawLocale: string, operation: string, data: F
     await signOutSupportPilot()
     return to('profile')
   }
-  const callback = MEMBER_ORIGIN + '/' + locale + '/member/confirm'
+  const callback = new URL('/' + locale + '/member/confirm', config.origin).href
   if (operation === 'recover') {
     await safely(() => client.auth.resetPasswordForEmail(email, { redirectTo: callback }))
     return to('recover','sent')

@@ -1,4 +1,4 @@
-import { memberConfig } from '@/lib/lisiaro/member-config'
+import { memberConfigForHost } from '@/lib/lisiaro/member-config'
 import { createMemberClient } from '@/lib/lisiaro/member-client'
 import { isMemberCookie } from '@/lib/lisiaro/member-rules'
 import type { SetAllCookies } from '@supabase/ssr'
@@ -29,7 +29,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(destination, request.url))
   }
 
-  const member = memberConfig()
+  const member = memberConfigForHost(request.headers.get('host'))
   if (member && request.cookies.getAll().some(cookie => isMemberCookie(cookie.name))) {
     const changed: Parameters<SetAllCookies>[0] = []
     const client = createMemberClient(member, () => request.cookies.getAll(), (items) => {
