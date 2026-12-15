@@ -1,3 +1,5 @@
+import { NetlifyAccountCallback } from '@/components/lisiaro/netlify-account-callback'
+import { netlifyIdentityEnabled } from '@/lib/lisiaro/netlify-account'
 import { defaultLocale, isLocale, locales, type Locale } from '@make-the-change/core/i18n'
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
@@ -94,6 +96,7 @@ export default async function LocaleLayout({ children, modal, params }: LocaleLa
         ? <div id="lisiaro-page-layer" className="contents">{children}</div>
         : children}
       {modal}
+      {netlifyIdentityEnabled && <NetlifyAccountCallback locale={locale} />}
     </>
   )
   return (
