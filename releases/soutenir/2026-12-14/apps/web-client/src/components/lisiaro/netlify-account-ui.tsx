@@ -9,7 +9,6 @@ import { netlifyIdentityAvailable, validIdentityPassword } from '@/lib/lisiaro/n
 
 const copy = {
   fr: {
-    privacy: 'Données et confidentialité',
     google: 'Continuer avec Google', orEmail: 'ou par e-mail', googleUnavailable: 'Connexion Google interrompue. Réessaie ou connecte-toi par e-mail.',
     login: 'Se connecter', register: 'Créer un compte', email: 'Adresse e-mail', password: 'Mot de passe',
     passwordHelp: 'Au moins 15 caractères.', repeat: 'Confirmer le mot de passe', logout: 'Se déconnecter',
@@ -21,7 +20,6 @@ const copy = {
     intro: 'Ton compte Lisiaro est distinct de la démo.',
   },
   en: {
-    privacy: 'Data and privacy',
     google: 'Continue with Google', orEmail: 'or use email', googleUnavailable: 'Google sign-in stopped. Try again or sign in with email.',
     login: 'Sign in', register: 'Create an account', email: 'Email address', password: 'Password',
     passwordHelp: 'At least 15 characters.', repeat: 'Repeat your password', logout: 'Sign out',
@@ -33,7 +31,6 @@ const copy = {
     intro: 'Your Lisiaro account is separate from the demo.',
   },
   nl: {
-    privacy: 'Gegevens en privacy',
     google: 'Doorgaan met Google', orEmail: 'of met e-mail', googleUnavailable: 'Inloggen met Google is onderbroken. Probeer opnieuw of log in met e-mail.',
     login: 'Inloggen', register: 'Account aanmaken', email: 'E-mailadres', password: 'Wachtwoord',
     passwordHelp: 'Minstens 15 tekens.', repeat: 'Herhaal je wachtwoord', logout: 'Uitloggen',
