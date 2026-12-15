@@ -46,10 +46,36 @@ export function getBiodexPortrait(id: string, scientificName?: string) {
   }
 }
 
-export function biodexCardSources(visual: NonNullable<ReturnType<typeof getBiodexPortrait>>) {
-  const stem = visual.portrait.replace('/portraits/', '/cards/').replace(/\.webp$/, '')
+type BiodexPortrait = NonNullable<ReturnType<typeof getBiodexPortrait>>
+
+const MID_WIDTH = 896
+
+function cardStem(visual: BiodexPortrait) {
+  return visual.portrait.replace('/portraits/', '/cards/').replace(/\.webp$/, '')
+}
+
+function portraitSources(visual: BiodexPortrait) {
+  const stem = cardStem(visual)
+  return [
+    `${stem}-512.webp 512w`,
+    ...(visual.width > MID_WIDTH ? [`${stem}-${MID_WIDTH}.webp ${MID_WIDTH}w`] : []),
+    `${visual.portrait} ${visual.width}w`,
+  ]
+}
+
+export function biodexCardSources(visual: BiodexPortrait, eager = false) {
+  // Mobile has two columns separated by a 1.5rem gap and 1.5rem page padding on both sides.
+  const fallback = '(min-width: 90rem) 225px, (min-width: 64rem) 23vw, (min-width: 48rem) 30vw, calc((100vw - 4.5rem) / 2)'
   return {
-    srcSet: `${visual.thumbnail} 192w, ${stem}-384.webp 384w, ${stem}-512.webp 512w, ${visual.portrait} ${visual.width}w`,
-    sizes: '(min-width: 90rem) 225px, (min-width: 64rem) 23vw, (min-width: 48rem) 30vw, 46vw',
+    srcSet: [`${visual.thumbnail} 192w`, `${cardStem(visual)}-384.webp 384w`, ...portraitSources(visual)].join(', '),
+    sizes: eager ? fallback : `auto, ${fallback}`,
+  }
+}
+
+export function biodexHeroSources(visual: BiodexPortrait) {
+  return {
+    srcSet: portraitSources(visual).join(', '),
+    // The square portrait covers the taller of width and height in the mobile hero.
+    sizes: '(min-width: 90rem) 640px, (min-width: 64rem) 48vw, (min-width: 52rem) 52vw, clamp(26.25rem, 104vw, 36rem)',
   }
 }

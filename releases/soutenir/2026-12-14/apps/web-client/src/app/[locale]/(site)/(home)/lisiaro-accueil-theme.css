@@ -1,0 +1,93 @@
+/* The public carnet follows the same resolved next-themes class as the Journal.
+   Its existing night art direction stays unchanged. */
+.lz-carnet-home .home-theme-control { display: none; }
+@media (min-width: 64rem) {
+  .lz-carnet-home .home-theme-control {
+    display: block;
+    --editorial-rule: var(--edge);
+    --editorial-field: var(--lz-raised, #22362b);
+    --editorial-accent: var(--sage);
+    --editorial-ink: var(--ink);
+    --editorial-card: var(--lz-surface, #192a22);
+  }
+  .lz-carnet-home .home-theme-control .lz-editorial-theme summary { flex-shrink: 0; }
+}
+
+html[data-lisiaro="support"]:not(.dark) main:has(> .lz-carnet-home) {
+  background: var(--lz-canvas, #f8f3e8);
+}
+
+html[data-lisiaro="support"]:not(.dark) .lz-carnet-home {
+  color-scheme: light;
+  --ground: var(--lz-canvas, #f8f3e8);
+  --ink: var(--lz-text, #162820);
+  --sage: var(--lz-link, #285c3d);
+  --muted: var(--lz-muted, #45574d);
+  --edge: var(--lz-control, #6b786a);
+  --bar: var(--lz-surface, #fffdf7);
+  --chapter-paper: #eee9dc;
+  --chapter-rule: var(--lz-line, #d1d8c8);
+  --home-focus: var(--lz-focus, #2b6847);
+  --home-action: var(--lz-action, #234b36);
+  --home-action-text: var(--lz-on-action, #fff);
+  --home-action-hover: var(--lz-hover, #193c2a);
+
+  & .top { border-color: var(--chapter-rule); }
+  & .top .app:hover { background: var(--lz-raised, #e8eddb); }
+  & :is(.cta, .how-link) { background: var(--home-action); color: var(--home-action-text); }
+  & :is(.cta, .how-link):hover { background: var(--home-action-hover); }
+  & :is(a, button, summary):focus-visible,
+  & .top[tabindex="-1"]:focus-visible .brand { outline-color: var(--home-focus); }
+
+  /* Keep the on-image label legible on its original dark backing. */
+  & .badge { color: #f6f1e4; }
+
+  & .how { background: var(--ground); }
+  & :is(.territories, .more, .bio-section) { background: var(--chapter-paper); }
+  & :is(.locator, .bio-feature, .bio-specimen) { background: var(--bar); }
+  & :is(.locator, .locator-top, .locator-links, .locator-links a + a, .dispatch-body,
+    .how-steps, .how-steps li + li, .bio-feature, .bio-specimen, .bio-bee-link,
+    .bio-observation, .bio-reels a, .bio-a-info) { border-color: var(--chapter-rule); }
+  & .dispatch:target .dispatch-body,
+  & .dispatch-link:is(:hover, :focus-visible) .dispatch-body { border-color: var(--sage); }
+
+  & .locator svg { background: #e6eeea; }
+  & .atlas-land { fill: #a4b9ab; stroke: #668574; }
+  & .atlas-gridlines { stroke: #768f83; }
+  & .pin-ring { stroke: var(--sage); }
+  & .locator-links [aria-current="location"] { background: var(--lz-raised, #e8eddb); }
+  & .locator-links [data-stop="1"] > span:first-child { color: #305d63; }
+  & .locator-links [data-stop="2"] > span:first-child,
+  & .dispatch-index { color: #80502e; }
+  & .locator-links [data-stop="3"] > span:first-child,
+  & #sassari .dispatch-index { color: #4b5c29; }
+  & .dispatch-meta .kicker { color: var(--muted); }
+
+  & .how-example { background: var(--bar); border-inline-start-color: var(--sage); }
+  & .how-steps .how-boundary { color: var(--muted); }
+
+  & .top-menu ul,
+  & .top-menu[data-menu-floating] ul,
+  & .top-menu[data-menu-floating] > summary {
+    background: var(--bar);
+    border-color: var(--edge);
+    color: var(--ink);
+  }
+  & .top-menu[data-menu-floating] :is(li:not(.top-menu-app), .top-menu-app) {
+    border-color: var(--chapter-rule);
+  }
+  & .top-menu :is(.lz-nav-index, .lz-nav-arrow, .top-menu-app a) { color: var(--sage); }
+  & .top-menu[data-menu-floating] .top-menu-app a { background: var(--lz-raised, #e8eddb); }
+
+  /* Deliberate inverse closing chapter and footer, not a forced page theme. */
+  & :is(.shop-close, .end-close, .end-footer) {
+    --ink: #f6f1e4;
+    --muted: #c3d1c8;
+    --sage: #b4dcb3;
+    --home-focus: #e6f4a8;
+    --home-action: #b4dcb3;
+    --home-action-text: #142a21;
+    --home-action-hover: #c9e8c5;
+    color-scheme: dark;
+  }
+}

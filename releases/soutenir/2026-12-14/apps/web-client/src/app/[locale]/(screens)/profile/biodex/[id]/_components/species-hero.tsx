@@ -2,7 +2,7 @@
 
 import { Leaf } from 'lucide-react'
 import { useLocale } from 'next-intl'
-import { getBiodexPortrait } from '@/lib/images/biodex-portrait'
+import { biodexHeroSources, getBiodexPortrait } from '@/lib/images/biodex-portrait'
 import { photoSrcSet } from '@/lib/media/photo-srcset'
 import type { SpeciesContext } from '@/types/species'
 import { getSpeciesEcologicalRole, getSpeciesHeroImage } from './species-helpers'
@@ -38,7 +38,7 @@ export function SpeciesHero({ species, editorial = false, reading }: SpeciesHero
           {heroImage ? (
             <img
               src={heroImage}
-              {...(!portrait ? photoSrcSet(heroImage, 'detail') : {})}
+              {...(portrait ? biodexHeroSources(portrait) : photoSrcSet(heroImage, 'detail'))}
               width={portrait?.width}
               height={portrait?.width}
               alt={generated ? '' : species.name_default}

@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { MOCK_SPECIES } from '@/lib/mock/mock-biodex'
-import { getBiodexPortrait } from './biodex-portrait'
+import { biodexCardSources, biodexHeroSources, getBiodexPortrait } from './biodex-portrait'
 
 const publicRoot = fileURLToPath(new URL('../../../public', import.meta.url))
 
@@ -16,10 +16,24 @@ describe('BioDex portrait registry', () => {
       if (!portrait) throw new Error(`Missing portrait: ${species.id}`)
       expect(existsSync(publicRoot + portrait.portrait)).toBe(true)
       expect(existsSync(publicRoot + portrait.thumbnail)).toBe(true)
+      for (const { srcSet } of [biodexCardSources(portrait), biodexHeroSources(portrait)]) {
+        for (const candidate of srcSet.split(', ')) expect(existsSync(publicRoot + candidate.split(' ')[0])).toBe(true)
+      }
       expect(species.image_provenance).toBe('generated_illustration')
       assets.add(portrait.portrait)
     }
     expect(assets.size).toBe(30)
+  })
+
+  it('keeps auto sizing on lazy cards only and preserves the original detail source', () => {
+    const portrait = getBiodexPortrait('species-abeille-noire')!
+    expect(biodexCardSources(portrait).sizes).toMatch(/^auto,/)
+    expect(biodexCardSources(portrait, true).sizes).not.toMatch(/^auto,/)
+    expect(biodexHeroSources(portrait).srcSet).toContain('-896.webp 896w')
+    expect(biodexHeroSources(portrait).srcSet).toContain(portrait.portrait + ' 1254w')
+    const vari = getBiodexPortrait('species-vari-noir-blanc')!
+    expect(biodexHeroSources(vari).srcSet).not.toContain('896w')
+    expect(biodexHeroSources(vari).srcSet).toContain(vari.portrait + ' 627w')
   })
 
   it('refuses a close species and does not inherit lookups from the object prototype', () => {

@@ -1,6 +1,7 @@
 'use client'
 import { Leaf } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
+import { photoSrcSet } from '@/lib/media/photo-srcset'
 import { sanitizeImageUrl } from '@/lib/image-url'
 
 export type SpeciesLinkedProducerData = {
@@ -42,6 +43,7 @@ export function SpeciesLinkedProducts({ producers }: SpeciesLinkedProductsProps)
       >
         {allProducts.map((product) => {
           const imageUrl = sanitizeImageUrl(product.image_url)
+          const responsive = photoSrcSet(imageUrl, 'fixedProductCard')
           const name = product.name_default ?? 'Produit'
           return (
             <li key={product.id} className='w-36 shrink-0 snap-start'>
@@ -53,9 +55,12 @@ export function SpeciesLinkedProducts({ producers }: SpeciesLinkedProductsProps)
                   {imageUrl ? (
                     <img
                       src={imageUrl}
+                      {...responsive}
+                      sizes={responsive.srcSet ? '11.25rem' : undefined}
                       alt={name}
                       className='h-full w-full object-cover transition-transform duration-500 group-active:scale-105'
                       loading='lazy'
+                      decoding='async'
                     />
                   ) : (
                     <div className='flex h-full items-center justify-center'>

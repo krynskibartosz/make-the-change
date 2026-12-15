@@ -119,8 +119,9 @@ export function SpeciesCarnet({ species, reading, projects, partners, locale, ch
           <ul className={styles.carnetLinks}>
             {projects.filter(p=>p.slug).map(p => {
               const image = sanitizeImageUrl(p.hero_image_url)
+              const responsive = photoSrcSet(image, 'newsThumb')
               return <li key={p.id ?? p.slug}><Link href={`/projects/${p.slug}`} prefetch={false} data-lz-pending-link="">
-                {image && <img className={styles.carnetLinkPhoto} alt="" src={image} {...photoSrcSet(image,'newsThumb')} width={64} height={48} loading="lazy" decoding="async" />}
+                {image && <img className={styles.carnetLinkPhoto} alt="" src={image} {...responsive} sizes={responsive.srcSet ? '4.25rem' : undefined} width={64} height={48} loading="lazy" decoding="async" />}
                 <span><small>{t.project}</small>{getLocalizedContent(p.name_i18n,locale,p.name_default || t.project)}</span><ArrowRight size={17} aria-hidden="true"/><NavigationPending />
               </Link></li>
             })}

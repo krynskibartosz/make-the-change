@@ -12,11 +12,11 @@ import type { BiodexCatalogueEntry } from './biodex-catalogue'
 
 export function SpeciesCardEnhanced({
   species,
-  imagePriority = false,
+  imagePriority,
   relatedLabel,
 }: {
   species: BiodexCatalogueEntry
-  imagePriority?: boolean
+  imagePriority?: 'high' | 'auto'
   relatedLabel?: string
 }) {
   const studioMedia = isStudioPublicMedia(species.image_url)
@@ -35,10 +35,12 @@ export function SpeciesCardEnhanced({
             <img
               src={thumbnail}
               {...(visual
-                ? biodexCardSources(visual)
+                ? biodexCardSources(visual, Boolean(imagePriority))
                 : photoSrcSet(thumbnail, 'speciesCard'))}
+              width={visual?.width}
+              height={visual?.width}
               loading={imagePriority ? 'eager' : 'lazy'}
-              fetchPriority={imagePriority ? 'high' : undefined}
+              fetchPriority={imagePriority}
               decoding="async"
               alt=""
               className={cn('h-full w-full transition-all duration-700', visual ? 'object-cover' : 'object-contain')}
