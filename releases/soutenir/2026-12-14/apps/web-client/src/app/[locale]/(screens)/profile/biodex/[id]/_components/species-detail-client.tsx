@@ -43,7 +43,7 @@ export function SpeciesDetailClient({ species, editorial = false, linkedProjects
       {reading ? <SpeciesCarnet species={species} reading={reading} projects={linkedProjects} partners={linkedPartners} locale={locale}>
         <SpeciesLinkedSpecies linkedProjects={linkedProjects} currentSpeciesId={species.id} desktop />
         <SpeciesLinkedProducts producers={linkedProducers} />
-      </SpeciesCarnet> : <div className={`mt-6 ${detailStyles.content}`}>
+      </SpeciesCarnet> : <div data-lz-species-reading className={`mt-6 ${detailStyles.content}`}>
 
         {/* 2. Rôle dans le vivant */}
         <div className={detailStyles.role}><SpeciesWhyItMatters species={species} /></div>

@@ -6,6 +6,7 @@
 .lz-partner-photos-grid img { display: block; aspect-ratio: 4 / 3; inline-size: 100%; object-fit: cover; }
 .lz-partner-photos-grid button span { display: flex; align-items: center; gap: .5rem; justify-content: space-between; min-block-size: 3.1rem; padding: .6rem .7rem; font-size: .9rem; }
 .lz-partner-photos-grid svg { flex: none; }
+.lz-partner-photos-grid [data-lz-photo-open] { display: none; }
 .lz-partner-photos-grid button:hover { border-color: var(--lz-text, #f6f1e4); }
 .lz-partner-photos-grid button:focus-visible, .lz-partner-photos-dialog :is(button, a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .lz-partner-photos-dialog { inline-size: min(calc(100% - 2rem), 61rem); max-inline-size: none; max-block-size: calc(100dvh - 2rem); margin: auto; padding: .9rem; color: #f6f1e4; background: #172922; border: 1px solid #537164; border-radius: .85rem; }

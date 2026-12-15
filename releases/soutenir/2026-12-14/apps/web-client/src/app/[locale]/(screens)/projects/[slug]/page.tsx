@@ -79,7 +79,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
     const item = await publishedLisiaroItem('project', slug)
     if (!item) notFound()
     const lifecycle = await lisiaroProjectSupportState(slug)
-    return <PublishedCatalogueFiche item={item} locale={locale}>{lifecycle?.completedAt && <ProjectCompleted date={lifecycle.completedAt} slug={slug} />}<Suspense fallback={null}><LisiaroFieldNotes slug={slug} language={catalogueLanguage(locale)} /><PublishedProjectRelations slug={slug} locale={locale} /></Suspense></PublishedCatalogueFiche>
+    return <div className="contents" data-lz-published-project-fiche><PublishedCatalogueFiche item={item} locale={locale}>{lifecycle?.completedAt && <ProjectCompleted date={lifecycle.completedAt} slug={slug} />}<Suspense fallback={null}><LisiaroFieldNotes slug={slug} language={catalogueLanguage(locale)} /><PublishedProjectRelations slug={slug} locale={locale} /></Suspense></PublishedCatalogueFiche></div>
   }
 
   const [species, relatedProjects] = await Promise.all([

@@ -47,18 +47,18 @@ export function SpeciesHero({ species, editorial = false, reading }: SpeciesHero
             />
           ) : <Leaf aria-hidden="true" size={44} />}
         </div>
-        {editorial && generated && <p className={styles.plateCaption}>{language.format}</p>}
-        {species.studio_portrait_credit && <p className={styles.plateCaption}>{species.studio_portrait_credit}</p>}
+        {editorial && generated && <p data-lz-fiche-caption className={styles.plateCaption}>{language.format}</p>}
+        {species.studio_portrait_credit && <p data-lz-fiche-caption className={styles.plateCaption}>{species.studio_portrait_credit}</p>}
       </div>
       <div className={styles.caption}>
         {editorial && <p className={styles.kicker}>{kicker}</p>}
         <h1 className={styles.title}>{species.name_default}</h1>
-        {species.scientific_name && <p className={styles.latin}>{species.scientific_name}</p>}
-        {reading?.lead && <p className={styles.fieldIntro}>{reading.lead}</p>}
+        {species.scientific_name && <p data-lz-species-latin className={styles.latin}>{species.scientific_name}</p>}
+        {reading?.lead && <p data-lz-fiche-copy className={styles.fieldIntro}>{reading.lead}</p>}
         {!editorial && <p className={styles.role} data-role-repeats-fact={roleRepeatsFact || undefined}>{role}</p>}
-        {editorial && species.studio_portrait_credit && <p className={styles.notice}>{species.studio_portrait_credit}</p>}
+        {editorial && species.studio_portrait_credit && <p data-lz-fiche-caption className={styles.notice}>{species.studio_portrait_credit}</p>}
         {generated && (
-          <p data-biodex-illustration className={styles.notice}>
+          <p data-biodex-illustration data-lz-fiche-caption className={styles.notice}>
             {editorial ? language.format : <>{note.generated}{portrait?.indicative && <><br />{note.indicative}</>}</>}
           </p>
         )}

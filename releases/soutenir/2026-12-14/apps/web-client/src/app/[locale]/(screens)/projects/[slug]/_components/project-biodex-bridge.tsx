@@ -78,7 +78,7 @@ export function ProjectBiodexBridge({ entry }: { entry: NonNullable<ReturnType<t
           <strong className={styles.name}>{entry.name}</strong>
           {entry.scientificName && <em className={styles.scientific}>{entry.scientificName}</em>}
           <span className={styles.detail}>{entry.detail}</span>
-          <span className={styles.action}>{entry.copy.link}<ArrowRight size={16} aria-hidden="true" /></span>
+          <span data-lz-fiche-action className={styles.action}>{entry.copy.link}<ArrowRight size={16} aria-hidden="true" /></span>
         </span>
       <NavigationPending /></Link>
       {entry.portrait && <p className={styles.visual}>{entry.copy.visual}</p>}

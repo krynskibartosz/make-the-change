@@ -1020,7 +1020,7 @@ export async function ProjectQuickView({
                   </h1>
 
                   {projectDescription ? (
-                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-white/75 sm:text-base">
+                    <p data-lz-fiche-copy className="mt-2 line-clamp-3 text-sm leading-relaxed text-white/75 sm:text-base">
                       {orchardLead ? (
                         <>
                           <span data-mtc-project-story-mobile>{projectDescription}</span>
@@ -1030,13 +1030,13 @@ export async function ProjectQuickView({
                     </p>
                   ) : null}
 
-                  {reef && <p className="mt-2 text-xs text-muted-foreground">{reef.imageCaption}</p>}
+                  {reef && <p data-lz-fiche-caption className="mt-2 text-xs text-muted-foreground">{reef.imageCaption}</p>}
 
                   <div data-mtc-project-scope-inline className="mt-3 rounded-xl bg-white/[0.04] px-3 py-2.5">
                     <p className="text-[10px] font-black uppercase tracking-[0.14em] text-white/30">
                       {t('detail.support_finances')}
                     </p>
-                    <p className="mt-1 text-sm leading-relaxed text-white/55">{reef?.use ?? fundingSubtext}</p>
+                    <p data-lz-fiche-copy className="mt-1 text-sm leading-relaxed text-white/55">{reef?.use ?? fundingSubtext}</p>
                   </div>
 
                   {reef && <a href="#reef-field-note" className="inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline underline-offset-4">{reef.journal}</a>}

@@ -36,6 +36,13 @@ export function PartnerPhotoGallery({ photos, name, locale }: { photos: PartnerG
     if (button?.isConnected) button.focus({ preventScroll: true })
   }
   function keyboard(event: KeyboardEvent<HTMLDialogElement>) {
+    // Dismiss only the photo dialog, not the parent fiche.
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      event.currentTarget.close()
+      return
+    }
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault()
       move(event.key === 'ArrowLeft' ? -1 : 1)
@@ -58,7 +65,8 @@ export function PartnerPhotoGallery({ photos, name, locale }: { photos: PartnerG
           <li key={photo.src}>
             <button type="button" aria-haspopup="dialog" aria-label={`${t.open} : ${photo.label}`} onClick={event => show(i, event.currentTarget)}>
               <img src={photo.src} alt="" loading="lazy" decoding="async" />
-              <span>{photo.label}<Expand size={16} aria-hidden="true" /></span>
+              <span data-lz-photo-caption>{photo.label}<Expand size={16} data-lz-photo-inline-icon aria-hidden="true" /></span>
+              <span data-lz-photo-open aria-hidden="true"><Expand size={16} />{t.open}</span>
             </button>
           </li>
         ))}

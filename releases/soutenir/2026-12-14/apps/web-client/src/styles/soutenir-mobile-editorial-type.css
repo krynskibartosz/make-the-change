@@ -1,0 +1,198 @@
+/* Soutenir, lecture mobile C. L’affichage éditorial et la navigation gardent
+   des voix distinctes. Les gabarits génériques, la tablette et le bureau
+   ne sont pas dans le périmètre. */
+@media (width < 48rem) {
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] {
+    --lz-fiche-display: Georgia, "Times New Roman", serif;
+    --lz-fiche-ui: var(--font-inter, Inter), system-ui, sans-serif;
+    --lz-fiche-title: clamp(2rem, calc(1.625rem + 1.7vw), 2.25rem);
+    --lz-fiche-chapter: clamp(1.5rem, calc(1.125rem + 1.65vw), 1.75rem);
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] :is(
+    [data-partner-carnet] h1,
+    [data-mtc-wide-project-detail] [data-mtc-wide-project-intro] h1,
+    [data-lz-published-project-fiche] article h1,
+    [data-lz-species-fiche] [data-mtc-species-hero] h1
+  ) {
+    font: 400 var(--lz-fiche-title)/1.08 var(--lz-fiche-display);
+    letter-spacing: -.025em;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] :is(
+    [data-partner-carnet] :is(#producer-mission, #producer-practices, #producer-projects, #producer-biodiversity, #producer-story) h2:not([data-partner-carnet] dialog *, [data-partner-carnet] [role="dialog"] *),
+    [data-partner-carnet] #producer-photos > h2,
+    [data-mtc-wide-project-detail] :is([data-project-brief] > h2, [data-producer-support-plan] > h3, [data-project-biodex-bridge] > h3, #reef-field-note-heading),
+    [data-lz-published-project-fiche] section > h2,
+    [data-lz-species-fiche] [data-biodex-shared-carnet] > div > section > h2,
+    [data-lz-species-fiche] [data-lz-species-reading] h2,
+    [data-lz-species-fiche] [data-published-editorial="species"] > h2,
+    [data-mtc-wide-project-detail] [data-published-editorial="project"] > h2
+  ) {
+    font: 400 var(--lz-fiche-chapter)/1.15 var(--lz-fiche-display);
+    letter-spacing: -.018em;
+    text-transform: none;
+    overflow-wrap: anywhere;
+    min-inline-size: 0;
+    text-wrap: balance;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] :is(
+    [data-partner-carnet] .lz-fiche-reading,
+    [data-partner-carnet] .lz-producer-presentation p,
+    [data-partner-carnet] .lz-partner-photos-intro,
+    [data-mtc-wide-project-detail] [data-lz-fiche-copy],
+    [data-mtc-wide-project-detail] :is([data-project-brief], [data-producer-support-plan]) p:not([data-project-chapter-compact], .pc-kicker),
+    [data-lz-published-project-fiche] article p.whitespace-pre-wrap,
+    [data-lz-species-fiche] [data-lz-fiche-copy],
+    [data-lz-species-fiche] [data-biodex-shared-carnet] :is(section > p, dd),
+    [data-lz-species-fiche] [data-published-editorial="species"] dd,
+    [data-mtc-wide-project-detail] [data-published-editorial="project"] dd,
+    [data-lz-published-project-fiche] [data-published-editorial="project"] dd
+  ) {
+    font-family: var(--lz-fiche-ui);
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep the same content on the smallest screens rather than truncating it. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-mtc-wide-project-detail] [data-lz-fiche-copy].line-clamp-3 {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    line-clamp: none;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] :is(
+    [data-partner-carnet] .lz-fiche-card-title,
+    [data-mtc-wide-project-detail] [data-project-use-cases] h3,
+    [data-mtc-wide-project-detail] [data-project-biodex-bridge] a strong,
+    [data-lz-species-fiche] [data-biodex-shared-carnet] :is(dt, li a strong)
+  ) {
+    font: 680 1.0625rem/1.3 var(--lz-fiche-ui);
+    overflow-wrap: anywhere;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-partner-carnet] .lz-fiche-card-title.line-clamp-2 {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    line-clamp: none;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] :is(
+    [data-partner-carnet] [data-lz-photo-caption],
+    [data-partner-carnet] .lz-partner-photos-dialog figcaption :is(span, div),
+    [data-mtc-wide-project-detail] figcaption,
+    [data-mtc-wide-project-detail] [data-lz-fiche-caption],
+    [data-lz-published-project-fiche] figcaption,
+    [data-lz-species-fiche] [data-lz-fiche-caption],
+    [data-lz-species-fiche] figcaption
+  ) {
+    font-family: var(--lz-fiche-ui);
+    font-size: .875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-lz-species-fiche] [data-lz-species-latin] {
+    font-family: var(--lz-fiche-ui);
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  /* Scope to the chrome that owns a fiche, not nested checkout or map dialogs. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-mtc-detail-surface]:has(> [data-modal-scroll-root] :is(
+      [data-partner-carnet], [data-mtc-wide-project-detail], [data-lz-species-fiche]
+    )) > [data-mtc-mobile-header="elevated"] > div > p {
+    font: 650 .975rem/1.25 var(--lz-fiche-ui);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    min-inline-size: 0;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-mtc-detail-surface]:has(> [data-modal-scroll-root] :is(
+      [data-partner-carnet], [data-mtc-wide-project-detail], [data-lz-species-fiche]
+    )) > [data-mtc-mobile-header="elevated"] > div > p .truncate {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"] :is(
+    [data-mtc-wide-project-detail] [data-project-tabs-nav] [role="tab"],
+    [data-mtc-wide-project-detail] .mtc-wide-project-cta button,
+    [data-partner-carnet] .lz-producer-outro :is(a, button),
+    [data-mtc-wide-project-detail] [data-project-biodex-bridge] [data-lz-fiche-action]
+  ) {
+    font: 700 .975rem/1.3 var(--lz-fiche-ui);
+    block-size: auto;
+    min-block-size: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-mtc-wide-project-detail] [data-project-tabs-nav] [role="tab"] {
+    max-inline-size: min(73vw, 24rem);
+    padding-block: .35rem;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-mtc-wide-project-detail] .mtc-wide-project-cta button {
+    min-block-size: 3.5rem;
+    padding-block: .55rem;
+  }
+
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-partner-carnet] .lz-partner-photos-dialog header h3 {
+    font: 680 1.0625rem/1.3 var(--lz-fiche-ui);
+    overflow-wrap: anywhere;
+    min-inline-size: 0;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-partner-carnet] .lz-partner-photos-dialog header button { flex: none; }
+
+  /* One actual button per photo, with a full-width caption and its action below. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-partner-carnet] .lz-partner-photos { padding-inline: 1rem; }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-partner-carnet] .lz-partner-photos-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-partner-carnet] .lz-partner-photos-grid button {
+    block-size: auto;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-partner-carnet] .lz-partner-photos-grid [data-lz-photo-caption] {
+    display: block;
+    min-block-size: 0;
+    padding-block-end: 0;
+  }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-partner-carnet] .lz-partner-photos-grid [data-lz-photo-inline-icon] { display: none; }
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-partner-carnet] .lz-partner-photos-grid [data-lz-photo-open] {
+    display: flex;
+    justify-content: flex-start;
+    min-block-size: 44px;
+    padding-block: .42rem;
+    font: 700 .975rem/1.3 var(--lz-fiche-ui);
+    overflow-wrap: anywhere;
+  }
+}
