@@ -1,5 +1,5 @@
 import { NetlifyAccountForm } from '@/components/lisiaro/netlify-account-ui'
-import { netlifyAccountEnabledForRequest } from '@/lib/lisiaro/netlify-account'
+import { netlifyAccountEnabledForRequest, netlifyGoogleAllowedForRequest } from '@/lib/lisiaro/netlify-account'
 import { Suspense } from 'react'
 import { memberConfig } from '@/lib/lisiaro/member-config'
 import { DialogTitle } from '@make-the-change/core/ui'
@@ -33,7 +33,7 @@ export default async function InterceptedLogin() {
         <figcaption>Antsirabe · Madagascar</figcaption>
       </figure>}
       <Suspense fallback={null}>
-        {publicAccounts ? <NetlifyAccountForm locale={locale} view="login" /> : <LoginForm modal memberAccess={Boolean(memberConfig())} verified={supportPilotEnabled} trialAvailable={trialAvailable} offerVerified={supportVerifiedAccountEnabled && !supportPilotEnabled} />}
+        {publicAccounts ? <NetlifyAccountForm locale={locale} view="login" googleAllowed={await netlifyGoogleAllowedForRequest()} /> : <LoginForm modal memberAccess={Boolean(memberConfig())} verified={supportPilotEnabled} trialAvailable={trialAvailable} offerVerified={supportVerifiedAccountEnabled && !supportPilotEnabled} />}
       </Suspense>
     </InterceptedRouteDialog>
   )
