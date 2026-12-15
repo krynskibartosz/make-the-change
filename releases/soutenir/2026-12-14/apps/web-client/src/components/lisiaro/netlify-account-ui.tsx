@@ -4,7 +4,7 @@ import { LisiaroBrand } from '@/components/lisiaro/brand'
 import { useEffect, useState, type FormEvent } from 'react'
 import { getSettings, login, logout, signup } from '@netlify/identity'
 import googleStyle from './netlify-google-button.module.css'
-import { allowsNetlifyGoogle, googleAttemptKey } from '@/lib/lisiaro/netlify-google-rules'
+import { allowsNetlifyGoogle, clearGoogleDiagnostic, googleAttemptKey, takeGoogleDiagnostic, type GoogleDiagnosticCode } from '@/lib/lisiaro/netlify-google-rules'
 import { netlifyIdentityAvailable, validIdentityPassword } from '@/lib/lisiaro/netlify-account-rules'
 
 const copy = {
@@ -68,6 +68,14 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false, g
   const [busy, setBusy] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
   const [googleReady, setGoogleReady] = useState(false)
+  const [googleDiagnostic, setGoogleDiagnostic] = useState<GoogleDiagnosticCode | null>(null)
+  useEffect(() => {
+    if (view !== 'login' || !googleFailed || !netlifyIdentityAvailable(window.location.host)) return
+    try {
+      const code = takeGoogleDiagnostic(sessionStorage, Date.now())
+      if (code) setGoogleDiagnostic(code)
+    } catch { /* diagnostics must not interfere with login */ }
+  }, [view, googleFailed])
   const googleAvailable = googleAllowed && googleReady
   useEffect(() => {
     if (!googleAllowed || !netlifyIdentityAvailable(window.location.host)) return
@@ -77,12 +85,18 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false, g
     }).catch(() => { /* preserve the password form if provider discovery fails */ })
     return () => { mounted = false }
   }, [googleAllowed])
+  const diagnosticLabel = language === 'en' ? 'Troubleshooting code'
+    : language === 'nl' ? 'Diagnosecode' : 'Code de diagnostic'
+  const diagnostic = googleFailed && status === 'googleUnavailable' && googleDiagnostic
+    ? <details><summary>{diagnosticLabel}</summary><code>{googleDiagnostic}</code></details> : null
   const registering = view === 'register'
   const other = registering ? 'login' : 'register'
 
   function startGoogle() {
     if (busy || !googleAvailable || !netlifyIdentityAvailable(window.location.host)) return
     try {
+      clearGoogleDiagnostic(sessionStorage)
+      setGoogleDiagnostic(null)
       const nonce = crypto.randomUUID()
       sessionStorage.setItem(googleAttemptKey, JSON.stringify({ nonce, timestamp: Date.now(), phase: 'ready' }))
       setBusy(true)
@@ -172,7 +186,7 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false, g
               {showPassword ? design.hide : design.show}
             </button>
           </div>
-          <div aria-live="polite" aria-atomic="true">{status && <p data-lisiaro-login-error>{t[status]}</p>}</div>
+          <div aria-live="polite" aria-atomic="true">{status && <p data-lisiaro-login-error>{t[status]}</p>}{diagnostic}</div>
           <button data-lisiaro-login-submit type="submit" disabled={busy}>{busy ? design.pending : t.login}</button>
         </form>
         <p data-lisiaro-login-new>{design.newHere} <a href={'/' + language + '/register'}>{t.register}</a></p>
@@ -190,7 +204,7 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false, g
   return <section data-mtc-auth-card data-lisiaro-netlify-account={view} className="grid gap-4 rounded-2xl border border-border bg-card p-5 text-foreground sm:p-8">
     <h1 className="text-3xl font-bold">{t[view]}</h1>
     <p className="text-sm text-muted-foreground">{t.intro}</p>
-    {status && <p role="status" className="rounded-lg border border-border bg-muted/50 p-3 text-sm">{t[status]}</p>}
+    {status && <p role="status" className="rounded-lg border border-border bg-muted/50 p-3 text-sm">{t[status]}</p>}{diagnostic}
     {registering && googleAvailable && <>
       {googleControl}
       <p className="text-center text-sm text-muted-foreground">{t.orEmail}</p>
