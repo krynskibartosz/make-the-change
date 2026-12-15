@@ -619,3 +619,15 @@ body[data-mtc-surface="support"] [data-mtc-auth-form-area] > div:has([data-lisia
     letter-spacing: -.035em;
   }
 }
+
+@media (min-width: 48rem) {
+  body[data-mtc-surface="support"] .mtc-auth-dialog:has([data-lisiaro-auth-compact]) {
+    width: min(32rem, calc(100vw - 3rem));
+  }
+  body[data-mtc-surface="support"] .mtc-auth-dialog > [data-modal-scroll-root]:has([data-lisiaro-auth-compact]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mtc-auth-dialog [data-lisiaro-auth-compact] > section {
+    padding-block-start: 1.65rem;
+  }
+}
