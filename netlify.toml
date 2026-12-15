@@ -1,0 +1,14 @@
+# Build branch dédiée à Netlify. Pas de modification de la production Vercel.
+[build]
+  base = "releases/soutenir/2026-12-14"
+  command = "pnpm --filter @make-the-change/core build && pnpm --filter @make-the-change/web-client build"
+  publish = "apps/web-client/.next"
+
+[build.environment]
+  NODE_VERSION = "24"
+  PNPM_FLAGS = "--frozen-lockfile"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
