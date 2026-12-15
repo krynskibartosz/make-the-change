@@ -1,0 +1,15 @@
+/* Leave the host badge intact. Keep Lisiaro's interactive controls above it. */
+@media (width < 48rem) {
+  html[data-lisiaro="support"][data-lz-netlify-badge] {
+    --lz-netlify-badge-clearance: 4rem;
+  }
+  html[data-lisiaro="support"][data-lz-netlify-badge] :is(.mtc-wide-project-cta, [data-mtc-dock][data-mtc-floating-dock], [data-lz-cart-desktop] [data-lz-commerce-action-panel]) {
+    bottom: var(--lz-netlify-badge-clearance);
+  }
+  html[data-lisiaro="support"][data-lz-netlify-badge] [data-project-map-shell] [data-project-map-sheet] {
+    --sheet-inset: calc(5.4rem + env(safe-area-inset-bottom) + var(--lz-netlify-badge-clearance));
+  }
+  html[data-lisiaro="support"][data-lz-netlify-badge] :is([data-mtc-wide-tab-scroll], [data-mtc-wide-project-detail], .lz-commerce-flow) {
+    scroll-padding-block-end: calc(5.5rem + env(safe-area-inset-bottom) + var(--lz-netlify-badge-clearance));
+  }
+}
