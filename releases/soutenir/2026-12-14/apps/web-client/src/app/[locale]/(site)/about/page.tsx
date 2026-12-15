@@ -9,12 +9,17 @@ import { AboutStickyCta } from './_features/about-sticky-cta'
 import { AboutTeamCarousel } from './_features/about-team-carousel'
 import { AboutFieldProof } from './_features/about-field-proof'
 import { AboutChronologyTimeline } from './_features/about-chronology-timeline'
+import { AboutPassage } from './_features/about-passage'
 import { buildAboutViewModel } from './_features/about.view-model'
 
 export default async function AboutPage() {
   const locale = await getLocale()
   const t = await getTranslations('about')
   const viewModel = await buildAboutViewModel(t)
+
+  if (process.env.MTC_LISIARO_PREVIEW === '1' && process.env.MTC_APP_SURFACE === 'support') {
+    return <AboutPassage locale={locale} team={viewModel.team} timeline={viewModel.timeline} />
+  }
 
   return (
     <>
