@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { memberConfig } from '@/lib/lisiaro/member-config'
 import { DialogTitle } from '@make-the-change/core/ui'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import '@/app/[locale]/(auth)/soutenir-auth-desktop.css'
 import { InterceptedRouteDialog } from '@/app/[locale]/@modal/_components/intercepted-route-dialog'
 import {
@@ -15,15 +15,17 @@ import { supportPilotEnabled, supportVerifiedAccountEnabled } from '@/lib/suppor
 export default async function InterceptedLogin() {
   const t = await getTranslations('auth')
   const trialAvailable = isMockDataSource && process.env.MTC_APP_SURFACE === 'support' && !supportPilotEnabled
+  const locale = await getLocale()
+  const title = trialAvailable ? ({ fr: 'Essayer Lisiaro', en: 'Try Lisiaro', nl: 'Probeer Lisiaro' }[locale as 'fr' | 'en' | 'nl'] ?? 'Essayer Lisiaro') : t('login')
   return (
     <InterceptedRouteDialog
-      title={t('login')}
+      title={trialAvailable ? (({ fr: 'Mode démo', en: 'Demo mode', nl: 'Demomodus' })[locale as 'fr' | 'en' | 'nl'] ?? 'Mode démo') : title}
       headerMode={trialAvailable ? 'responsive-close' : 'back'}
       fallbackHref="/profile"
       className={DARK_APP_MODAL_CLASSNAME + ' mtc-auth-dialog' + (trialAvailable ? ' mtc-trial-dialog' : '')}
       contentClassName={LOGIN_MODAL_CONTENT_CLASSNAME}
     >
-      <DialogTitle className="sr-only">{t('login')}</DialogTitle>
+      <DialogTitle className="sr-only">{title}</DialogTitle>
       {!trialAvailable && <figure data-auth-editorial-plate aria-hidden="true">
         <figcaption>Antsirabe · Madagascar</figcaption>
       </figure>}
