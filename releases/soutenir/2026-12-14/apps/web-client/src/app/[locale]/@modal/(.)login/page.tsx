@@ -29,11 +29,11 @@ export default async function InterceptedLogin() {
       contentClassName={LOGIN_MODAL_CONTENT_CLASSNAME}
     >
       <DialogTitle className="sr-only">{title}</DialogTitle>
-      {!trialAvailable && <figure data-auth-editorial-plate aria-hidden="true">
+      {!trialAvailable && !publicAccounts && <figure data-auth-editorial-plate aria-hidden="true">
         <figcaption>Antsirabe · Madagascar</figcaption>
       </figure>}
       <Suspense fallback={null}>
-        {publicAccounts ? <NetlifyAccountForm locale={locale} view="login" googleAllowed={await netlifyGoogleAllowedForRequest()} /> : <LoginForm modal memberAccess={Boolean(memberConfig())} verified={supportPilotEnabled} trialAvailable={trialAvailable} offerVerified={supportVerifiedAccountEnabled && !supportPilotEnabled} />}
+        {publicAccounts ? <NetlifyAccountForm locale={locale} view="login" compact googleAllowed={await netlifyGoogleAllowedForRequest()} /> : <LoginForm modal memberAccess={Boolean(memberConfig())} verified={supportPilotEnabled} trialAvailable={trialAvailable} offerVerified={supportVerifiedAccountEnabled && !supportPilotEnabled} />}
       </Suspense>
     </InterceptedRouteDialog>
   )

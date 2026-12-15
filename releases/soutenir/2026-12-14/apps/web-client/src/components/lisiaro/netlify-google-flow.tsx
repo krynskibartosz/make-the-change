@@ -1,13 +1,14 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { NetlifyAuthShell } from './netlify-auth-shell'
 import { netlifyIdentityAvailable } from '@/lib/lisiaro/netlify-account-rules'
 import { allowsNetlifyGoogle, googleAttemptKey, googleAttemptMatches, googleIdentityDiagnostic, googleLocale, onlyOAuthFragment, rememberGoogleDiagnostic, type GoogleDiagnosticCode } from '@/lib/lisiaro/netlify-google-rules'
 
 const copy = {
-  fr: ['Connexion avec Google', 'Ouverture de la connexion…', 'Revenir à la connexion'],
-  en: ['Sign in with Google', 'Opening sign-in…', 'Back to sign-in'],
-  nl: ['Inloggen met Google', 'Inloggen wordt geopend…', 'Terug naar inloggen'],
+  fr: ['Connexion avec Google', 'Ouverture de Google… Si l’écran ne s’ouvre pas, tu peux revenir à la connexion.', 'Revenir à la connexion'],
+  en: ['Sign in with Google', 'Opening Google… If it doesn’t open, you can return to sign-in.', 'Back to sign-in'],
+  nl: ['Inloggen met Google', 'Google wordt geopend… Als dat niet lukt, ga terug naar inloggen.', 'Terug naar inloggen'],
 } as const
 
 export function NetlifyGoogleFlow({ locale, nonce }: { locale: string; nonce: string }) {
@@ -76,9 +77,8 @@ export function NetlifyGoogleFlow({ locale, nonce }: { locale: string; nonce: st
       }
     })()
   }, [language, login, nonce])
-  return <section data-mtc-auth-card className="grid gap-4 rounded-2xl border border-border bg-card p-5 text-foreground sm:p-8">
-    <h1 className="text-3xl font-bold">{t[0]}</h1>
-    <p role="status">{t[1]}</p>
-    <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={login}>{t[2]}</a>
-  </section>
+  return <NetlifyAuthShell locale={language} mode="google" title={t[0]}>
+    <p data-lisiaro-auth-progress role="status"><span aria-hidden="true" />{t[1]}</p>
+    <div data-lisiaro-login-other><a href={login}>{t[2]}</a></div>
+  </NetlifyAuthShell>
 }
