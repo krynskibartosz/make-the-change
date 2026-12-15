@@ -9,6 +9,7 @@
 @import "../styles/soutenir-organic-light.css";
 @import "../styles/lisiaro-editorial.css";
 @import "../styles/soutenir-interactions.css";
+@import "../styles/soutenir-mobile-editorial-type.css";
 
 @source "../**/*.{ts,tsx}";
 

@@ -88,7 +88,7 @@ export default async function SpeciesPage({ params }: { params: Promise<{ id: st
       detailHeaderThumbnail={thumbnail ? { src: thumbnail, kind: 'species' } : undefined}
       contentClassName='overflow-y-auto'
     >
-      <div className={`mx-auto w-full max-w-5xl px-3 pt-3 sm:px-5 lg:px-8 lg:pt-6 ${detailStyles.mobileFrame} ${editorial ? detailStyles.frame : ''}`}>
+      <div data-lz-species-fiche className={`mx-auto w-full max-w-5xl px-3 pt-3 sm:px-5 lg:px-8 lg:pt-6 ${detailStyles.mobileFrame} ${editorial ? detailStyles.frame : ''}`}>
         <SpeciesDetailClient
           species={species}
           editorial={editorial}
