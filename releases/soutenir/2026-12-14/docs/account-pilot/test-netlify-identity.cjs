@@ -19,6 +19,7 @@ function load(path, dependencies = {}, variables = env) {
   return exports
 }
 const rules = load('lib/lisiaro/netlify-account-rules.ts')
+const googleRules = load('lib/lisiaro/netlify-google-rules.ts')
 test('password boundary covers UTF-8 bytes and confirmation parser refuses unexpected flows', () => {
   assert.equal(rules.validIdentityPassword('a'.repeat(14)),false)
   assert.equal(rules.validIdentityPassword('é'.repeat(15)),true)
@@ -33,7 +34,7 @@ function server({ host = rules.identityHost, hasCookie = true, confirmedAt = 'no
   const api = load('lib/lisiaro/netlify-account.ts', {
     'server-only': {}, react: { cache: fn => fn },
     'next/headers': { headers:async () => ({ get:() => host }), cookies:async () => ({ has:name => name === 'nf_jwt' && hasCookie }) },
-    './netlify-account-rules':rules,
+    './netlify-account-rules':rules, './netlify-google-rules':googleRules,
     '@netlify/identity': {
       getUser:async () => { effects.push('user'); return { id:'test-member', email:'self@example.test', confirmedAt, roles:['admin'] } },
       getSettings:async () => { effects.push('settings'); if (unreachable) throw Error(); return { autoconfirm } },

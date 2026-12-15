@@ -1,12 +1,16 @@
 'use client'
 
 import { LisiaroBrand } from '@/components/lisiaro/brand'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { getSettings, login, logout, signup } from '@netlify/identity'
+import googleStyle from './netlify-google-button.module.css'
+import { allowsNetlifyGoogle, googleAttemptKey } from '@/lib/lisiaro/netlify-google-rules'
 import { netlifyIdentityAvailable, validIdentityPassword } from '@/lib/lisiaro/netlify-account-rules'
 
 const copy = {
   fr: {
+    privacy: 'Données et confidentialité',
+    google: 'Continuer avec Google', orEmail: 'ou par e-mail', googleUnavailable: 'Connexion Google interrompue. Réessaie ou connecte-toi par e-mail.',
     login: 'Se connecter', register: 'Créer un compte', email: 'Adresse e-mail', password: 'Mot de passe',
     passwordHelp: 'Au moins 15 caractères.', repeat: 'Confirmer le mot de passe', logout: 'Se déconnecter',
     privacy: 'Données et confidentialité', guest: 'Continuer sans compte', unavailable: 'Cette action est indisponible pour le moment. Réessaie plus tard.',
@@ -17,6 +21,8 @@ const copy = {
     intro: 'Ton compte Lisiaro est distinct de la démo.',
   },
   en: {
+    privacy: 'Data and privacy',
+    google: 'Continue with Google', orEmail: 'or use email', googleUnavailable: 'Google sign-in stopped. Try again or sign in with email.',
     login: 'Sign in', register: 'Create an account', email: 'Email address', password: 'Password',
     passwordHelp: 'At least 15 characters.', repeat: 'Repeat your password', logout: 'Sign out',
     privacy: 'Data and privacy', guest: 'Continue without an account', unavailable: 'This action is unavailable right now. Try again later.',
@@ -27,6 +33,8 @@ const copy = {
     intro: 'Your Lisiaro account is separate from the demo.',
   },
   nl: {
+    privacy: 'Gegevens en privacy',
+    google: 'Doorgaan met Google', orEmail: 'of met e-mail', googleUnavailable: 'Inloggen met Google is onderbroken. Probeer opnieuw of log in met e-mail.',
     login: 'Inloggen', register: 'Account aanmaken', email: 'E-mailadres', password: 'Wachtwoord',
     passwordHelp: 'Minstens 15 tekens.', repeat: 'Herhaal je wachtwoord', logout: 'Uitloggen',
     privacy: 'Gegevens en privacy', guest: 'Zonder account doorgaan', unavailable: 'Deze actie is nu niet beschikbaar. Probeer het later opnieuw.',
@@ -54,16 +62,39 @@ const action = 'min-h-12 rounded-lg bg-primary px-4 font-semibold text-primary-f
 const input = 'min-h-12 w-full rounded-lg border border-border bg-background px-3 text-base'
 const link = 'inline-flex min-h-11 items-center underline underline-offset-4'
 
-export function NetlifyAccountForm({ locale, view, confirmationFailed = false }: {
-  locale: string; view: 'login' | 'register'; confirmationFailed?: boolean
+export function NetlifyAccountForm({ locale, view, confirmationFailed = false, googleAllowed = false, googleFailed = false }: {
+  locale: string; view: 'login' | 'register'; confirmationFailed?: boolean; googleAllowed?: boolean; googleFailed?: boolean
 }) {
   const language = localeCode(locale)
   const t = copy[language]
-  const [status, setStatus] = useState<null | 'invalid' | 'mismatch' | 'sent' | 'unavailable' | 'expired'>(confirmationFailed ? 'expired' : null)
+  const [status, setStatus] = useState<null | 'invalid' | 'mismatch' | 'sent' | 'unavailable' | 'expired' | 'googleUnavailable'>(confirmationFailed ? 'expired' : googleFailed ? 'googleUnavailable' : null)
   const [busy, setBusy] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
+  const [googleReady, setGoogleReady] = useState(false)
+  const googleAvailable = googleAllowed && googleReady
+  useEffect(() => {
+    if (!googleAllowed || !netlifyIdentityAvailable(window.location.host)) return
+    let mounted = true
+    void getSettings().then(settings => {
+      if (mounted) setGoogleReady(allowsNetlifyGoogle(settings))
+    }).catch(() => { /* preserve the password form if provider discovery fails */ })
+    return () => { mounted = false }
+  }, [googleAllowed])
   const registering = view === 'register'
   const other = registering ? 'login' : 'register'
+
+  function startGoogle() {
+    if (busy || !googleAvailable || !netlifyIdentityAvailable(window.location.host)) return
+    try {
+      const nonce = crypto.randomUUID()
+      sessionStorage.setItem(googleAttemptKey, JSON.stringify({ nonce, timestamp: Date.now(), phase: 'ready' }))
+      setBusy(true)
+      window.location.assign('/' + language + '/member/google?attempt=' + nonce)
+    } catch {
+      setBusy(false)
+      setStatus('googleUnavailable')
+    }
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -115,6 +146,12 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false }:
     }
   }
 
+  const googleControl = googleAvailable && <button type="button" onClick={startGoogle} disabled={busy}
+    className={googleStyle.googleButton}>
+    <img src="/images/lisiaro/auth/google.svg" alt="" width={20} height={20} />
+    {t.google}
+  </button>
+
   if (!registering) {
     const design = loginCopy[language]
     return <div data-lisiaro-login-page>
@@ -127,6 +164,7 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false }:
           <h1 id="netlify-login-title">{t.login}</h1>
           <p data-lisiaro-login-description>{design.description}</p>
         </header>
+        {googleControl}
         <form method="post" onSubmit={submit}>
           <label htmlFor="netlify-login-email">{t.email}</label>
           <input id="netlify-login-email" name="email" type="email" autoComplete="username" maxLength={254} required />
@@ -156,6 +194,10 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false }:
     <h1 className="text-3xl font-bold">{t[view]}</h1>
     <p className="text-sm text-muted-foreground">{t.intro}</p>
     {status && <p role="status" className="rounded-lg border border-border bg-muted/50 p-3 text-sm">{t[status]}</p>}
+    {registering && googleAvailable && <>
+      {googleControl}
+      <p className="text-center text-sm text-muted-foreground">{t.orEmail}</p>
+    </>}
     <form method="post" onSubmit={submit} className="grid gap-4">
       <label className="grid gap-1.5 text-sm font-medium">{t.email}
         <input className={input} name="email" type="email" autoComplete="username" maxLength={254} required />

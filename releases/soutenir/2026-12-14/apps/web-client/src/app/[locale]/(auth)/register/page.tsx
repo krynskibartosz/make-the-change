@@ -1,5 +1,5 @@
 import { NetlifyAccountForm } from '@/components/lisiaro/netlify-account-ui'
-import { getNetlifyMember, netlifyAccountEnabledForRequest } from '@/lib/lisiaro/netlify-account'
+import { getNetlifyMember, netlifyAccountEnabledForRequest, netlifyGoogleAllowedForRequest } from '@/lib/lisiaro/netlify-account'
 import { connection } from 'next/server'
 import { redirect } from 'next/navigation'
 import { getLocale } from 'next-intl/server'
@@ -13,7 +13,7 @@ export default async function RegisterPage() {
   if (await netlifyAccountEnabledForRequest()) {
     const locale = await getLocale()
     if (await getNetlifyMember()) redirect('/' + locale + '/member/netlify-account')
-    return <NetlifyAccountForm locale={locale} view="register" />
+    return <NetlifyAccountForm locale={locale} view="register" googleAllowed={await netlifyGoogleAllowedForRequest()} />
   }
   if (memberConfig()?.email) redirect('/' + await getLocale() + '/member/register')
   return publicSupportTrialAvailable ? <LoginForm trialAvailable trialPurpose="register" /> : <RegisterForm />
