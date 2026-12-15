@@ -1,3 +1,4 @@
+import { LisiaroMarketingCompact } from '@/app/[locale]/(site)/(home)/lisiaro-marketing-compact'
 import { EmptyArt } from '@/components/lisiaro/empty-art'
 import { ArrowLeft, ArrowUpRight, BookOpen } from 'lucide-react'
 import type { PropsWithChildren } from 'react'
@@ -13,7 +14,7 @@ import './field-journal.css'
 
 const localized = {
   fr: {
-    nav: ['Projets', 'Le blog', 'À propos', 'Devenir partenaire', 'Contact'],
+    nav: ['Projets', 'Le journal', 'À propos', 'Devenir partenaire', 'Contact'],
     navigation: 'Navigation du site', menu: 'Menu', kicker: 'Le journal de Lisiaro',
     title: 'Carnets du vivant.', lead: 'Des récits et des repères pour comprendre les projets, les habitats et les gestes de celles et ceux qui y travaillent.',
     themes: 'Thèmes', all: 'Tous les articles', featured: 'À la une', read: 'Lire l’article', archive: 'À lire aussi',
@@ -60,10 +61,7 @@ function JournalFrame({ locale, children, article = false }: PropsWithChildren<{
         <div className="lz-journal-wrap lz-journal-bar">
           <Link className="lz-journal-brand" href="/" aria-label="Lisiaro"><span aria-hidden="true"><LisiaroSupportHeaderBrand /></span></Link>
           <nav className="lz-journal-nav" aria-label={t.navigation}><ul>{links}</ul></nav>
-          <details className="lz-journal-menu">
-            <summary>{t.menu}</summary>
-            <nav aria-label={t.navigation}><ul>{links}</ul></nav>
-          </details>
+          <LisiaroMarketingCompact locale={locale} active="/blog" nested={article} />
         </div>
       </header>
       {children}

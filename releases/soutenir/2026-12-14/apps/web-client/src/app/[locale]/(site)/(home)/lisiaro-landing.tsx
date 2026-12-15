@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { LisiaroBrand, LisiaroSupportHeaderBrand } from '@/components/lisiaro/brand'
 import { Link } from '@/i18n/navigation'
-import { LandingMenu } from './lisiaro-menu'
+import { LisiaroMarketingCompact } from './lisiaro-marketing-compact'
 import './lisiaro-landing.css'
 
 const copy = {
@@ -60,7 +60,7 @@ export function LisiaroLanding({ locale }: { locale: string }) {
           </Link>
           <nav className="lz-landing-nav" aria-label={t.navigation}>{links}</nav>
           <Link className="lz-landing-button lz-landing-app" href="/accueil">{t.app} <span aria-hidden>↗</span></Link>
-          <LandingMenu locale={locale} label={t.menu} navigation={t.navigation}>{links}<Link href="/accueil">{t.app} <span aria-hidden>↗</span></Link></LandingMenu>
+          <LisiaroMarketingCompact locale={locale} />
         </div>
       </header>
       <section className="lz-landing-wrap lz-landing-hero" aria-labelledby="lz-landing-title">

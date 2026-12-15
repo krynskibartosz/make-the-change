@@ -1,3 +1,4 @@
+import { LisiaroMarketingCompact } from '@/app/[locale]/(site)/(home)/lisiaro-marketing-compact'
 import { EditorialFooter, EditorialMast } from '@/app/[locale]/_components/editorial-desktop'
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
@@ -44,7 +45,7 @@ export default async function PartnersPage({ params }: Props) {
       <header className={styles.mast} data-lisiaro-editorial-mobile="">
         <div className={styles.wrap + ' ' + styles.bar}>
           <Link className={styles.brand} href="/" prefetch={false} aria-label={t.home}><LisiaroBrand surface="support" decorative /></Link>
-          <a className={styles.secondary} href="#studio">{t.studio}<span aria-hidden>↓</span></a>
+          <div className="flex items-center gap-2"><a className={styles.secondary} href="#studio">{t.studio}<span aria-hidden>↓</span></a><LisiaroMarketingCompact locale={language} active="/partners" /></div>
         </div>
       </header>
       <main id="main-content">
