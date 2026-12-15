@@ -608,3 +608,10 @@ body[data-mtc-surface="support"] [data-mtc-auth-form-area] > div:has([data-lisia
   [data-lisiaro-login-page] label:not(:first-child) { margin-top: .65rem; }
   [data-lisiaro-auth-divider] { margin-block: .6rem; }
 }
+
+@media (max-width: 22.5rem) {
+  [data-lisiaro-login-page][data-lisiaro-auth-mode="register"] h1 {
+    font-size: clamp(1.875rem, 8.5vw, 2rem);
+    letter-spacing: -.035em;
+  }
+}
