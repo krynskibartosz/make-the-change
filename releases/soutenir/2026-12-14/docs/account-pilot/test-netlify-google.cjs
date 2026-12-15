@@ -103,6 +103,7 @@ async function browser({ hash = authFragment, stored = attempt('started'), sdkUs
   class AuthError extends Error {}
   const view = load('components/lisiaro/netlify-google-flow.tsx', {
     'react/jsx-runtime': { jsx:() => null, jsxs:() => null },
+    './netlify-auth-shell': { NetlifyAuthShell: () => null },
     react: { useRef: () => ({ current:false }), useEffect: fn => { effect=fn } },
     '@/lib/lisiaro/netlify-account-rules': rules, '@/lib/lisiaro/netlify-google-rules': google,
     '@netlify/identity': {

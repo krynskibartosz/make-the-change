@@ -1,6 +1,6 @@
 'use client'
 
-import { LisiaroBrand } from '@/components/lisiaro/brand'
+import { NetlifyAuthShell } from './netlify-auth-shell'
 import { useEffect, useState, type FormEvent } from 'react'
 import { getSettings, login, logout, signup } from '@netlify/identity'
 import googleStyle from './netlify-google-button.module.css'
@@ -43,10 +43,10 @@ const copy = {
   },
 } as const
 
-const loginCopy = {
-  fr: { kicker: 'Ton espace Lisiaro', description: 'Accède à ton profil Lisiaro.', newHere: 'Première visite ?', show: 'Afficher', hide: 'Masquer', pending: 'Connexion…', caption: 'Illustration générée · Geste apicole' },
-  en: { kicker: 'Your Lisiaro space', description: 'Access your Lisiaro profile.', newHere: 'New here?', show: 'Show', hide: 'Hide', pending: 'Signing in…', caption: 'Generated illustration · Beekeeping' },
-  nl: { kicker: 'Jouw Lisiaro-omgeving', description: 'Ga naar je Lisiaro-profiel.', newHere: 'Nieuw hier?', show: 'Tonen', hide: 'Verbergen', pending: 'Bezig met inloggen…', caption: 'Gegenereerde illustratie · Bijenteelt' },
+const designCopy = {
+  fr: { description: 'Accède à ton profil Lisiaro.', newHere: 'Première visite ?', accountHere: 'Déjà un compte ?', registerPending: 'Création…', show: 'Afficher', hide: 'Masquer', pending: 'Connexion…' },
+  en: { description: 'Access your Lisiaro profile.', newHere: 'New here?', accountHere: 'Already have an account?', registerPending: 'Creating account…', show: 'Show', hide: 'Hide', pending: 'Signing in…' },
+  nl: { description: 'Ga naar je Lisiaro-profiel.', newHere: 'Nieuw hier?', accountHere: 'Al een account?', registerPending: 'Account aanmaken…', show: 'Tonen', hide: 'Verbergen', pending: 'Bezig met inloggen…' },
 } as const
 
 type Locale = keyof typeof copy
@@ -56,11 +56,11 @@ function localeCode(locale: string): Locale {
 }
 
 const action = 'min-h-12 rounded-lg bg-primary px-4 font-semibold text-primary-foreground disabled:opacity-70'
-const input = 'min-h-12 w-full rounded-lg border border-border bg-background px-3 text-base'
-const link = 'inline-flex min-h-11 items-center underline underline-offset-4'
 
-export function NetlifyAccountForm({ locale, view, confirmationFailed = false, googleAllowed = false, googleFailed = false }: {
-  locale: string; view: 'login' | 'register'; confirmationFailed?: boolean; googleAllowed?: boolean; googleFailed?: boolean
+
+
+export function NetlifyAccountForm({ locale, view, confirmationFailed = false, googleAllowed = false, googleFailed = false, compact = false }: {
+  locale: string; view: 'login' | 'register'; confirmationFailed?: boolean; googleAllowed?: boolean; googleFailed?: boolean; compact?: boolean
 }) {
   const language = localeCode(locale)
   const t = copy[language]
@@ -163,71 +163,47 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false, g
     {t.google}
   </button>
 
-  if (!registering) {
-    const design = loginCopy[language]
-    return <div data-lisiaro-login-page>
-      <section data-lisiaro-netlify-account="login" aria-labelledby="netlify-login-title">
-        <a data-lisiaro-login-brand href={'/' + language}>
-          <LisiaroBrand surface="support" className="h-9 w-[132px]" />
-        </a>
-        <header>
-          <p data-lisiaro-login-kicker>{design.kicker}</p>
-          <h1 id="netlify-login-title">{t.login}</h1>
-          <p data-lisiaro-login-description>{design.description}</p>
-        </header>
-        {googleControl}
-        <form method="post" onSubmit={submit}>
-          <label htmlFor="netlify-login-email">{t.email}</label>
-          <input id="netlify-login-email" name="email" type="email" autoComplete="username" maxLength={254} required />
-          <label htmlFor="netlify-login-password">{t.password}</label>
-          <div data-lisiaro-login-password>
-            <input id="netlify-login-password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" maxLength={256} required />
-            <button type="button" aria-controls="netlify-login-password" aria-label={(showPassword ? design.hide : design.show) + ': ' + t.password} onClick={() => setShowPassword(!showPassword)}>
-              {showPassword ? design.hide : design.show}
-            </button>
-          </div>
-          <div aria-live="polite" aria-atomic="true">{status && <p data-lisiaro-login-error>{t[status]}</p>}{diagnostic}</div>
-          <button data-lisiaro-login-submit type="submit" disabled={busy}>{busy ? design.pending : t.login}</button>
-        </form>
-        <p data-lisiaro-login-new>{design.newHere} <a href={'/' + language + '/register'}>{t.register}</a></p>
-        <div data-lisiaro-login-other>
-          <a data-lisiaro-login-guest href={'/' + language + '/projects'}>{t.guest}<span aria-hidden="true">→</span></a>
-          <a href={'/' + language + '/privacy'}>{t.privacy}</a>
-        </div>
-      </section>
-      <figure data-lisiaro-login-field>
-        <figcaption>{design.caption}</figcaption>
-      </figure>
-    </div>
-  }
+  const design = designCopy[language]
+  const emailId = registering ? 'netlify-register-email' : 'netlify-login-email'
+  const passwordId = registering ? 'netlify-register-password' : 'netlify-login-password'
+  const groupedLinks = <div data-lisiaro-login-other>
+    <a data-lisiaro-login-guest href={'/' + language + '/projects'}>{t.guest}<span aria-hidden="true">→</span></a>
+    <a href={'/' + language + '/privacy'}>{t.privacy}</a>
+  </div>
+  const statusNotice = <div role="status" aria-atomic="true">
+    {status && <p data-lisiaro-login-error data-lisiaro-auth-feedback={status === 'sent' ? 'info' : 'error'}>{t[status]}</p>}
+  </div>
 
-  return <section data-mtc-auth-card data-lisiaro-netlify-account={view} className="grid gap-4 rounded-2xl border border-border bg-card p-5 text-foreground sm:p-8">
-    <h1 className="text-3xl font-bold">{t[view]}</h1>
-    <p className="text-sm text-muted-foreground">{t.intro}</p>
-    {status && <p role="status" className="rounded-lg border border-border bg-muted/50 p-3 text-sm">{t[status]}</p>}{diagnostic}
-    {registering && googleAvailable && <>
+  return <NetlifyAuthShell locale={language} mode={view} title={t[view]} compact={compact}
+    description={registering ? t.intro : design.description}>
+    {googleAvailable && <div data-lisiaro-auth-providers>
       {googleControl}
-      <p className="text-center text-sm text-muted-foreground">{t.orEmail}</p>
-    </>}
-    <form method="post" onSubmit={submit} className="grid gap-4">
-      <label className="grid gap-1.5 text-sm font-medium">{t.email}
-        <input className={input} name="email" type="email" autoComplete="username" maxLength={254} required />
-      </label>
-      <label className="grid gap-1.5 text-sm font-medium">{t.password}
-        <input className={input} name="password" type="password" autoComplete={registering ? 'new-password' : 'current-password'} maxLength={registering ? 72 : 256} aria-describedby={registering ? 'netlify-password-hint' : undefined} required />
-      </label>
+      <p data-lisiaro-auth-divider>{t.orEmail}</p>
+    </div>}
+    {(status === 'googleUnavailable' || status === 'expired' || status === 'sent') && statusNotice}
+    {diagnostic}
+    <form method="post" onSubmit={submit}>
+      <label htmlFor={emailId}>{t.email}</label>
+      <input id={emailId} name="email" type="email" autoComplete="username" maxLength={254} required />
+      <label htmlFor={passwordId}>{t.password}</label>
+      <div data-lisiaro-login-password>
+        <input id={passwordId} name="password" type={showPassword ? 'text' : 'password'}
+          autoComplete={registering ? 'new-password' : 'current-password'} maxLength={registering ? 72 : 256}
+          aria-describedby={registering ? 'netlify-password-hint' : undefined} required />
+        <button type="button" aria-controls={passwordId} aria-label={(showPassword ? design.hide : design.show) + ': ' + t.password}
+          onClick={() => setShowPassword(!showPassword)}>{showPassword ? design.hide : design.show}</button>
+      </div>
       {registering && <>
-        <label className="grid gap-1.5 text-sm font-medium">{t.repeat}<input className={input} name="repeat" type="password" autoComplete="new-password" maxLength={72} required /></label>
-        <p id="netlify-password-hint" className="text-sm text-muted-foreground">{t.passwordHelp}</p>
+        <p id="netlify-password-hint" data-lisiaro-auth-hint>{t.passwordHelp}</p>
+        <label htmlFor="netlify-register-repeat">{t.repeat}</label>
+        <input id="netlify-register-repeat" name="repeat" type="password" autoComplete="new-password" maxLength={72} required />
       </>}
-      <button className={action} type="submit" disabled={busy}>{t[view]}</button>
+      {status !== 'googleUnavailable' && status !== 'expired' && status !== 'sent' && statusNotice}
+      <button data-lisiaro-login-submit type="submit" disabled={busy}>{busy ? (registering ? design.registerPending : design.pending) : t[view]}</button>
     </form>
-    <nav className="flex flex-wrap gap-x-4 text-sm">
-      <a className={link} href={'/' + language + '/' + other}>{t[other]}</a>
-      <a className={link} href={'/' + language + '/projects'}>{t.guest}</a>
-      <a className={link} href={'/' + language + '/privacy'}>{t.privacy}</a>
-    </nav>
-  </section>
+    <p data-lisiaro-login-new>{registering ? design.accountHere : design.newHere}{' '}<a href={'/' + language + '/' + other}>{t[other]}</a></p>
+    {groupedLinks}
+  </NetlifyAuthShell>
 }
 
 export function NetlifySignOut({ locale }: { locale: string }) {
