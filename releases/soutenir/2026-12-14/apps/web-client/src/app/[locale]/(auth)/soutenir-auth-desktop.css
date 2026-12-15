@@ -534,9 +534,10 @@ body[data-mtc-surface="support"] [data-mtc-auth-form-area] > div:has([data-lisia
     padding: 1rem;
     border-radius: .6rem;
     color: #fffdf5;
-    background: linear-gradient(transparent 35%, #15231bee), #273c32 url('/images/projects/antsirabe-ruchers-1.jpg') 56% 43% / cover no-repeat;
+    background: #273c32 url('/images/connexion/lisiaro-connexion-geste-apicole-tablette-580.avif') center / cover no-repeat;
+    background-image: image-set(url('/images/connexion/lisiaro-connexion-geste-apicole-tablette-580.avif') 1x, url('/images/connexion/lisiaro-connexion-geste-apicole-tablette-820.avif') 2x);
   }
-  [data-lisiaro-login-field] figcaption { font-size: .78rem; font-weight: 700; }
+  [data-lisiaro-login-field] figcaption { justify-self: start; max-width: 100%; padding: .3rem .55rem; border-radius: .25rem; background-color: #15231b; color: #fffdf5; font-size: .78rem; font-weight: 700; }
 }
 @media (min-width: 61.3125rem) {
   [data-lisiaro-login-page] {
@@ -554,6 +555,12 @@ body[data-mtc-surface="support"] [data-mtc-auth-form-area] > div:has([data-lisia
     width: 100%;
     margin: 1.5rem 0;
     padding: clamp(1rem, 3vw, 2rem);
-    background-position: 55% center;
+  }
+}
+
+@media (min-width: 61.3125rem) and (min-height: 30rem) {
+  [data-lisiaro-login-field] {
+    background-image: url('/images/connexion/lisiaro-connexion-geste-apicole-portrait-720.avif');
+    background-image: image-set(url('/images/connexion/lisiaro-connexion-geste-apicole-portrait-720.avif') 1x, url('/images/connexion/lisiaro-connexion-geste-apicole-portrait-1046.avif') 2x);
   }
 }

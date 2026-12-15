@@ -39,9 +39,9 @@ const copy = {
 } as const
 
 const loginCopy = {
-  fr: { kicker: 'Ton espace Lisiaro', description: 'Accède à ton profil Lisiaro.', newHere: 'Première visite ?', show: 'Afficher', hide: 'Masquer', pending: 'Connexion…', caption: 'Ruchers d’Antsirabe · Madagascar' },
-  en: { kicker: 'Your Lisiaro space', description: 'Access your Lisiaro profile.', newHere: 'New here?', show: 'Show', hide: 'Hide', pending: 'Signing in…', caption: 'Antsirabe apiaries · Madagascar' },
-  nl: { kicker: 'Jouw Lisiaro-omgeving', description: 'Ga naar je Lisiaro-profiel.', newHere: 'Nieuw hier?', show: 'Tonen', hide: 'Verbergen', pending: 'Bezig met inloggen…', caption: 'Bijenstanden van Antsirabe · Madagaskar' },
+  fr: { kicker: 'Ton espace Lisiaro', description: 'Accède à ton profil Lisiaro.', newHere: 'Première visite ?', show: 'Afficher', hide: 'Masquer', pending: 'Connexion…', caption: 'Illustration générée · Geste apicole' },
+  en: { kicker: 'Your Lisiaro space', description: 'Access your Lisiaro profile.', newHere: 'New here?', show: 'Show', hide: 'Hide', pending: 'Signing in…', caption: 'Generated illustration · Beekeeping' },
+  nl: { kicker: 'Jouw Lisiaro-omgeving', description: 'Ga naar je Lisiaro-profiel.', newHere: 'Nieuw hier?', show: 'Tonen', hide: 'Verbergen', pending: 'Bezig met inloggen…', caption: 'Gegenereerde illustratie · Bijenteelt' },
 } as const
 
 type Locale = keyof typeof copy
