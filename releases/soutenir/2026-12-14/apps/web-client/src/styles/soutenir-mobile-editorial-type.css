@@ -13,7 +13,13 @@
     [data-partner-carnet] h1,
     [data-mtc-wide-project-detail] [data-mtc-wide-project-intro] h1,
     [data-lz-published-project-fiche] article h1,
-    [data-lz-species-fiche] [data-mtc-species-hero] h1
+    [data-lz-species-fiche] [data-mtc-species-hero] h1,
+    [data-mtc-producers-index] header h1,
+    [data-lz-published-directory] > h1,
+    [data-mtc-project-intro] > h1,
+    [data-lisiaro-benefit-intro] > h1,
+    [data-mtc-wide-biodex-header] h1,
+    [id="about-title"]
   ) {
     font: 400 var(--lz-fiche-title)/1.08 var(--lz-fiche-display);
     letter-spacing: -.025em;
@@ -21,6 +27,12 @@
     max-inline-size: 100%;
     overflow-wrap: anywhere;
     text-wrap: balance;
+  }
+
+  /* Contact est un écran d’aide : garder le sans, sans couper le titre agrandi. */
+  html[data-lisiaro="support"] body[data-mtc-surface="support"]
+    [data-mtc-wide-info="contact"] h1 {
+    overflow-wrap: anywhere;
   }
 
   html[data-lisiaro="support"] body[data-mtc-surface="support"] :is(
