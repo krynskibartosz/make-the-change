@@ -320,3 +320,69 @@ body[data-mtc-surface="support"] [data-mtc-auth-glow] { display: none; }
     padding-top: 3.25rem;
   }
 }
+
+/* Only the public trial uses the field-note introduction. */
+[data-mtc-surface="support"] [data-lisiaro-trial-entry] {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--lz-text, hsl(var(--foreground)));
+}
+[data-mtc-surface="support"] .mtc-trial-dialog:has([data-lisiaro-trial-entry]) > [data-modal-scroll-root] {
+  background: var(--lz-canvas, hsl(var(--background)));
+}
+[data-lisiaro-trial-entry] [data-trial-visual] {
+  height: clamp(5rem, 19svh, 8rem);
+  margin-bottom: 1.15rem;
+  border: 1px solid var(--lz-line, hsl(var(--border)));
+  border-radius: .7rem;
+  background: linear-gradient(90deg, #17322444, transparent),
+    url('/images/projects/antsirabe-ruchers-1.jpg') center 53% / cover, var(--lz-surface, hsl(var(--card)));
+}
+[data-lisiaro-trial-entry] [data-trial-eyebrow] {
+  margin: 0 0 .45rem;
+  color: var(--lz-muted, hsl(var(--muted-foreground)));
+  font-size: .73rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+[data-lisiaro-trial-entry] h1 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(2.15rem, 8vw, 3.25rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+[data-lisiaro-trial-entry] [data-trial-intro] {
+  margin: .8rem 0 0;
+  max-width: 39ch;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+[data-lisiaro-trial-entry] [data-trial-start] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 3.25rem;
+  padding: .65rem .85rem;
+  border-radius: .55rem;
+  background: var(--lz-action, hsl(var(--primary)));
+  color: var(--lz-on-action, hsl(var(--primary-foreground)));
+  font-weight: 750;
+  cursor: pointer;
+}
+[data-lisiaro-trial-entry] [data-trial-start] > svg { flex: none; }
+[data-lisiaro-trial-entry] [data-trial-start]:disabled { cursor: progress; opacity: .8; }
+[data-lisiaro-trial-entry] [data-trial-start]:focus-visible {
+  outline: 2px solid var(--lz-focus, hsl(var(--ring)));
+  outline-offset: 3px;
+}
+[data-lisiaro-trial-entry] [data-trial-note] {
+  margin: .25rem 0 0;
+  color: var(--lz-muted, hsl(var(--muted-foreground)));
+  font-size: .83rem;
+  line-height: 1.5;
+}
+@media (min-width: 64rem) {
+  [data-mtc-auth-layout] [data-lisiaro-trial-entry] [data-trial-visual] { display: none; }
+}
