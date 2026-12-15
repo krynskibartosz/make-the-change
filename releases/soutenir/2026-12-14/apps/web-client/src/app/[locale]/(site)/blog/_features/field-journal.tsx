@@ -184,7 +184,7 @@ export function FieldJournalArticle({ locale, post, readingTime, relatedProject,
             {post.publishedAt && <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>}
           </div>
         </header>
-        {example && <p className="lz-journal-evidence" data-lisiaro-editorial-only="">{t.editorialNote}</p>}
+        {example && <p className="lz-journal-evidence">{t.editorialNote}</p>}
         {post.coverImage && <JournalImage image={post.coverImage} kind="article" />}
         <div className="lz-journal-article-body">
           <RenderTipTapContent content={post.content} className="lz-journal-prose" />

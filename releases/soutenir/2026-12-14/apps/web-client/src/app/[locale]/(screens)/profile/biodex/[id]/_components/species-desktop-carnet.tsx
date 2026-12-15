@@ -19,7 +19,7 @@ import { sanitizeImageUrl } from '@/lib/image-url'
 type Chapter = { id: string; label: string }
 function FieldNav({ chapters, label, name, portrait }: { chapters: readonly Chapter[]; label:string; name:string; portrait:string | null }) {
   const ref = useRef<HTMLElement>(null)
-  const [active, setActive] = useState(chapters[0]?.id)
+  const [active, setActive] = useState<string>()
   const [showIdentity, setShowIdentity] = useState(false)
   useEffect(() => {
     const scroll = ref.current?.closest<HTMLElement>('[data-modal-scroll-root]')
@@ -33,7 +33,7 @@ function FieldNav({ chapters, label, name, portrait }: { chapters: readonly Chap
     let frame = 0
     const refresh = () => {
       frame = 0
-      if (!desktop.matches) { setShowIdentity(false); return }
+      if (!desktop.matches) { setShowIdentity(false); setActive(undefined); return }
       const top = scroll.getBoundingClientRect().top
       setShowIdentity(Boolean(hero && hero.getBoundingClientRect().bottom <= top + 1))
       const line = top + 125
