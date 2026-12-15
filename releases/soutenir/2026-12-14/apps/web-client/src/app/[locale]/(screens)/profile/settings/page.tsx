@@ -1,3 +1,5 @@
+import { getCurrentMember } from '@/lib/lisiaro/member-session'
+import { redirect } from 'next/navigation'
 import { getLocale } from 'next-intl/server'
 import { ArrowLeft, Bell, ChevronRight, MapPin, ReceiptText, Shield, UserRound, Wallet, X } from 'lucide-react'
 import { logout } from '@/app/[locale]/(auth)/actions'
@@ -33,6 +35,7 @@ async function getAccount(): Promise<Account | null> {
 }
 
 export default async function SettingsPage() {
+  if (await getCurrentMember()) redirect('/' + await getLocale() + '/member/profile')
   const [account, locale] = await Promise.all([getAccount(), getLocale()])
   const activity = locale === 'en'
     ? { title:'Activity', history:'Activity history', wallet:'Credits wallet', trial:'Trial activity only. No payments or real credit balance.' }
