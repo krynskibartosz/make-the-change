@@ -11,6 +11,7 @@ import type { SupportRewardTier } from '@/types/project'
 import { useStripeSandboxCheckout } from '@/lib/lisiaro/stripe-sandbox-client'
 import { verifySupportWindow } from '@/app/[locale]/(screens)/projects/_actions/verify-support-window'
 import styles from './compact-support-demo.module.css'
+import { FixedStripeTestOption } from './fixed-stripe-test-option'
 import { parseProducerSupportAmount } from '../_utils/producer-support-amount'
 import { producerSupportTierCopy } from '../_utils/producer-support-copy'
 
@@ -80,12 +81,13 @@ function RewardVisual({ tier, slug }: { tier: SupportRewardTier; slug: string })
   </span>
 }
 
-export function CompactSupportDemo({ project, initialTierId, initialAmount, onClose, headingRef }: {
+export function CompactSupportDemo({ project, initialTierId, initialAmount, onClose, headingRef, fixedStripeTestHref }: {
   project: { slug: string; name: string; type: Parameters<typeof support.getSupportRules>[0]; coverImage?: string | null; supportRewardTiers?: SupportRewardTier[] | null }
   initialTierId?: string
   initialAmount?: number
   onClose: () => void
   headingRef?: RefObject<HTMLHeadingElement | null>
+  fixedStripeTestHref?: string
 }) {
   const language = useLocale()
   const stripe = useStripeSandboxCheckout()
@@ -219,6 +221,7 @@ export function CompactSupportDemo({ project, initialTierId, initialAmount, onCl
             </div>
           </div>
         </div>
+        {!stripe.enabled && <FixedStripeTestOption href={fixedStripeTestHref} locale={language} />}
         <button className={styles.secondary + " " + styles.edit} type="button" onClick={goChoose} disabled={submitting}>{t.back}</button>
       </>}
       {complete && <div className={styles.result}>{project.coverImage&&<img src={project.coverImage} width={116} height={116} alt=""/>}<p>{experience && keep ? t.noReservation + ' ' : ''}{t.noAfter}</p></div>}

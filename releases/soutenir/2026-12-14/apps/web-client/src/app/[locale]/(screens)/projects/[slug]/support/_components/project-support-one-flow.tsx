@@ -38,6 +38,7 @@ import { formatAmountPlain, formatAmountNumber } from '@/lib/formatters'
 import type { ProjectImpact, ProjectSpecies, SupportRewardTier } from '@/app/[locale]/(screens)/projects/_types/project'
 import { sanitizeImageUrl } from '@/lib/image-url'
 import { makeProjectGlowRgba } from '@/app/[locale]/(screens)/projects/[slug]/_utils/project-glow'
+import { FixedStripeTestOption } from '../../_components/fixed-stripe-test-option'
 import { PaymentBreakdown } from '@/app/[locale]/(screens)/projects/[slug]/_components/shared/payment-breakdown'
 import { claimGuestSupport } from '@/app/[locale]/(screens)/projects/_actions/claim'
 import {
@@ -114,6 +115,7 @@ type ProjectSupportOneFlowProps = {
     supportRewardTiers?: SupportRewardTier[] | null
   }
   presentation?: 'modal' | 'page'
+  fixedStripeTestHref?: string
   isAuthenticated: boolean
   initialAmount?: number
   initialTierId?: string | null
@@ -617,6 +619,7 @@ function isKeyRole(role: string | undefined | null): boolean {
 export function ProjectSupportOneFlow({
   project,
   presentation = 'page',
+  fixedStripeTestHref,
   isAuthenticated,
   initialAmount,
   initialTierId = null,
@@ -1307,6 +1310,7 @@ export function ProjectSupportOneFlow({
               {isMockDataSource ? (
                 <div data-mtc-checkout-confirm>
                   {!stripeEnabled && <DemoCheckoutNotice confirmation />}
+                  {step === 'payment' && !stripeEnabled && <FixedStripeTestOption href={fixedStripeTestHref} locale={locale} />}
                   <div className="mtc-checkout-inline-action">
                     {paymentAction}
                     <button type="button" disabled={stripeEnabled && stripe.pending} onClick={() => setStep('impact')}>Modifier le montant</button>

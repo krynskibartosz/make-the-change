@@ -26,11 +26,12 @@ type CheckoutProject = Omit<SupportProps['project'], 'type'> & {
 }
 type Selection = { kind: 'support'; tier?: string; amount?: number } | { kind: 'contribute'; option?: string }
 
-export function ProjectCheckoutOverlay({ enabled, checkout, species, showReefFieldNote, children }: {
+export function ProjectCheckoutOverlay({ enabled, checkout, species, showReefFieldNote, fixedStripeTestHref, children }: {
   enabled: boolean
   checkout: CheckoutProject
   species: NonNullable<SupportProps['species']>
   showReefFieldNote: boolean
+  fixedStripeTestHref?: string
   children: ReactNode
 }) {
   const locale = useLocale()
@@ -191,7 +192,7 @@ export function ProjectCheckoutOverlay({ enabled, checkout, species, showReefFie
         >
           {selection.kind === 'support' && isSupportType(type) && (
             isMockDataSource
-              ? <CompactDemo project={{ ...common, type, supportRewardTiers }} initialAmount={selection.amount} initialTierId={selection.tier} onClose={close} headingRef={producerHeading} />
+              ? <CompactDemo project={{ ...common, type, supportRewardTiers }} initialAmount={selection.amount} initialTierId={selection.tier} onClose={close} headingRef={producerHeading} fixedStripeTestHref={fixedStripeTestHref} />
               : <SupportFlow project={{ ...common, type, supportRewardTiers }} presentation="modal" isAuthenticated={false}
                 initialAmount={selection.amount} initialTierId={selection.tier} species={species} discoveredSpeciesId={species[0]?.id ?? null} />
           )}
