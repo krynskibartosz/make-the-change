@@ -8,7 +8,7 @@ const copy = {
   fr: {
     login: 'Se connecter', register: 'Créer un compte', email: 'Adresse e-mail', password: 'Mot de passe',
     passwordHelp: 'Au moins 15 caractères.', repeat: 'Confirmer le mot de passe', logout: 'Se déconnecter',
-    guest: 'Continuer sans compte', unavailable: 'Cette action est indisponible pour le moment. Réessaie plus tard.',
+    privacy: 'Données et confidentialité', guest: 'Continuer sans compte', unavailable: 'Cette action est indisponible pour le moment. Réessaie plus tard.',
     invalid: 'Connexion impossible. Vérifie ton adresse, ton mot de passe et la confirmation de ton compte.',
     mismatch: 'Utilise deux mots de passe identiques d’au moins 15 caractères.',
     sent: 'Si cette adresse peut être utilisée, un lien de confirmation va t’être envoyé. Vérifie aussi les indésirables.',
@@ -18,7 +18,7 @@ const copy = {
   en: {
     login: 'Sign in', register: 'Create an account', email: 'Email address', password: 'Password',
     passwordHelp: 'At least 15 characters.', repeat: 'Repeat your password', logout: 'Sign out',
-    guest: 'Continue without an account', unavailable: 'This action is unavailable right now. Try again later.',
+    privacy: 'Data and privacy', guest: 'Continue without an account', unavailable: 'This action is unavailable right now. Try again later.',
     invalid: 'Unable to sign in. Check your email, password and account confirmation.',
     mismatch: 'Enter two matching passwords of at least 15 characters.',
     sent: 'If this address can be used, a confirmation link will be sent. Check your spam folder too.',
@@ -28,7 +28,7 @@ const copy = {
   nl: {
     login: 'Inloggen', register: 'Account aanmaken', email: 'E-mailadres', password: 'Wachtwoord',
     passwordHelp: 'Minstens 15 tekens.', repeat: 'Herhaal je wachtwoord', logout: 'Uitloggen',
-    guest: 'Zonder account doorgaan', unavailable: 'Deze actie is nu niet beschikbaar. Probeer het later opnieuw.',
+    privacy: 'Gegevens en privacy', guest: 'Zonder account doorgaan', unavailable: 'Deze actie is nu niet beschikbaar. Probeer het later opnieuw.',
     invalid: 'Inloggen lukt niet. Controleer je e-mailadres, wachtwoord en accountbevestiging.',
     mismatch: 'Voer twee gelijke wachtwoorden van minstens 15 tekens in.',
     sent: 'Als dit adres bruikbaar is, ontvang je een bevestigingslink. Controleer ook je spammap.',
@@ -127,6 +127,7 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false }:
     <nav className="flex flex-wrap gap-x-4 text-sm">
       <a className={link} href={'/' + language + '/' + other}>{t[other]}</a>
       <a className={link} href={'/' + language + '/projects'}>{t.guest}</a>
+      <a className={link} href={'/' + language + '/privacy'}>{t.privacy}</a>
     </nav>
   </section>
 }

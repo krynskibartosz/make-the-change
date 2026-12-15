@@ -11,7 +11,7 @@ const fr = {
   dataTitle: 'Vos données dans Lisiaro',
   account: {
     title: 'Compte et connexion',
-    text: 'Vous pouvez consulter les pages publiques sans vous connecter. L’adresse e-mail de votre compte sert à la connexion et à la récupération de l’accès.',
+    text: 'Vous pouvez consulter les pages publiques sans vous connecter. L’adresse e-mail de votre compte sert à confirmer votre inscription et à vous connecter.',
   },
   browser: {
     title: 'Sessions et préférences',
@@ -37,7 +37,7 @@ const en: typeof fr = {
   dataTitle: 'Your data in Lisiaro',
   account: {
     title: 'Accounts and sign-in',
-    text: 'You can browse public pages without signing in. Your account email is used to sign in and recover access.',
+    text: 'You can browse public pages without signing in. Your account email is used to confirm your registration and sign in.',
   },
   browser: {
     title: 'Sessions and preferences',
@@ -63,7 +63,7 @@ const nl: typeof fr = {
   dataTitle: 'Uw gegevens in Lisiaro',
   account: {
     title: 'Account en aanmelden',
-    text: 'U kunt openbare pagina’s bekijken zonder u aan te melden. Het e-mailadres van uw account wordt gebruikt om u aan te melden of weer toegang te krijgen.',
+    text: 'U kunt openbare pagina’s bekijken zonder u aan te melden. Het e-mailadres van uw account wordt gebruikt om uw registratie te bevestigen en u aan te melden.',
   },
   browser: {
     title: 'Sessies en voorkeuren',
