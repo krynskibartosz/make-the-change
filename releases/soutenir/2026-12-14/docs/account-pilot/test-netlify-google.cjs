@@ -90,9 +90,14 @@ test('disabling Google never blocks ordinary confirmed email sessions', async ()
   assert.equal(await server({ current:{ ...member, email:'fixture@example.test' } }).getNetlifyMember(),null)
 })
 
-async function browser({ hash = authFragment, stored = attempt('started'), sdkUser = null, result = { type:'oauth', user:member }, cfg=settings }={}) {
+async function browser({ hash = authFragment, stored = attempt('started'), sdkUser = null, result = { type:'oauth', user:member }, cfg=settings, callbackThrows=false, settingsThrow=false, userThrows=false, oauthThrows=false }={}) {
   const effects = []
-  let current = stored
+  const values = new Map(stored === null ? [] : [[google.googleAttemptKey,stored]])
+  const storage = {
+    getItem: key => values.get(key) ?? null,
+    setItem: (key,value) => values.set(key,value),
+    removeItem: key => values.delete(key),
+  }
   let effect
   const fragments = []
   class AuthError extends Error {}
@@ -101,9 +106,9 @@ async function browser({ hash = authFragment, stored = attempt('started'), sdkUs
     react: { useRef: () => ({ current:false }), useEffect: fn => { effect=fn } },
     '@/lib/lisiaro/netlify-account-rules': rules, '@/lib/lisiaro/netlify-google-rules': google,
     '@netlify/identity': {
-      AuthError, getSettings:async () => cfg, getUser:async () => sdkUser,
-      oauthLogin:provider => { effects.push(provider); throw new AuthError('Redirecting to OAuth provider') },
-      handleAuthCallback:async () => { effects.push('handle'); return result },
+      AuthError, getSettings:async () => { if (settingsThrow) throw Error('synthetic fixture'); return cfg }, getUser:async () => { if (userThrows) throw Error('synthetic fixture'); return sdkUser },
+      oauthLogin:provider => { effects.push(provider); throw new AuthError(oauthThrows ? 'Synthetic redirect failed' : 'Redirecting to OAuth provider') },
+      handleAuthCallback:async () => { effects.push('handle'); if (callbackThrows) throw Error('sensitive fixture not persisted'); return result },
       logout:async () => effects.push('logout'),
     },
   }, env, {
@@ -111,20 +116,22 @@ async function browser({ hash = authFragment, stored = attempt('started'), sdkUs
       location:{ host:rules.identityHost, hash, pathname:'/nl/member/google', search:'?attempt='+nonce, replace: path => effects.push(path) },
       history:{ state:null, replaceState:(_state,_title,href) => fragments.push(href.includes('#')) },
     },
-    sessionStorage:{ getItem:() => current, setItem:(_, item) => { current=item }, removeItem:() => { current=null } },
+    sessionStorage:storage,
   })
   view.NetlifyGoogleFlow({ locale:'nl', nonce })
   effect()
   await new Promise(resolve => setImmediate(resolve))
-  return { effects, current, fragments }
+  return { effects, current:storage.getItem(google.googleAttemptKey), fragments,
+    diagnostic:storage.getItem(google.googleDiagnosticKey), readDiagnostic:() => google.takeGoogleDiagnostic(storage,Date.now()) }
 }
 
 test('flow switches phase before launching SDK, then consumes the attempt once and opens profile', async () => {
   const start = await browser({ hash:'', stored:attempt('ready') })
   assert.deepEqual(start.effects,['google'])
   assert.equal(JSON.parse(start.current).phase,'started')
-  assert.deepEqual(await browser({stored:start.current}), {
-    effects:['handle','/nl/member/netlify-account'], current:null, fragments:[false,true,false],
+  const {effects, current, fragments, diagnostic} = await browser({stored:start.current})
+  assert.deepEqual({effects,current,fragments,diagnostic}, {
+    effects:['handle','/nl/member/netlify-account'], current:null, fragments:[false,true,false], diagnostic:null,
   })
 })
 
@@ -134,4 +141,41 @@ test('no SDK exchange without an in-tab start or when a local session already ex
   }
   assert.deepEqual((await browser({ result:{ type:'oauth', user:{...member, provider:'email'} } })).effects,
     ['handle','logout','/nl/login?google=unavailable'])
+})
+
+test('saves only a coarse two-minute diagnostic for a matching local attempt and consumes it once', async () => {
+  const options = [
+    [{hash:'#error=access_denied'}, 'G1'],
+    [{settingsThrow:true}, 'G2'],
+    [{userThrows:true}, 'G3'],
+    [{hash:'',stored:attempt('ready'),oauthThrows:true}, 'G4'],
+    [{callbackThrows:true}, 'G5'],
+    [{result:{type:'confirmation',user:null}}, 'G6'],
+    [{result:{type:'oauth',user:{...member,provider:'email'}}}, 'G7'],
+    [{result:{type:'oauth',user:{...member,confirmedAt:undefined}}}, 'G8'],
+    [{result:{type:'oauth',user:{...member,email:'fixture@example.test'}}}, 'G9'],
+  ]
+  for (const [input, expected] of options) {
+    const result = await browser(input)
+    assert.equal(result.effects.at(-1),'/nl/login?google=unavailable')
+    const diagnostic = JSON.parse(result.diagnostic)
+    assert.deepEqual(diagnostic, [expected,diagnostic[1]])
+    assert.ok(Number.isSafeInteger(diagnostic[1]))
+    assert.equal(result.readDiagnostic(),expected)
+    assert.equal(result.readDiagnostic(),null)
+  }
+  for (const stored of [null, attempt('started', 1), JSON.stringify({...JSON.parse(attempt('started')),nonce:'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'})]) {
+    const result = await browser({stored})
+    assert.equal(result.diagnostic,null)
+  }
+})
+
+test('discarded diagnostic records never display unknown code, surplus data, future timestamps or expired records', () => {
+  const now = 1_000_000
+  for (const raw of ['["G0",1000000]', '["G1",1000000,"surplus"]', '["G1",1000001]', '["G1",880000]', '{"error":"raw"}']) {
+    let stored = raw
+    const storage = {getItem: () => stored, removeItem: () => {stored = null}}
+    assert.equal(google.takeGoogleDiagnostic(storage,now),null)
+    assert.equal(stored,null)
+  }
 })

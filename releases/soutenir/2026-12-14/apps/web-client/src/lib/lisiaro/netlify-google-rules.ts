@@ -1,4 +1,36 @@
 export const googleAttemptKey = 'lisiaro:google-sign-in'
+export const googleDiagnosticKey = 'lisiaro:google-diagnostic'
+const diagnosticLifetimeMs = 2 * 60 * 1000
+const googleDiagnosticCodes = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9'] as const
+export type GoogleDiagnosticCode = (typeof googleDiagnosticCodes)[number]
+type DiagnosticStore = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
+
+export function clearGoogleDiagnostic(storage: DiagnosticStore) {
+  try { storage.removeItem(googleDiagnosticKey) } catch { /* no diagnostics without storage */ }
+}
+
+// A validated local attempt is enforced by the caller. Never persist the nonce with this code.
+export function rememberGoogleDiagnostic(storage: DiagnosticStore, code: GoogleDiagnosticCode, now: number) {
+  if (!googleDiagnosticCodes.includes(code)) return
+  try { storage.setItem(googleDiagnosticKey, JSON.stringify([code, now])) } catch { /* do not interrupt auth */ }
+}
+
+export function takeGoogleDiagnostic(storage: DiagnosticStore, now: number): GoogleDiagnosticCode | null {
+  try {
+    const raw = storage.getItem(googleDiagnosticKey)
+    storage.removeItem(googleDiagnosticKey)
+    if (!raw || raw.length > 64) return null
+    const value = JSON.parse(raw)
+    if (!Array.isArray(value) || value.length !== 2) return null
+    const [code, issuedAt] = value
+    if (!googleDiagnosticCodes.includes(code) || !Number.isSafeInteger(issuedAt) ||
+        now < issuedAt || now - issuedAt >= diagnosticLifetimeMs) return null
+    return code
+  } catch {
+    return null
+  }
+}
+
 const timeLimitMs = 5 * 60 * 1000
 const noncePattern = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/
 
@@ -23,10 +55,19 @@ export function googleAttemptMatches(
   }
 }
 
-export function isGoogleIdentity(user: { provider?: string; confirmedAt?: string; email?: string } | null) {
+type GoogleUser = { provider?: string; confirmedAt?: string; email?: string }
+
+export function googleIdentityDiagnostic(user: GoogleUser | null): 'G6' | 'G7' | 'G8' | 'G9' | null {
+  if (!user) return 'G6'
+  if (user.provider !== 'google') return 'G7'
+  if (!user.confirmedAt) return 'G8'
   // For this rollout only Gmail addresses, for which Google is authoritative.
-  return Boolean(user?.provider === 'google' && user?.confirmedAt && user.email &&
-    /^[^\s@]+@(?:gmail|googlemail)\.com$/i.test(user.email))
+  if (!user.email || !/^[^\s@]+@(?:gmail|googlemail)\.com$/i.test(user.email)) return 'G9'
+  return null
+}
+
+export function isGoogleIdentity(user: GoogleUser | null) {
+  return googleIdentityDiagnostic(user) === null
 }
 
 export function onlyOAuthFragment(hash: string) {
