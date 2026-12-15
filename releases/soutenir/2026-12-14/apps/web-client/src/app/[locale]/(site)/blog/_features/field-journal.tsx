@@ -21,6 +21,7 @@ const localized = {
     results: 'Articles par thème', noMatch: 'Aucun article dans ce thème', noMatchLead: 'Choisissez un autre thème pour poursuivre la lecture.',
     empty: 'Les carnets s’écrivent', emptyLead: 'Les articles apparaîtront ici une fois publiés.',
     back: 'Revenir au journal', share: 'Partager cet article', projects: 'Découvrir les projets',
+    exampleLabel: 'Récit d’exemple',
     editorialNote: 'Récit d’exemple : il ne constitue pas un compte rendu de terrain ni une mesure d’impact de Lisiaro.',
     exploreTopic: 'Revenir aux articles sur le thème', about: 'À propos de Lisiaro', privacy: 'Confidentialité', footer: 'Liens du journal',
   },
@@ -32,6 +33,7 @@ const localized = {
     results: 'Articles by topic', noMatch: 'No articles in this topic', noMatchLead: 'Choose another topic to keep reading.',
     empty: 'Notes in the making', emptyLead: 'Articles will appear here when published.',
     back: 'Back to the journal', share: 'Share this article', projects: 'Explore projects',
+    exampleLabel: 'Example story',
     editorialNote: 'An example story, not a field report or a measurement of Lisiaro’s impact.',
     exploreTopic: 'Back to articles about', about: 'About Lisiaro', privacy: 'Privacy', footer: 'Journal links',
   },
@@ -43,6 +45,7 @@ const localized = {
     results: 'Artikelen per thema', noMatch: 'Geen artikelen in dit thema', noMatchLead: 'Kies een ander thema om verder te lezen.',
     empty: 'Veldnotities in de maak', emptyLead: 'Hier verschijnen artikelen zodra ze gepubliceerd zijn.',
     back: 'Terug naar het dagboek', share: 'Deel dit artikel', projects: 'Ontdek de projecten',
+    exampleLabel: 'Voorbeeldverhaal',
     editorialNote: 'Een voorbeeldverhaal, geen veldverslag of meting van de impact van Lisiaro.',
     exploreTopic: 'Terug naar artikelen over', about: 'Over Lisiaro', privacy: 'Privacy', footer: 'Dagboeklinks',
   },
@@ -92,8 +95,8 @@ function JournalImage({ image, kind }: { image: string | null; kind: 'featured' 
   )
 }
 
-export function FieldJournalIndex({ locale, categories, active, featured, articles }: {
-  locale: string; categories: string[]; active: string; featured?: BlogPost; articles: BlogPost[]
+export function FieldJournalIndex({ locale, categories, active, featured, articles, example = false }: {
+  locale: string; categories: string[]; active: string; featured?: BlogPost; articles: BlogPost[]; example?: boolean
 }) {
   const t = labels(locale)
   const all = active === 'all'
@@ -122,6 +125,7 @@ export function FieldJournalIndex({ locale, categories, active, featured, articl
               <JournalImage image={featured.coverImage} kind="featured" />
               <div className="lz-journal-hero-copy">
                 <p className="lz-journal-kicker">{t.featured}{featured.tags[0] && ` · ${featured.tags[0]}`}</p>
+                {example && <span className="lz-journal-example">{t.exampleLabel}</span>}
                 <h2>{featured.title}</h2>
                 {featured.excerpt && <p className="lz-journal-excerpt">{featured.excerpt}</p>}
                 {featured.publishedAt && <time className="lz-journal-feature-date" dateTime={featured.publishedAt} data-lisiaro-editorial-only="">{formatDate(featured.publishedAt, locale)}</time>}
@@ -142,6 +146,7 @@ export function FieldJournalIndex({ locale, categories, active, featured, articl
                     <JournalImage image={post.coverImage} kind="card" />
                     <div className="lz-journal-card-copy">
                       <div className="lz-journal-kicker">{(activeCategory ?? post.tags[0]) && <span>{activeCategory ?? post.tags[0]}</span>}{post.publishedAt && <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>}</div>
+                      {example && <span className="lz-journal-example">{t.exampleLabel}</span>}
                       <h3>{post.title}</h3>
                       <ArrowUpRight size={19} aria-hidden="true" />
                     </div>

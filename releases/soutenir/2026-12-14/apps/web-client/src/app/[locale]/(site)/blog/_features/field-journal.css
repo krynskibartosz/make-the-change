@@ -131,3 +131,6 @@
 }
 
 @media (max-width: 63.999rem) { .lz-journal-nav { display:none; } }
+
+/* Identify a simulated story before opening it, on every screen. */
+.lz-journal-example { grid-column:1/-1; justify-self:start; width:fit-content; padding:.15rem .5rem; border:1px solid var(--line); border-radius:4px; background:var(--layer); color:var(--ink); font-size:.75rem; font-weight:650; }

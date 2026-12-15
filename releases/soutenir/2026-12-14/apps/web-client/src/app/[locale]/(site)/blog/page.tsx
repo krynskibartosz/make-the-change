@@ -1,4 +1,5 @@
 import { FieldJournalIndex } from './_features/field-journal'
+import { isMockDataSource } from '@/lib/mock/data-source'
 import { photoSrcSet } from '@/lib/media/photo-srcset'
 import type { Locale } from '@make-the-change/core/i18n'
 import { defaultLocale, isLocale } from '@make-the-change/core/i18n'
@@ -49,7 +50,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   const featuredPost = filteredPosts.find((post) => post.featured) || filteredPosts[0]
   const otherPosts = filteredPosts.filter((post) => post.id !== featuredPost?.id)
 
-  if (editorial) return <FieldJournalIndex locale={locale} categories={categories} active={normalizedCategory} featured={featuredPost} articles={otherPosts} />
+  if (editorial) return <FieldJournalIndex locale={locale} categories={categories} active={normalizedCategory} featured={featuredPost} articles={otherPosts} example={isMockDataSource} />
 
   return (
     <BlogShell title="Blog">
