@@ -1,12 +1,12 @@
 import 'server-only'
 import { cache } from 'react'
-import { cookies } from 'next/headers'
-import { memberConfig } from './member-config'
+import { cookies, headers } from 'next/headers'
+import { memberConfigForHost } from './member-config'
 import { createMemberClient, memberCookieOptions } from './member-client'
 import { confirmedMember, isMemberCookie, RECOVERY_COOKIE } from './member-rules'
 
 export async function getMemberClient(writable = false) {
-  const config = memberConfig()
+  const config = memberConfigForHost((await headers()).get('host'))
   if (!config) return null
   const jar = await cookies()
   return createMemberClient(config, () => jar.getAll(), (items) => {
@@ -15,12 +15,13 @@ export async function getMemberClient(writable = false) {
 }
 
 export const getCurrentMember = cache(async () => {
-  if (!memberConfig() || !(await cookies()).getAll().some(cookie => isMemberCookie(cookie.name))) return null
+  if (!(await cookies()).getAll().some(cookie => isMemberCookie(cookie.name))) return null
   try {
+    const config = memberConfigForHost((await headers()).get('host'))
     const client = await getMemberClient()
-    if (!client) return null
+    if (!config || !client) return null
     const { data: { user }, error } = await client.auth.getUser()
-    return error ? null : confirmedMember(user)
+    return error ? null : confirmedMember(user, config.subject)
   } catch { return null }
 })
 

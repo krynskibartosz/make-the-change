@@ -1,5 +1,6 @@
+import { headers } from 'next/headers'
 import { Suspense } from 'react'
-import { memberConfig } from '@/lib/lisiaro/member-config'
+import { memberConfigForHost } from '@/lib/lisiaro/member-config'
 import { DialogTitle } from '@make-the-change/core/ui'
 import { getLocale, getTranslations } from 'next-intl/server'
 import '@/app/[locale]/(auth)/soutenir-auth-desktop.css'
@@ -30,7 +31,7 @@ export default async function InterceptedLogin() {
         <figcaption>Antsirabe · Madagascar</figcaption>
       </figure>}
       <Suspense fallback={null}>
-        <LoginForm modal memberAccess={Boolean(memberConfig())} verified={supportPilotEnabled} trialAvailable={trialAvailable} offerVerified={supportVerifiedAccountEnabled && !supportPilotEnabled} />
+        <LoginForm modal memberAccess={Boolean(memberConfigForHost((await headers()).get('host')))} verified={supportPilotEnabled} trialAvailable={trialAvailable} offerVerified={supportVerifiedAccountEnabled && !supportPilotEnabled} />
       </Suspense>
     </InterceptedRouteDialog>
   )

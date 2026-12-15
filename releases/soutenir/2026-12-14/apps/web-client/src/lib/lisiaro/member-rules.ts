@@ -29,8 +29,8 @@ export function confirmedMember(user: {
   email_confirmed_at?: string
   is_anonymous?: boolean
   user_metadata?: Record<string, unknown>
-} | null): MemberIdentity | null {
-  if (!user || user.is_anonymous === true || !user.email_confirmed_at || !user.email ||
+} | null, subject?: string): MemberIdentity | null {
+  if (!user || (subject !== undefined && user.id !== subject) || user.is_anonymous === true || !user.email_confirmed_at || !user.email ||
       !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(user.id)) return null
   return { id: user.id, email: user.email, name: memberName(user.user_metadata?.lisiaro_member_display_name) }
 }
