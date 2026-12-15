@@ -32,6 +32,9 @@ import {
   Waves,
 } from 'lucide-react'
 import { useState } from 'react'
+import { useLocale } from 'next-intl'
+import './partner-sheets.css'
+import { partnerSheetWords } from './partner-sheet-copy'
 import type { ProofCard } from '@/app/[locale]/(site)/producers/_features/mock-producers'
 import { MobileSheet } from '@/components/ui/mobile-sheet'
 import { producerTypography as typo } from './producer-typography'
@@ -75,16 +78,7 @@ const cardStyle = {
   label: 'text-white/50',
 }
 
-const GROUP_LABELS: Record<string, string> = {
-  certification: 'Certifications & qualité',
-  field_operation: 'Terrain & infrastructures',
-  method: 'Formation & méthodes',
-  partner: 'Partenariats',
-  location: 'Localisation',
-  other: 'Autres repères',
-}
-
-const GROUP_ORDER = ['certification', 'field_operation', 'method', 'partner', 'location', 'other']
+const GROUP_ORDER: ProofCard['proofType'][] = ['certification', 'field_operation', 'method', 'partner', 'location', 'other']
 
 // Sélectionne 3 repères primaires: certification > field_operation > method, puis complétion
 function selectPrimaryProofs(cards: ProofCard[]): ProofCard[] {
@@ -114,8 +108,8 @@ function selectPrimaryProofs(cards: ProofCard[]): ProofCard[] {
 
 function groupAllProofs(
   cards: ProofCard[],
-): Array<{ type: string; label: string; items: ProofCard[] }> {
-  const map = new Map<string, ProofCard[]>()
+): Array<{ type: ProofCard['proofType']; items: ProofCard[] }> {
+  const map = new Map<ProofCard['proofType'], ProofCard[]>()
   for (const card of cards) {
     const t = card.proofType ?? 'other'
     if (!map.has(t)) map.set(t, [])
@@ -123,19 +117,21 @@ function groupAllProofs(
   }
   return GROUP_ORDER.filter((t) => map.has(t)).map((t) => ({
     type: t,
-    label: GROUP_LABELS[t] ?? 'Autres repères',
     items: map.get(t)!,
   }))
 }
 
 type ProofGridProps = {
+  partnerSlug: string | null
+  partnerName: string
   cards?: ProofCard[]
   heading?: string
 }
 
-export function ProofGrid({ cards, heading }: ProofGridProps) {
+export function ProofGrid({ cards, heading, partnerSlug, partnerName }: ProofGridProps) {
   const [openLabel, setOpenLabel] = useState<string | null>(null)
   const [allProofsOpen, setAllProofsOpen] = useState(false)
+  const copy = partnerSheetWords(useLocale())
 
   if (!cards || cards.length === 0) return null
 
@@ -153,7 +149,12 @@ export function ProofGrid({ cards, heading }: ProofGridProps) {
   const groupedSecondary = groupAllProofs(allSecondary)
 
   const activeCard = openLabel ? primaryProofs.find((c) => c.label === openLabel) : null
-  const activeContext = openLabel ? (primaryContext[openLabel] ?? null) : null
+  const context = openLabel ? primaryContext[openLabel] : undefined
+  const activeContext = context?.trilogyKind && partnerSlug !== 'trilogy-ocean-restoration' ? undefined : context
+  const sourceKind = activeContext?.trilogyKind
+  const detail = activeContext?.body || activeCard?.detail || activeCard?.value
+  const notes = activeContext?.notes ?? activeCard?.notes
+  const caution = activeContext?.caution ?? activeCard?.caution
 
   return (
     <>
@@ -173,6 +174,7 @@ export function ProofGrid({ cards, heading }: ProofGridProps) {
                   <button
                     key={index}
                     type="button"
+                    aria-haspopup="dialog"
                     onClick={() => setOpenLabel(card.label)}
                     className={`flex w-full items-center gap-3 rounded-xl border border-white/[0.06] border-l-[3px] ${cardStyle.border} ${cardStyle.cardBg} px-3 py-3 text-left transition-opacity active:opacity-60`}
                   >
@@ -208,10 +210,11 @@ export function ProofGrid({ cards, heading }: ProofGridProps) {
             )}
             <button
               type="button"
+              aria-haspopup="dialog"
               onClick={() => setAllProofsOpen(true)}
               className="flex items-center gap-1 text-[13px] font-semibold text-white/55 transition-opacity active:opacity-60"
             >
-              Voir tous les repères
+              {copy.groupTrigger}
               <ChevronUp className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -223,69 +226,26 @@ export function ProofGrid({ cards, heading }: ProofGridProps) {
         isOpen={openLabel !== null}
         onClose={() => setOpenLabel(null)}
         title={activeCard?.label}
+        partner={{ kind: 'proof', label: copy.proof, close: copy.close }}
       >
         {activeCard && (
-          <div className="pb-2">
-            <span className="mb-4 inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 text-[12px] font-semibold text-white/48">
-              Information partenaire documentée
-            </span>
-
-            {activeContext ? (
-              <>
-                <p className={typo.modalBody}>{activeContext.body}</p>
-
-                {activeContext.notes.length > 0 && (
-                  <div className="mt-4">
-                    <p className={`mb-3 ${typo.modalLabel}`}>Éléments liés</p>
-                    <ul className="flex flex-col gap-1.5">
-                      {activeContext.notes.map((note, i) => (
-                        <li
-                          key={i}
-                          className="flex items-start gap-2 text-[14px] leading-relaxed text-white/64"
-                        >
-                          <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-white/25" />
-                          {note}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {activeContext.caution && (
-                  <div className="mt-4 rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-2.5">
-                    <p className={typo.modalNote}>{activeContext.caution}</p>
-                  </div>
-                )}
-              </>
-            ) : (
-              <>
-                {(activeCard.detail || activeCard.value) && (
-                  <p className={typo.modalBody}>{activeCard.detail || activeCard.value}</p>
-                )}
-
-                {activeCard.notes && activeCard.notes.length > 0 && (
-                  <div className="mt-4">
-                    <p className={`mb-3 ${typo.modalLabel}`}>Éléments liés</p>
-                    <ul className="flex flex-col gap-1.5">
-                      {activeCard.notes.map((note, i) => (
-                        <li
-                          key={i}
-                          className="flex items-start gap-2 text-[14px] leading-relaxed text-white/64"
-                        >
-                          <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-white/25" />
-                          {note}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {activeCard.caution && (
-                  <div className="mt-4 rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-2.5">
-                    <p className={typo.modalNote}>{activeCard.caution}</p>
-                  </div>
-                )}
-              </>
+          <div>
+            {sourceKind && <p className="lz-partner-sheet-source">{copy.source} {partnerName}</p>}
+            {detail && <p className="lz-partner-sheet-lead">{detail}</p>}
+            {!detail && !caution && !notes?.length && <p>{copy.empty}</p>}
+            {caution && (
+              <aside className="lz-partner-sheet-caution">
+                <h3>{copy.caution}</h3>
+                <p>{caution}</p>
+              </aside>
+            )}
+            {notes && notes.length > 0 && (
+              <section className="lz-partner-sheet-section">
+                <h3>{sourceKind ? copy[sourceKind] : copy.notes}</h3>
+                <ul className="lz-partner-sheet-list">
+                  {notes.map((note, i) => <li key={i}>{note}</li>)}
+                </ul>
+              </section>
             )}
           </div>
         )}
@@ -295,42 +255,26 @@ export function ProofGrid({ cards, heading }: ProofGridProps) {
       <MobileSheet
         isOpen={allProofsOpen}
         onClose={() => setAllProofsOpen(false)}
-        title="Repères complémentaires"
+        title={copy.group}
+        partner={{ kind: 'group', label: copy.proof, close: copy.close }}
       >
-        <div className="pb-2">
-          <div className="space-y-6">
-            {groupedSecondary.map((group) => (
-              <div key={group.type}>
-                <p className="mb-2.5 text-[11px] font-black uppercase tracking-[0.14em] text-white/35">
-                  {group.label}
-                </p>
-                <ul className="space-y-3">
-                  {group.items.map((card, i) => {
-                    const Icon = iconMap[card.icon] || BadgeCheck
-                    return (
-                      <li key={i} className="flex items-start gap-2.5">
-                        <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/30" />
-                        <div>
-                          <p className="text-[13px] text-white/72">{card.label}</p>
-                          {card.value && card.value !== 'À confirmer' && (
-                            <p className="mt-0.5 text-[12px] text-white/40">{card.value}</p>
-                          )}
-                        </div>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 rounded-lg border border-white/[0.06] bg-white/[0.03] px-3 py-2.5">
-            <p className={typo.modalNote}>
-              Ces repères aident à comprendre le partenaire et ses méthodes. Ils ne constituent pas
-              à eux seuls une preuve d&apos;impact mesuré.
-            </p>
-          </div>
-        </div>
+        <aside className="lz-partner-sheet-caution">
+          <h3>{copy.caution}</h3>
+          <p>{copy.groupLimit}</p>
+        </aside>
+        {groupedSecondary.map((group) => (
+          <section key={group.type} className="lz-partner-sheet-section">
+            <h3>{group.type === 'method' ? copy.methods : copy[group.type]}</h3>
+            <ul className="lz-partner-sheet-list">
+              {group.items.map((card, i) => (
+                <li key={i}>
+                  <p>{card.label}</p>
+                  {card.value && card.value !== 'À confirmer' && <p>{card.value}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </MobileSheet>
     </>
   )

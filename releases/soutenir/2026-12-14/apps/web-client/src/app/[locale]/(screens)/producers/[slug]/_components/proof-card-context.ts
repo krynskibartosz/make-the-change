@@ -1,4 +1,4 @@
-export const primaryContext: Record<string, { body: string; notes: string[]; caution?: string }> = {
+export const primaryContext: Record<string, { body: string; notes: string[]; caution?: string; trilogyKind?: 'field' | 'method' | 'programme' }> = {
   // ── Ilanga Nature ──
   'Certification Ecocert': {
     body: "Certains miels Ilanga Nature disposent d'une certification biologique Ecocert. Cette information permet de situer le niveau de contrôle qualité associé aux produits concernés.",
@@ -62,6 +62,7 @@ export const primaryContext: Record<string, { body: string; notes: string[]; cau
   },
   // ── Trilogy Ocean Restoration ──
   'Site de restauration': {
+    trilogyKind: 'field',
     body: "Cilik Island, dans l'archipel de Karimunjawa (Java central, Indonésie), est le site principal de restauration corallienne documenté par Trilogy Ocean Restoration.",
     notes: [
       'Site : Cilik Island, Karimunjawa',
@@ -72,6 +73,7 @@ export const primaryContext: Record<string, { body: string; notes: string[]; cau
       "Ce site est documenté par le partenaire via vidéos terrain. Il ne s'agit pas d'une mesure d'impact certifiée.",
   },
   'Suivi des coraux': {
+    trilogyKind: 'method',
     body: 'Le monitoring photographique et vidéo documente la croissance des fragments coralliens fixés sur les structures de restauration à Cilik Island.',
     notes: [
       'Suivi photographique des coraux implantés',
@@ -82,6 +84,7 @@ export const primaryContext: Record<string, { body: string; notes: string[]; cau
       'Ce suivi est documenté qualitativement par le partenaire. Il ne constitue pas un monitoring scientifique certifié de façon indépendante.',
   },
   "Programme d'adoption de coraux": {
+    trilogyKind: 'programme',
     body: 'Le Coral Adoption Program de Trilogy permet à des individus et organisations de soutenir financièrement la restauration corallienne à Karimunjawa.',
     notes: [
       'Coral Adoption Program',

@@ -17,15 +17,20 @@ type MobileSheetProps = {
   title?: string
   desktop?: 'center' | 'side'
   editorial?: { expand: string; collapse: string; more?: string; close?: string; variant?: 'project'; startExpanded?: boolean }
+  partner?: { kind: 'mission' | 'proof' | 'group'; label?: string; close: string }
   children: ReactNode
 }
 
-export function MobileSheet({ isOpen, onClose, title, desktop = 'center', editorial, children }: MobileSheetProps) {
+export function MobileSheet({ isOpen, onClose, title, desktop = 'center', editorial, partner, children }: MobileSheetProps) {
   const drag = useRef<{ id: number; x: number; y: number } | null>(null)
   const [offset, setOffset] = useState(0)
   const [expanded, setExpanded] = useState(editorial?.startExpanded ?? false)
   const titleRef = useRef<HTMLHeadingElement>(null)
   const scrollId = useId()
+  const focusHeading = editorial?.variant === 'project' || Boolean(partner)
+  const heading = title ? (
+    <DialogTitle ref={focusHeading ? titleRef : undefined} tabIndex={focusHeading ? -1 : undefined} data-mtc-sheet-title className="text-base font-black text-white">{title}</DialogTitle>
+  ) : null
   const scroll = useRef<HTMLDivElement>(null)
   const swallowClick = useRef(false)
 
@@ -77,7 +82,8 @@ export function MobileSheet({ isOpen, onClose, title, desktop = 'center', editor
       <DialogPortal>
         <DialogBackdrop data-mtc-sheet-backdrop className="fixed inset-0 z-[110] bg-black/70 backdrop-blur-sm transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
         <DialogPopup
-          initialFocus={editorial?.variant === 'project' ? titleRef : undefined}
+          initialFocus={focusHeading ? titleRef : undefined}
+          data-mtc-partner-sheet={partner?.kind}
           data-mtc-ui
           data-mtc-editorial-variant={editorial?.variant}
           data-mtc-project-sheet={desktop}
@@ -119,17 +125,18 @@ export function MobileSheet({ isOpen, onClose, title, desktop = 'center', editor
             >
               <span data-mtc-sheet-grip className="h-1 w-9 rounded-full bg-muted-foreground/50" />
             </span>}
-            {title ? (
-              <DialogTitle ref={editorial?.variant === 'project' ? titleRef : undefined} tabIndex={editorial?.variant === 'project' ? -1 : undefined} data-mtc-sheet-title className="text-base font-black text-white">{title}</DialogTitle>
-            ) : (
-              <span />
-            )}
+            {partner && heading ? (
+              <div className="lz-partner-sheet-heading">
+                {partner.label && <p className="lz-partner-sheet-kicker">{partner.label}</p>}
+                {heading}
+              </div>
+            ) : heading ?? <span />}
             <DialogClose
               render={(props) => (
                 <button
                   {...props}
                   type="button"
-                  aria-label={editorial?.close ?? 'Fermer'}
+                  aria-label={partner?.close ?? editorial?.close ?? 'Fermer'}
                   data-mtc-sheet-close
                   className={`flex ${editorial ? 'h-11 w-11 lg:h-7 lg:w-7' : 'h-7 w-7'} shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-white/35 transition-colors hover:bg-white/10 hover:text-white/60`}
                 >
@@ -139,7 +146,7 @@ export function MobileSheet({ isOpen, onClose, title, desktop = 'center', editor
             />
           </div>
 
-          <div ref={scroll} id={editorial ? scrollId : undefined} data-mtc-sheet-scroll className={`max-h-[78dvh] overflow-y-auto overscroll-contain px-5 pb-[max(2rem,env(safe-area-inset-bottom))] ${editorial ? 'min-h-0 max-lg:flex-1 max-lg:max-h-none' : ''}`}>
+          <div ref={scroll} id={editorial ? scrollId : undefined} tabIndex={partner ? 0 : undefined} data-mtc-sheet-scroll className={`max-h-[78dvh] overflow-y-auto overscroll-contain px-5 pb-[max(2rem,env(safe-area-inset-bottom))] ${editorial ? 'min-h-0 max-lg:flex-1 max-lg:max-h-none' : ''}`}>
             {children}
           </div>
           {editorial?.more && (
