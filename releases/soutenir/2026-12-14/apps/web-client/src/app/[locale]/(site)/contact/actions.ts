@@ -2,25 +2,13 @@
 
 import type { ServerActionState } from '@/lib/server-actions'
 
-function isValidEmail(email: string): boolean {
-  const parts = email.split('@')
-  return parts.length === 2 && (parts[1]?.includes('.') ?? false)
-}
-
+// Keep older submissions fail-closed while the public page only offers email.
 export async function sendContactMessage(
   _prev: ServerActionState,
-  formData: FormData,
+  _formData: FormData,
 ): Promise<ServerActionState> {
-  const email = String(formData.get('email') ?? '').trim()
-  const message = String(formData.get('message') ?? '').trim()
-
-  const errors: Record<string, string> = {}
-  if (!isValidEmail(email)) errors.email = 'Adresse e-mail invalide.'
-  if (message.length < 10) errors.message = 'Message trop court (10 caractères minimum).'
-
-  if (Object.keys(errors).length > 0) return { errors }
-
-  // TODO: wire to email service (Resend or similar)
-  console.log('[contact] new message from', email)
-  return { success: true }
+  return {
+    success: false,
+    formError: 'Message non envoyé. Écrivez à hello@makethechange.app depuis votre messagerie.',
+  }
 }
