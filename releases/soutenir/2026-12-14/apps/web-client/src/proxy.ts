@@ -24,7 +24,7 @@ function isPublicPartnerPage(pathname: string) {
 
 export async function proxy(request: NextRequest) {
   const isLearn = process.env.MTC_APP_SURFACE === 'learn'
-  const destination = getSurfaceRedirect(request.nextUrl.pathname, isLearn ? 'learn' : 'support')
+  const destination = getSurfaceRedirect(request.nextUrl.pathname, isLearn ? 'learn' : 'support', request.method)
   if (destination) {
     return NextResponse.redirect(new URL(destination, request.url))
   }

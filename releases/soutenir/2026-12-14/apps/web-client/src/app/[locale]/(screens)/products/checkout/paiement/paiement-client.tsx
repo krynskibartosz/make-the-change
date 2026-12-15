@@ -5,6 +5,7 @@ import { CommerceFlowContext } from '../_components/commerce-flow-header'
 import { useStripeSandboxCheckout } from '@/lib/lisiaro/stripe-sandbox-client'
 import { PendingMark } from '@/components/lisiaro/loading-states'
 import '@/styles/soutenir-commerce-desktop.css'
+import '../_components/commerce-review-mobile.css'
 
 import { FlaskConical, Truck } from 'lucide-react'
 import { useRouter } from 'next/navigation'
@@ -16,6 +17,12 @@ import type { MockCheckoutCustomer } from '@/lib/mock/mock-checkout-session'
 import { getCountryLabel } from '@/lib/checkout-countries'
 import { simulationCopy } from '../_components/simulation-copy'
 
+const reviewLabels = {
+  fr: { moneyLocale: 'fr-BE', subtotal: 'Sous-total', shipping: 'Livraison', free: 'Offerte', discount: 'Avantage partenaire', estimate: 'Frais et délais indicatifs.' },
+  en: { moneyLocale: 'en-BE', subtotal: 'Subtotal', shipping: 'Shipping', free: 'Free', discount: 'Partner benefit', estimate: 'Estimated shipping costs and delivery times.' },
+  nl: { moneyLocale: 'nl-BE', subtotal: 'Subtotaal', shipping: 'Verzending', free: 'Gratis', discount: 'Partnervoordeel', estimate: 'Geschatte verzendkosten en levertijden.' },
+} as const
+
 type Props = {
   simulationWithoutDetails: boolean
   quote: Awaited<ReturnType<typeof getCurrentSimulationQuote>>
@@ -24,11 +31,11 @@ type Props = {
   locale: string
 }
 
-const formatEuro = (value: number) =>
-  new Intl.NumberFormat('fr-BE', { style: 'currency', currency: 'EUR' }).format(value)
-
 export function PaiementClient({ quote, customer, isConnected, locale, simulationWithoutDetails }: Props) {
   const copy = simulationCopy(locale)
+  const review = reviewLabels[locale === 'en' || locale === 'nl' ? locale : 'fr']
+  const euros = useMemo(() => new Intl.NumberFormat(review.moneyLocale, { style: 'currency', currency: 'EUR' }), [review.moneyLocale])
+  const formatEuro = (value: number) => euros.format(value)
   const router = useRouter()
   const stripe = useStripeSandboxCheckout()
   const [isPending, startTransition] = useTransition()
@@ -75,7 +82,7 @@ export function PaiementClient({ quote, customer, isConnected, locale, simulatio
   }
 
   return (
-    <div data-lz-checkout="review" className="px-4 pb-36 pt-5 lg:mx-auto lg:grid lg:max-w-[67rem] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-x-8 lg:px-8 lg:pb-16 lg:pt-8">
+    <div data-lz-checkout="review" data-lz-review-compact={simulationWithoutDetails ? "" : undefined} className="px-4 pb-36 pt-5 lg:mx-auto lg:grid lg:max-w-[67rem] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-x-8 lg:px-8 lg:pb-16 lg:pt-8">
       <div data-lz-checkout-heading className="contents lg:col-span-2 lg:block">
       <CommerceFlowContext locale={locale} current={simulationWithoutDetails ? 2 : 3} total={simulationWithoutDetails ? 3 : 4} />
 
@@ -90,22 +97,23 @@ export function PaiementClient({ quote, customer, isConnected, locale, simulatio
       </div>
       <div data-lz-checkout-review className="contents lg:block">
       {/* Récapitulatif commandes */}
-      <div className="mt-6 rounded-xl border border-white/8 bg-white/[0.03] p-4">
-        <p className="text-[11px] font-bold uppercase text-white/45">{copy.items}</p>
+      <div data-lz-review-items className="mt-6 rounded-xl border border-white/8 bg-white/[0.03] p-4">
+        <h2 className="text-[11px] font-bold uppercase text-white/45">{copy.items}</h2>
         <div className="mt-4 space-y-5">
           {sellerGroups.map((group) => (
             <section key={group.sellerId}>
-              <p className="text-sm font-black text-white">{group.sellerName}</p>
+              <h3 className="text-sm font-black text-white">{group.sellerName}</h3>
               <p className="mt-1 text-[12px] font-medium text-white/45">
-                Livraison {group.shipping?.deliveryLabel}
+                {group.shipping?.deliveryLabel && <>{review.shipping} · {group.shipping.deliveryLabel}</>}
               </p>
               <div className="mt-3 space-y-2">
                 {group.lines.map(({ product, quantity, lineCents }) => (
                   <div
                     key={product.id}
+                    data-lz-review-line
                     className="flex items-start justify-between gap-3 text-sm"
                   >
-                    {product.image_url && <img src={product.image_url} alt="" className="h-10 w-10 shrink-0 rounded object-cover" />}
+                    {product.image_url && <img src={product.image_url} alt="" className="h-10 w-10 shrink-0 rounded object-contain" />}
                     <p className="min-w-0 flex-1 self-center font-semibold text-white/75">
                       {quantity} × {product.name_default}
                     </p>
@@ -139,7 +147,7 @@ export function PaiementClient({ quote, customer, isConnected, locale, simulatio
       </div>}
 
       {/* Récap livraison */}
-      <div className="mt-4 rounded-xl border border-white/8 p-4">
+      <div data-lz-review-shipping className="mt-4 rounded-xl border border-white/8 p-4">
         <div className="flex items-center gap-2 text-sm font-bold text-white">
           <Truck className="h-4 w-4 text-lime-300" aria-hidden="true" />
           {sellerGroups.length > 1
@@ -158,25 +166,25 @@ export function PaiementClient({ quote, customer, isConnected, locale, simulatio
       </div>
       <div data-lz-checkout-rail className="contents lg:block lg:self-start">
       {/* Total */}
-      <div className="mt-4 rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+      <div data-lz-review-costs className="mt-4 rounded-2xl border border-white/8 bg-white/[0.03] p-4">
         <div className="flex justify-between text-sm text-white/60">
-          <span>Sous-total</span>
+          <span>{review.subtotal}</span>
           <span>{formatEuro(summary.subtotalEur)}</span>
         </div>
         {summary.discountEur > 0 && (
           <div className="mt-3 flex justify-between text-sm font-bold text-lime-300">
-            <span>Avantage partenaire</span>
+            <span>{review.discount}</span>
             <span>-{formatEuro(summary.discountEur)}</span>
           </div>
         )}
         {sellerGroups.map((group) => (
           <div key={group.sellerId} className="mt-3 flex justify-between gap-3 text-sm text-white/60">
-            <span>Livraison {group.sellerName}</span>
-            <span>{group.shippingEur === 0 ? 'Offerte' : formatEuro(group.shippingEur)}</span>
+            <span>{review.shipping} · {group.sellerName}</span>
+            <span>{group.shippingEur === 0 ? review.free : formatEuro(group.shippingEur)}</span>
           </div>
         ))}
-        <div className="my-4 h-px bg-white/10" />
-        <div className="flex justify-between text-lg font-black text-white">
+        <div data-lz-review-totals-divider className="my-4 h-px bg-white/10" />
+        <div data-lz-review-inline-total className="flex justify-between gap-3 text-lg font-black text-white">
           <span>{copy.total}</span>
           <span>{formatEuro(summary.totalEur)}</span>
         </div>
@@ -185,23 +193,23 @@ export function PaiementClient({ quote, customer, isConnected, locale, simulatio
       {quote.unappliedCostlierDiscount && <p className="mt-3 text-sm text-muted-foreground">{copy.disadvantage}</p>}
 
       {/* CGV et rétractation */}
-      <div className="mt-4 rounded-xl border border-white/8 bg-white/[0.03] p-4">
+      <div data-lz-review-estimate className="mt-4 rounded-xl border border-white/8 bg-white/[0.03] p-4">
         <p className="text-[12px] font-medium leading-relaxed text-white/55">
-          Les frais et délais sont présentés à titre indicatif.
+          {review.estimate}
         </p>
         <p className="mt-2 text-[12px] font-bold text-white/50">
           Aucune commande réelle ne sera transmise aux partenaires.
         </p>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 border-t border-white/5 bg-[#0B0F15]/80 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-lg lg:static lg:mt-4 lg:border-0 lg:!bg-transparent lg:p-0 lg:backdrop-blur-none">
+      <div data-lz-review-actions className="fixed inset-x-0 bottom-0 border-t border-white/5 bg-[#0B0F15]/80 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-lg lg:static lg:mt-4 lg:border-0 lg:!bg-transparent lg:p-0 lg:backdrop-blur-none">
         {!quote.available && <p role="status" className="mb-3 text-center text-sm text-amber-300">Simulation indisponible. Reviens au panier pour vérifier les articles.</p>}
         {(error || stripe.error) && (
           <p role="alert" aria-live="polite" className="mb-3 text-center text-sm font-medium text-red-400">
             {stripe.error || error}
           </p>
         )}
-        {simulationWithoutDetails && <p className="mb-2 flex justify-between text-sm font-bold text-foreground lg:hidden"><span>{copy.total}</span><span>{formatEuro(summary.totalEur)}</span></p>}
+        {simulationWithoutDetails && <p data-lz-review-mobile-total className="mb-2 flex justify-between gap-3 text-sm font-bold text-foreground lg:hidden"><span>{copy.total}</span><span>{formatEuro(summary.totalEur)}</span></p>}
         <button
           type="button"
           data-lz-commerce-primary

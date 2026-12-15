@@ -88,9 +88,6 @@ export default async function PartnersPage({ params }: Props) {
             <ul>{t.checklist.map(item => <li key={item}><span aria-hidden>✓</span>{item}</li>)}</ul>
             <a className={styles.primary} href={briefUrl} download>{t.download}<span aria-hidden>↓</span></a>
             <p className={styles.downloadMeta}>{t.downloadMeta}</p>
-            <a href={'mailto:hello@makethechange.app?subject=' + encodeURIComponent(t.title)} className={styles.textLink}>
-              {language === 'en' ? 'Contact us about your project' : language === 'nl' ? 'Neem contact op over je project' : 'Nous écrire au sujet du projet'}<span aria-hidden>↗</span>
-            </a>
           </div>
         </section>
         <section data-lisiaro-partner-process="" className={styles.process} aria-labelledby="partner-steps">

@@ -1,0 +1,132 @@
+/* Mobile product checkout only. Keep the bottom actions visible and independent. */
+@media (width < 64rem) {
+  html[data-lisiaro="support"] [data-mtc-wide-screen-scroll].lz-commerce-flow:has([data-lz-review-actions]) {
+    scroll-padding-block-end: calc(10rem + var(--lz-review-clearance, 0rem) + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-lisiaro="support"] [data-lz-checkout="review"] {
+    padding-block-end: calc(10rem + var(--lz-review-clearance, 0rem) + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-lisiaro="support"] [data-lz-checkout="review"] h1 {
+    color: var(--lz-text, hsl(var(--foreground)));
+    font: 400 clamp(1.95rem, 7vw, 2.75rem)/1.08 var(--font-lisiaro-serif, Georgia, serif);
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  html[data-lisiaro="support"] [data-lz-checkout="review"] h1 + p {
+    color: var(--lz-muted, hsl(var(--muted-foreground)));
+  }
+  html[data-lisiaro="support"] [data-lz-checkout="review"] [data-lz-commerce-disclosure] {
+    background: var(--lz-raised, hsl(var(--muted)));
+    border-color: var(--lz-line, hsl(var(--border)));
+    color: var(--lz-text, hsl(var(--foreground)));
+    line-height: 1.45;
+  }
+  html[data-lisiaro="support"] [data-lz-checkout="review"] :is([data-lz-review-items], [data-lz-review-costs]) {
+    background: var(--lz-surface, hsl(var(--card)));
+    border-color: var(--lz-line, hsl(var(--border)));
+    color: var(--lz-text, hsl(var(--foreground)));
+  }
+  html[data-lisiaro="support"] [data-lz-review-items] :is(h3, [data-lz-review-line] > p) {
+    color: var(--lz-text, hsl(var(--foreground)));
+  }
+  html[data-lisiaro="support"] [data-lz-review-items] :is(h2, h3 + p),
+  html[data-lisiaro="support"] [data-lz-review-costs] > div:not([data-lz-review-inline-total]),
+  html[data-lisiaro="support"] [data-lz-review-estimate] p {
+    color: var(--lz-muted, hsl(var(--muted-foreground)));
+  }
+  html[data-lisiaro="support"] [data-lz-review-line] {
+    align-items: center;
+    gap: .55rem;
+  }
+  html[data-lisiaro="support"] [data-lz-review-line] > p {
+    overflow-wrap: anywhere;
+  }
+  html[data-lisiaro="support"] [data-lz-review-line] > p:last-child,
+  html[data-lisiaro="support"] [data-lz-review-costs] > div > span:last-child,
+  html[data-lisiaro="support"] [data-lz-review-mobile-total] > span:last-child {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+  html[data-lisiaro="support"] [data-lz-review-costs] > div {
+    gap: .65rem;
+  }
+  html[data-lisiaro="support"] [data-lz-review-compact] :is([data-lz-review-shipping], [data-lz-review-totals-divider], [data-lz-review-inline-total], [data-lz-review-estimate] p + p) {
+    display: none;
+  }
+  html[data-lisiaro="support"] [data-lz-review-compact] [data-lz-review-estimate] {
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  html[data-lisiaro="support"] [data-lz-review-actions] {
+    inset-block-end: var(--lz-review-clearance, 0rem);
+    padding-block: .6rem max(.7rem, env(safe-area-inset-bottom, 0px));
+    border-color: var(--lz-line, hsl(var(--border)));
+    background: var(--lz-canvas, hsl(var(--background)));
+    backdrop-filter: none;
+  }
+  html[data-lisiaro="support"] [data-lz-review-mobile-total] {
+    align-items: baseline;
+    color: var(--lz-text, hsl(var(--foreground)));
+  }
+  html[data-lisiaro="support"] [data-lz-review-actions] [data-lz-commerce-primary] {
+    min-block-size: 3rem;
+    padding: .65rem .85rem;
+    background: var(--lz-action, hsl(var(--primary)));
+    color: var(--lz-on-action, hsl(var(--primary-foreground)));
+    border-radius: .65rem;
+    text-align: center;
+  }
+  html[data-lisiaro="support"] [data-lz-review-actions] [data-lz-commerce-primary] svg { flex: none; }
+  html[data-lisiaro="support"] [data-lz-review-actions] [data-lz-commerce-primary]:focus-visible {
+    outline: 2px solid var(--lz-focus, hsl(var(--ring)));
+    outline-offset: 3px;
+  }
+}
+/* With less vertical space (landscape or zoom), let the action scroll in flow. */
+@media (width < 64rem) and (height < 32rem) {
+  html[data-lisiaro="support"] [data-mtc-wide-screen-scroll].lz-commerce-flow:has([data-lz-review-actions]) {
+    scroll-padding-block-end: calc(1rem + var(--lz-review-clearance, 0rem));
+  }
+  html[data-lisiaro="support"] [data-lz-checkout="review"] {
+    padding-block-end: calc(1rem + var(--lz-review-clearance, 0rem));
+  }
+  html[data-lisiaro="support"] [data-lz-review-actions] {
+    position: static;
+    margin-block-start: 1rem;
+    padding-inline: 0;
+  }
+}
+
+/* Apply the same clearance to the preceding cart, including short viewports. */
+@media (width < 64rem) {
+  html[data-lisiaro="support"] [data-lz-cart-desktop]:has([data-lz-commerce-action-panel]) {
+    padding-block-end: calc(8rem + var(--lz-review-clearance, 0rem) + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-lisiaro="support"] [data-lz-cart-desktop] [data-lz-commerce-action-panel] {
+    inset-block-end: var(--lz-review-clearance, 0rem);
+    padding-block: .6rem max(.7rem, env(safe-area-inset-bottom, 0px));
+    border-color: var(--lz-line, hsl(var(--border)));
+    background: var(--lz-canvas, hsl(var(--background)));
+    backdrop-filter: none;
+  }
+  html[data-lisiaro="support"] [data-lz-cart-desktop] [data-lz-commerce-action-panel] [data-lz-commerce-primary] {
+    min-block-size: 3rem;
+    padding: .65rem .75rem;
+    background: var(--lz-action, hsl(var(--primary)));
+    color: var(--lz-on-action, hsl(var(--primary-foreground)));
+    border-radius: .65rem;
+    overflow-wrap: anywhere;
+  }
+}
+@media (width < 64rem) and (height < 32rem) {
+  html[data-lisiaro="support"] [data-lz-cart-desktop]:has([data-lz-commerce-action-panel]) {
+    padding-block-end: calc(1rem + var(--lz-review-clearance, 0rem));
+  }
+  html[data-lisiaro="support"] [data-lz-cart-desktop] [data-lz-commerce-action-panel] {
+    position: static;
+    margin-block-start: 1rem;
+    padding-inline: 0;
+  }
+}

@@ -1,4 +1,7 @@
+import type { Metadata, ResolvingMetadata } from 'next'
+import { lisiaroEditorialMetadata } from './_features/journal-metadata'
 import { FieldJournalIndex } from './_features/field-journal'
+import { isMockDataSource } from '@/lib/mock/data-source'
 import { photoSrcSet } from '@/lib/media/photo-srcset'
 import type { Locale } from '@make-the-change/core/i18n'
 import { defaultLocale, isLocale } from '@make-the-change/core/i18n'
@@ -7,6 +10,15 @@ import { getBlogPosts } from '@/app/[locale]/(site)/blog/_features/blog-data'
 import { BlogShell } from '@/app/[locale]/(site)/blog/_features/blog-shell'
 import { Link } from '@/i18n/navigation'
 import { cn, formatDate, getLocalizedContent } from '@/lib/utils'
+
+export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
+  const copy = lisiaroEditorialMetadata('journal', await getLocale())
+  const { openGraph } = await parent
+  return {
+    ...copy,
+    openGraph: { ...copy, images: openGraph?.images ?? [] },
+  }
+}
 
 interface BlogPageProps {
   searchParams: Promise<{
@@ -49,7 +61,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   const featuredPost = filteredPosts.find((post) => post.featured) || filteredPosts[0]
   const otherPosts = filteredPosts.filter((post) => post.id !== featuredPost?.id)
 
-  if (editorial) return <FieldJournalIndex locale={locale} categories={categories} active={normalizedCategory} featured={featuredPost} articles={otherPosts} />
+  if (editorial) return <FieldJournalIndex locale={locale} categories={categories} active={normalizedCategory} featured={featuredPost} articles={otherPosts} example={isMockDataSource} />
 
   return (
     <BlogShell title="Blog">

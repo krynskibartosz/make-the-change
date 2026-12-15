@@ -32,14 +32,9 @@ const words = {
     ],
     partnerKicker: 'Vous portez un projet ?', partnerLead: 'Découvrez ce qu’il faut préparer pour présenter votre action et partager vos nouvelles.',
     contactKicker: 'Gardons le lien', contactTitle: 'Parlons de ce qui compte.',
-    contactLead: 'Une question sur Lisiaro ou sur un projet ? Voici le chemin le plus simple pour trouver une réponse ou nous écrire.',
-    contactEmail: 'Écrire à Lisiaro',
-    emailHelp: 'Les liens ouvrent votre messagerie. Aucun message n’est envoyé automatiquement.',
-    contactOptions: [
-      ['Une question sur l’application', 'Précisez la page concernée et ce que vous cherchiez à faire.', 'Question sur Lisiaro'],
-      ['Un projet à présenter', 'Indiquez le lieu, l’action prévue et la personne qui la porte.', 'Projet à présenter à Lisiaro'],
-      ['Presse, idées et autres demandes', 'Donnez un peu de contexte pour que votre message soit facile à orienter.', 'Contact Lisiaro'],
-    ],
+    contactLead: 'Une question sur Lisiaro ou sur un projet ? La FAQ reste accessible.',
+    contactUnavailable: 'L’e-mail est momentanément indisponible.',
+    contactPreparation: 'Vous pouvez préparer votre fiche projet. Rien n’est envoyé depuis cette page.',
     help: 'Consulter les questions fréquentes',
   },
   en: {
@@ -58,14 +53,9 @@ const words = {
     ],
     partnerKicker: 'Running a project?', partnerLead: 'See what to prepare to introduce your work and share updates.',
     contactKicker: 'Get in touch', contactTitle: 'Let’s talk about what matters.',
-    contactLead: 'Have a question about Lisiaro or a project? Find the simplest way to get an answer or write to us.',
-    contactEmail: 'Email Lisiaro',
-    emailHelp: 'These links open your email app. No message is sent automatically.',
-    contactOptions: [
-      ['A question about the app', 'Include the page and what you were trying to do.', 'Question about Lisiaro'],
-      ['A project to share', 'Tell us where it is, what is planned and who leads it.', 'Project for Lisiaro'],
-      ['Press, ideas and other enquiries', 'Include some context so we can direct your message.', 'Contact Lisiaro'],
-    ],
+    contactLead: 'Have a question about Lisiaro or a project? The FAQ is still available.',
+    contactUnavailable: 'Email is temporarily unavailable.',
+    contactPreparation: 'You can prepare a project brief. Nothing is sent from this page.',
     help: 'Read frequently asked questions',
   },
   nl: {
@@ -84,14 +74,9 @@ const words = {
     ],
     partnerKicker: 'Leid je een project?', partnerLead: 'Ontdek wat je moet voorbereiden om je werk voor te stellen en updates te delen.',
     contactKicker: 'Neem contact op', contactTitle: 'Samen vinden we een antwoord.',
-    contactLead: 'Een vraag over Lisiaro of een project? Vind de snelste weg naar een antwoord of stuur ons een bericht.',
-    contactEmail: 'Mail naar Lisiaro',
-    emailHelp: 'De links openen je mailprogramma. Er wordt niets automatisch verstuurd.',
-    contactOptions: [
-      ['Een vraag over de app', 'Vermeld om welke pagina het gaat en wat je wilde doen.', 'Vraag over Lisiaro'],
-      ['Een project voorstellen', 'Vertel waar het plaatsvindt, wat je plant en wie het leidt.', 'Project voor Lisiaro'],
-      ['Pers, ideeën en andere vragen', 'Geef wat context zodat we je bericht goed kunnen doorverwijzen.', 'Contact Lisiaro'],
-    ],
+    contactLead: 'Een vraag over Lisiaro of een project? De veelgestelde vragen blijven beschikbaar.',
+    contactUnavailable: 'Contact via e-mail is tijdelijk niet beschikbaar.',
+    contactPreparation: 'Je kunt je projectfiche voorbereiden. Deze pagina verstuurt niets.',
     help: 'Bekijk veelgestelde vragen',
   },
 } as const
@@ -173,8 +158,6 @@ export function AboutEditorialDesktop({ locale }: { locale: string }) {
   )
 }
 
-const contactAddress = 'hello@makethechange.app'
-
 export function ContactEditorialDesktop({ locale }: { locale: string }) {
   const t = labels(locale)
   return (
@@ -189,15 +172,13 @@ export function ContactEditorialDesktop({ locale }: { locale: string }) {
         </div>
         <div className="lz-contact-desk" aria-labelledby="lz-contact-email">
           <div className="lz-contact-address">
-            <h2 id="lz-contact-email"><Mail size={21} aria-hidden />{t.contactEmail}</h2>
-            <a href={`mailto:${contactAddress}`}>{contactAddress}</a>
+            <h2 id="lz-contact-email"><Mail size={21} aria-hidden />{t.contactUnavailable}</h2>
           </div>
-          <ul>{t.contactOptions.map(([title, detail, subject]) => <li key={title}>
-            <a href={`mailto:${contactAddress}?subject=${encodeURIComponent(subject)}`}>
-              <span><strong>{title}</strong><small>{detail}</small></span><ArrowUpRight size={19} aria-hidden />
-            </a>
-          </li>)}</ul>
-          <p>{t.emailHelp}</p>
+          <ul><li>
+            <Link href="/partners">
+              <span><strong>{t.nav[3]}</strong><small>{t.contactPreparation}</small></span><ArrowUpRight size={19} aria-hidden />
+            </Link>
+          </li></ul>
         </div>
       </section>
       <EditorialFooter locale={locale} current="contact" />

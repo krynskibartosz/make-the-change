@@ -1,3 +1,5 @@
+import type { Metadata, ResolvingMetadata } from 'next'
+import { lisiaroEditorialMetadata } from '../blog/_features/journal-metadata'
 import { AboutEditorialDesktop } from '@/app/[locale]/_components/editorial-desktop'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { AboutGenesis } from './_features/about-genesis'
@@ -11,6 +13,15 @@ import { AboutFieldProof } from './_features/about-field-proof'
 import { AboutChronologyTimeline } from './_features/about-chronology-timeline'
 import { AboutPassage } from './_features/about-passage'
 import { buildAboutViewModel } from './_features/about.view-model'
+
+export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
+  const copy = lisiaroEditorialMetadata('about', await getLocale())
+  const { openGraph } = await parent
+  return {
+    ...copy,
+    openGraph: { ...copy, images: openGraph?.images ?? [] },
+  }
+}
 
 export default async function AboutPage() {
   const locale = await getLocale()

@@ -44,10 +44,10 @@ export function ProductQuickView({
   const locale = useLocale()
   const router = useRouter()
   const t = locale === 'en'
-    ? { price:'Simulation price', tryCart:'Try the basket', noCharge:'No payment or shipment.', vendor:'Featured partner', terms:'Shipping & returns', vendorTerms:'Check terms with the partner.', official:'View the partner’s listing', intro:'The product', collection:'In the box', varies:'Examples listed by Ilanga. The selection may vary depending on availability.', confirmation:'Exact box format and availability to confirm.', busy:'Adding to the simulation…', unavailable:'Unavailable in the simulation' }
+    ? { indicative:'Indicative partner price, subject to confirmation.', price:'Simulation price', tryCart:'Add to simulation basket', noCharge:'No payment or shipment.', vendor:'Sold and shipped by', terms:'Shipping & returns', vendorTerms:'Check terms with the partner.', official:'View the partner’s listing', intro:'The product', collection:'In the box', varies:'Examples listed by Ilanga. The selection may vary depending on availability.', confirmation:'Exact box format and availability to confirm.', busy:'Adding to the simulation…', unavailable:'Unavailable in the simulation' }
     : locale === 'nl'
-      ? { price:'Simulatieprijs', tryCart:'Probeer het winkelmandje', noCharge:'Geen betaling of verzending.', vendor:'Partner', terms:'Levering en retour', vendorTerms:'Bekijk de voorwaarden bij de partner.', official:'Bekijk het product bij de partner', intro:'Het product', collection:'In de doos', varies:'Voorbeelden van Ilanga. De samenstelling kan variëren volgens de voorraad.', confirmation:'Formaat en beschikbaarheid te bevestigen.', busy:'Toevoegen aan de simulatie…', unavailable:'Niet beschikbaar in de simulatie' }
-      : { price:'Prix de simulation', tryCart:'Essayer le panier', noCharge:'Aucun paiement ni expédition.', vendor:'Produit proposé par', terms:'Livraison et retours', vendorTerms:'Consultez les conditions du partenaire pour un achat réel.', official:'Voir la fiche chez le partenaire', intro:'Le produit', collection:'Dans le coffret', varies:'Exemples présentés par Ilanga. La sélection peut varier selon le stock.', confirmation:'Format exact du coffret et disponibilité à confirmer.', busy:'Ajout à la simulation…', unavailable:'Indisponible dans la simulation' }
+      ? { indicative:'Richtprijs van de partner, nog te bevestigen.', price:'Simulatieprijs', tryCart:'In simulatiemandje leggen', noCharge:'Geen betaling of verzending.', vendor:'Verkoop en verzending door', terms:'Levering en retour', vendorTerms:'Bekijk de voorwaarden bij de partner.', official:'Bekijk het product bij de partner', intro:'Het product', collection:'In de doos', varies:'Voorbeelden van Ilanga. De samenstelling kan variëren volgens de voorraad.', confirmation:'Formaat en beschikbaarheid te bevestigen.', busy:'Toevoegen aan de simulatie…', unavailable:'Niet beschikbaar in de simulatie' }
+      : { indicative:'Prix indicatif du partenaire, à confirmer.', price:'Prix de simulation', tryCart:'Ajouter au panier simulé', noCharge:'Aucun paiement ni expédition.', vendor:'Vente et expédition par', terms:'Livraison et retours', vendorTerms:'Consultez les conditions du partenaire pour un achat réel.', official:'Voir la fiche chez le partenaire', intro:'Le produit', collection:'Dans le coffret', varies:'Exemples présentés par Ilanga. La sélection peut varier selon le stock.', confirmation:'Format exact du coffret et disponibilité à confirmer.', busy:'Ajout à la simulation…', unavailable:'Indisponible dans la simulation' }
   const varies = product.slug === 'collection-3-miels-ilanga'
   const officialTerms = product.producer.slug === 'ilanga-nature' ? 'https://www.ilanga-nature.com/livraison' : product.productInformation.sourceUrl
   const photoLabels = locale === 'nl'
@@ -173,13 +173,13 @@ export function ProductQuickView({
             </p>
           ) : null}
 
-          <p data-pdp-desktop data-pdp-price-label>{t.price}</p>
+          <p data-pdp-price-label>{t.price}</p>
           <p data-pdp-price className="mt-3 text-[24px] font-black text-white">
             {formatEuro(selectedFormat.euros)}
           </p>
           {isConfirmationRequired ? (
             <p data-pdp-mobile className="mt-1 text-[11px] font-semibold text-white/45">
-              Prix indicatif partenaire, à confirmer avant paiement
+              {t.indicative}
             </p>
           ) : null}
           {isConfirmationRequired ? (
@@ -257,8 +257,7 @@ export function ProductQuickView({
             className="h-10 w-10 shrink-0 rounded-md border border-white/10 bg-white object-contain p-1"
           />
           <div className="min-w-0 flex-1">
-            <p data-pdp-mobile className="text-[10px] font-bold uppercase text-white/40">Vendu et expédié par</p>
-            <p data-pdp-desktop data-pdp-kicker>{t.vendor}</p>
+            <p data-pdp-kicker className="text-xs font-semibold">{t.vendor}</p>
             <p className="mt-1 text-sm font-semibold text-white/85">{producerName}<span data-pdp-mobile> · Belgique</span></p>
           </div>
           <ChevronRight className="h-4 w-4 text-white/25" aria-hidden="true" />
@@ -277,10 +276,9 @@ export function ProductQuickView({
           className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-lime-300 px-3 py-4 text-[15px] font-black text-[#0B0F15] disabled:opacity-60"
         >
           <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-          <span data-pdp-mobile>{selectedFormat.stock < 1 ? 'Indisponible' : isPending ? 'Ajout en cours...' : 'Ajouter au panier'}</span>
-          <span data-pdp-desktop>{selectedFormat.stock < 1 ? t.unavailable : isPending ? t.busy : t.tryCart}</span>
+          <span>{selectedFormat.stock < 1 ? t.unavailable : isPending ? t.busy : t.tryCart}</span>
         </button>
-        <p data-pdp-desktop data-pdp-disclaimer>{t.noCharge}</p>
+        <p data-pdp-disclaimer>{t.noCharge}</p>
         {productInformation.sourceUrl && <a data-pdp-desktop data-pdp-official href={productInformation.sourceUrl} target="_blank" rel="noopener noreferrer">{t.official} ↗</a>}
       </footer>
         </div>
@@ -352,7 +350,7 @@ export function ProductQuickView({
               onClick={() => addToCart(true)}
               className="flex-1 rounded-xl bg-lime-300 py-3 text-sm font-black text-[#0B0F15]"
             >
-              <span data-pdp-mobile>Ajouter au panier</span><span data-pdp-desktop>{t.tryCart}</span>
+              {t.tryCart}
             </button>
           </div>
         </div>

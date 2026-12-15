@@ -525,6 +525,13 @@ export async function ProjectQuickView({
   const biodexBridge = inlineSupport && process.env.MTC_APP_SURFACE === 'support'
     ? selectProjectBiodexBridge(project.slug, species, locale) : null
   const apiarySheet = inlineSupport && project.is_mock === true && project.slug === MOCK_PROJECT_ANTSIRABE_SLUG
+  const apiaryTrial = apiarySheet ? {
+    fr: { heading: 'Ce que le soutien pourrait financer', action: 'Essayer un soutien' },
+    en: { heading: 'What support could fund', action: 'Try the support journey' },
+    nl: { heading: 'Wat je steun zou kunnen financieren', action: 'Verken het steuntraject' },
+  }[locale === 'en' || locale === 'nl' ? locale : 'fr'] : null
+  const purposeHeading = apiaryTrial?.heading ?? t('detail.support_finances')
+  const purposeText = apiaryTrial ? carnetEditorial?.use ?? supportPurpose : supportPurpose
   const fieldDetail = inlineSupport && !reef && !producerPlan ? projectInlineSupport(project.slug, locale) : undefined
   const followUpAnchor = reef ? 'reef-field-note' : 'suivi'
   const heroMedia = projectHeroMedia(project.slug, coverImage, galleryMedia, locale)
@@ -632,8 +639,8 @@ export async function ProjectQuickView({
         {hasPublishedFunding ? fundingTitle : locale === 'nl' ? 'Steun aan het project' : locale === 'en' ? 'Project support' : 'Soutien au projet'}
       </p>
       <div data-mtc-project-scope-card>
-        <p>{t('detail.support_finances')}</p>
-        <p>{supportPurpose}</p>
+        <p>{purposeHeading}</p>
+        <p>{purposeText}</p>
       </div>
       <p data-mtc-project-funding-context={project.is_mock && !isFundingClosed ? "simulation" : "standard"} className="mb-3 text-xs leading-relaxed text-muted-foreground">
         {!supportAvailable ? supportUnavailableLabel : project.is_mock && !isFundingClosed ? simulatedSupportLabel : fundingSubtext}
@@ -1041,9 +1048,9 @@ export async function ProjectQuickView({
 
                   <div data-mtc-project-scope-inline className="mt-3 rounded-xl bg-white/[0.04] px-3 py-2.5">
                     <p className="text-[10px] font-black uppercase tracking-[0.14em] text-white/30">
-                      {t('detail.support_finances')}
+                      {purposeHeading}
                     </p>
-                    <p data-lz-fiche-copy className="mt-1 text-sm leading-relaxed text-white/55">{reef?.use ?? fundingSubtext}</p>
+                    <p data-lz-fiche-copy className="mt-1 text-sm leading-relaxed text-white/55">{apiaryTrial ? purposeText : reef?.use ?? fundingSubtext}</p>
                   </div>
 
                   {reef && <a href="#reef-field-note" className="inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline underline-offset-4">{reef.journal}</a>}
@@ -1110,8 +1117,8 @@ export async function ProjectQuickView({
             contributionCtaLabel={reef?.supportLabel ?? t('detail.cta_contribute')}
             fieldNotebookAnchor={reef || (inlineSupport && !carnetEligible) ? followUpAnchor : undefined}
             fieldRestorationAnchor={reef ? reefRestorationAnchor : undefined}
-            supportCtaLabel="Choisir une contrepartie"
-            desktopSupportCtaLabel={locale === 'nl' ? 'Kies hoe je steunt' : locale === 'en' ? 'Choose how to support' : 'Choisir un soutien'}
+            supportCtaLabel={apiaryTrial?.action ?? 'Choisir une contrepartie'}
+            desktopSupportCtaLabel={apiaryTrial?.action ?? (locale === 'nl' ? 'Kies hoe je steunt' : locale === 'en' ? 'Choose how to support' : 'Choisir un soutien')}
             desktopFunding={fundingPanel}
             mobileFundingNote={project.is_mock && !isFundingClosed ? simulatedSupportLabel : undefined}
           />
