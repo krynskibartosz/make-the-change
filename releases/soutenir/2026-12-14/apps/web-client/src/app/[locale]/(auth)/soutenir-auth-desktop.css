@@ -336,7 +336,7 @@ body[data-mtc-surface="support"] [data-mtc-auth-glow] { display: none; }
   border: 1px solid var(--lz-line, hsl(var(--border)));
   border-radius: .7rem;
   background: linear-gradient(90deg, #17322444, transparent),
-    url('/images/projects/antsirabe-ruchers-1.jpg') center 53% / cover, var(--lz-surface, hsl(var(--card)));
+    url('/images/lisiaro/media/antsirabe/couverture-700.webp') center 49% / cover #263c30;
 }
 [data-lisiaro-trial-entry] [data-trial-eyebrow] {
   margin: 0 0 .45rem;
