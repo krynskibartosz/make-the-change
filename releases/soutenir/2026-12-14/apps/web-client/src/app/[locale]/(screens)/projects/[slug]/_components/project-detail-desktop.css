@@ -124,6 +124,37 @@ body[data-mtc-surface="support"] [data-project-tab-number] { display: none; }
   }
 }
 
+/* The pinned tabs follow Soutenir's dark chapter surface rather than the
+   nested project's generic modal palette. Keep an opaque fallback. */
+@media (width < 48rem) and (height >= 32rem) and (orientation: portrait) {
+  html.dark[data-lisiaro="support"] body[data-mtc-surface="support"] [data-project-tabs-nav][data-project-tabs-sticky] {
+    background: var(--lz-surface, #192a22);
+    border-block-end-color: var(--lz-line, #3c5044);
+  }
+
+  html.dark[data-lisiaro="support"] body[data-mtc-surface="support"] [data-project-tabs-nav][data-project-tabs-sticky] [role="tab"] {
+    color: var(--lz-muted, #c0d0c4);
+  }
+
+  html.dark[data-lisiaro="support"] body[data-mtc-surface="support"] [data-project-tabs-nav][data-project-tabs-sticky] [role="tab"]:hover {
+    color: var(--lz-text, #f1f5e9);
+  }
+
+  html.dark[data-lisiaro="support"] body[data-mtc-surface="support"] [data-project-tabs-nav][data-project-tabs-sticky] [role="tab"][aria-selected="true"] {
+    color: var(--lz-text, #f1f5e9);
+    background: var(--lz-raised, #22362b);
+    box-shadow: inset 0 -2px var(--lz-action, #d3f2b0);
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (background: color-mix(in srgb, white 96%, transparent)) {
+    html.dark[data-lisiaro="support"] body[data-mtc-surface="support"] [data-project-tabs-nav][data-project-tabs-sticky] {
+      background: color-mix(in srgb, var(--lz-surface, #192a22) 96%, transparent);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+  }
+}
+
 /* A desktop reading layout within the project scroll surface, not an overlay. */
 @media (min-width: 48rem) {
   /* Both direct and intercepted project pages have the same header structure. */
