@@ -322,7 +322,10 @@
   .lz-carnet-home .shop-tail{gap:1px}.lz-carnet-home .shop-close-inner{grid-template-columns:1fr;gap:38px}
 }
 @media(max-width:580px){
-  .lz-carnet-home .shop-chapter{padding:34px 0}.lz-carnet-home .shop-c .shop-surface{width:calc(100% - 24px);padding:23px 15px 14px}
+  .lz-carnet-home .shop-chapter{padding:34px 0}
+  /* The chapter owns the mobile paper; the inner wrap still aligns the cards. */
+  .lz-carnet-home .shop-chapter.shop-c{background:var(--paper)}
+  .lz-carnet-home .shop-c .shop-surface{width:calc(100% - 24px);padding:23px 15px 14px}
   .lz-carnet-home .shop-list{grid-template-columns:1fr;gap:22px}.lz-carnet-home .shop-c .shop-img{aspect-ratio:1.62}
   .lz-carnet-home .shop-meta{padding-top:11px}.lz-carnet-home .shop-kicker{margin-bottom:9px}
   .lz-carnet-home .shop-line{gap:9px}.lz-carnet-home .shop-a .shop-break{display:none}
