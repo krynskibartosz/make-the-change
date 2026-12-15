@@ -894,6 +894,12 @@ export async function ProjectQuickView({
               description={narrativeDescription}
               producerName={project.producer ? producerName : undefined}
               producerLocation={projectLocationLabel ?? undefined}
+              projectEditorial={inlineSupport && (orchardLead || reef) ? {
+                kind: reef ? 'reef' : 'olive',
+                title: projectName,
+                locale,
+                image: sanitizeImageUrl(heroMedia.compact ?? heroMedia.cover) ?? undefined,
+              } : undefined}
             />
           </div>
           <div className="mt-10"><div className="contents" data-mtc-project-inline-funding>{fundingPanel}</div></div>
