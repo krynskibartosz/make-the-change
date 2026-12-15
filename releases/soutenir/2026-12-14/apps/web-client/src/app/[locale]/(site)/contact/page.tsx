@@ -1,5 +1,6 @@
 'use client'
 
+import { LisiaroMarketingCompact } from '@/app/[locale]/(site)/(home)/lisiaro-marketing-compact'
 import { ArrowRight, ArrowUpRight, ChevronLeft, Handshake, HelpCircle, Mail } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useLocale } from 'next-intl'
@@ -45,6 +46,7 @@ export default function ContactPage() {
             <button type="button" onClick={() => router.back()} aria-label={t.back} className="flex h-11 w-11 items-center justify-center rounded-full bg-muted hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
+            <div className="ms-auto"><LisiaroMarketingCompact locale={locale} active="/contact" /></div>
           </div>
         </header>
 

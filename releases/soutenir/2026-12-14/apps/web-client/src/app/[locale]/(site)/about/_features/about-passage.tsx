@@ -1,3 +1,4 @@
+import { LisiaroMarketingCompact } from '@/app/[locale]/(site)/(home)/lisiaro-marketing-compact'
 import { ArrowDown, ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { LisiaroMenuTheme } from '@/app/[locale]/(site)/(home)/lisiaro-menu-theme'
 import { EditorialFooter, EditorialMast } from '@/app/[locale]/_components/editorial-desktop'
@@ -14,7 +15,7 @@ export function AboutPassage({ locale, team, timeline }: { locale: string; team:
       <div className={styles.mobileBar}>
         <Link href="/" aria-label={t.back}><ArrowLeft size={20} aria-hidden="true" /></Link>
         <span>{t.page}</span>
-        <a href="#about-story" className={styles.storyLink}>{t.story}<ArrowDown size={16} aria-hidden="true" /></a>
+        <LisiaroMarketingCompact locale={locale} active="/about" />
       </div>
       <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="about-title">
         <div className={styles.intro}>
@@ -22,6 +23,7 @@ export function AboutPassage({ locale, team, timeline }: { locale: string; team:
           <h1 id="about-title">{t.title}</h1>
           <p className={styles.lead}>{t.intro}</p>
           <Link className={styles.cta} href="/projects">{t.projects}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <a href="#about-story" className={styles.storyLink}>{t.story}<ArrowDown size={16} aria-hidden="true" /></a>
         </div>
         <figure className={styles.figure}>
           {/* biome-ignore lint/performance/noImgElement: this first-party SVG has reserved dimensions and scales without a raster srcset. */}

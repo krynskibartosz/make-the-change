@@ -1,10 +1,10 @@
 export function attachLisiaroMobileMenu(root: HTMLElement, signal: AbortSignal) {
-  const panel = root.querySelector<HTMLDialogElement>('#lisiaro-mobile-menu')
+  const panel = root.querySelector<HTMLDialogElement>('dialog.lz-mobile-menu')
   const compact = root.querySelector<HTMLDetailsElement>('.top-menu')
   const opener = compact?.querySelector<HTMLElement>('summary')
   const closeButton = panel?.querySelector<HTMLButtonElement>('[data-mobile-menu-close]')
   if (!panel || !compact || !opener || !closeButton || typeof panel.showModal !== 'function') return
-  const phone = matchMedia('(max-width:760px), (max-width:1023px) and (hover: none) and (pointer: coarse)')
+  const phone = matchMedia('(max-width: 63.999rem)')
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   let restoreFocus = true
   let scrollPosition: { x: number; y: number } | null = null

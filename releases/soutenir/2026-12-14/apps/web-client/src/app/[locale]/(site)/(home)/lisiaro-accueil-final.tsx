@@ -1,6 +1,6 @@
 import { ANTSIRABE_MEDIA, SASSARI_MEDIA } from '@/lib/media/project-media-roles'
 // French public field journal. The app landing and other locales stay on their existing routes.
-import { LisiaroMobileMenu, LisiaroNavigationLinks } from './lisiaro-navigation-plate'
+import { LisiaroMobileMenu, LisiaroNavigationLinks, LisiaroMenuGlyph } from './lisiaro-navigation-plate'
 import { AccueilInteractions } from './lisiaro-accueil-interactions'
 import './lisiaro-accueil-final.css'
 
@@ -13,7 +13,7 @@ export function LisiaroAccueilFinal() {
 <div className={"links"}><a href={"/fr/projects"}>{"Projets"}</a><a href={"/fr/blog"}>{"Le journal"}</a><a href={"/fr/about"}>{"À propos"}</a><a href={"/fr/partners"}>{"Devenir partenaire"}</a><a href={"/fr/contact"}>{"Contact"}</a></div>
 <div className={"top-actions"}>
 <a className={"app"} href={"/fr/accueil"}>{"Ouvrir l’app "}<span aria-hidden={"true"}>{"↗"}</span></a>
-<details className={"top-menu"}><summary aria-label={"Menu de navigation"}><svg className="menu-touch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M6 9h12M6 15h12" /></svg><svg viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} aria-hidden={"true"}><path className={"menu-open-icon"} d={"M5 8h14M5 16h14"}></path><path className={"menu-close-icon"} d={"M6 6l12 12M18 6 6 18"}></path></svg><span>{"Menu"}</span></summary>
+<details className={"top-menu"}><summary aria-label={"Menu de navigation"}><LisiaroMenuGlyph /><svg viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.6"} strokeLinecap={"round"} aria-hidden={"true"}><path className={"menu-open-icon"} d={"M5 8h14M5 16h14"}></path><path className={"menu-close-icon"} d={"M6 6l12 12M18 6 6 18"}></path></svg><span>{"Menu"}</span></summary>
 <LisiaroNavigationLinks /></details></div>
 </nav></header>
 <LisiaroMobileMenu />
