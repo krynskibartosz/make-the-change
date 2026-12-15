@@ -1,7 +1,7 @@
 # Build branch dédiée à Netlify. Pas de modification de la production Vercel.
 [build]
   base = "releases/soutenir/2026-12-14"
-  command = "pnpm --filter @make-the-change/core build && pnpm --filter @make-the-change/web-client build"
+  command = "test \"$MTC_LISIARO_PREVIEW\" = 1 && test \"$MTC_APP_SURFACE\" = support && test \"$NEXT_PUBLIC_MTC_DATA_SOURCE\" = mock && pnpm --filter @make-the-change/core build && pnpm --filter @make-the-change/web-client build"
   publish = "apps/web-client/.next"
 
 [build.environment]
@@ -12,3 +12,6 @@
   for = "/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
