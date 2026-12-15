@@ -2,10 +2,36 @@ import { describe, expect, it } from 'vitest'
 import { getSurfaceRedirect } from './app-surface'
 
 describe('entrées Soutenir et Learn', () => {
-  it.each(['/fr/learn', '/fr/learn/courses/abc', '/fr/academy/a/b', '/fr/kinnu-v2'])(
-    'sort %s du parcours Soutenir',
+  it.each([
+    ['/fr/learn', '/fr/learn'],
+    ['/en/learn/', '/en/learn'],
+    ['/nl/learn/atlas/alphabet-du-vivant', '/nl/learn/atlas/alphabet-du-vivant'],
+    ['/fr/learn/courses/academy-le-pouvoir-du-soleil', '/fr/learn/courses/academy-le-pouvoir-du-soleil'],
+    ['/en/learn/parcours/pollinisateurs', '/en/learn/parcours/pollinisateurs'],
+    ['/fr/academy', '/fr/academy'],
+    ['/nl/academy', '/nl/academy'],
+  ])('restaure %s sur le chemin correspondant de l’Atlas', (path, target) => {
+    const destination = `https://lisiaro-atlas.vercel.app${target}`
+    expect(getSurfaceRedirect(path, 'support')).toBe(destination)
+    expect(getSurfaceRedirect(path, 'support', 'HEAD')).toBe(destination)
+    expect(getSurfaceRedirect(path, 'learn')).toBeNull()
+  })
+
+  it.each(['/fr/academy/a/b', '/fr/kinnu-v2', '/fr/learn//autre', '/learn'])(
+    'garde le repli existant pour %s',
     (path) => expect(getSurfaceRedirect(path, 'support')).toBe('/fr/projects'),
   )
+
+  it('ne redirige pas une soumission ou un DELETE vers l’Atlas', () => {
+    expect(getSurfaceRedirect('/fr/learn', 'support', 'POST')).toBe('/fr/projects')
+    expect(getSurfaceRedirect('/nl/academy', 'support', 'DELETE')).toBe('/nl/projects')
+  })
+
+  it('ne traite pas une URL ou une query injectée comme un chemin Atlas valide', () => {
+    expect(getSurfaceRedirect('//host.example/fr/learn', 'support')).toBeNull()
+    expect(getSurfaceRedirect('/fr/learn?token=example', 'support')).toBeNull()
+    expect(getSurfaceRedirect('/fr/learn/%2f%2fother.example', 'support')).toBe('/fr/projects')
+  })
 
   it.each(['/fr/projects/some-project', '/fr/advantages', '/fr/profile/biodex/abc'])(
     'préserve %s dans Soutenir',
