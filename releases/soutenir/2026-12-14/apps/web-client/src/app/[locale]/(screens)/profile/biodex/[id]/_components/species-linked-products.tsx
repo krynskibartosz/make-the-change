@@ -25,8 +25,8 @@ export function SpeciesLinkedProducts({ producers }: SpeciesLinkedProductsProps)
   if (!allProducts.length || !mainProducer) return null
 
   return (
-    <section className='mt-2'>
-      <div className='px-5'>
+    <section className='mt-2' data-species-related-rail='products'>
+      <div className='px-5' data-species-rail-inset>
         <p className='text-[11px] font-black uppercase tracking-[0.16em] text-white/35'>
           Savoir-faire partenaire
         </p>
@@ -38,7 +38,7 @@ export function SpeciesLinkedProducts({ producers }: SpeciesLinkedProductsProps)
 
       <ul
         className='mt-3 flex snap-x gap-3 overflow-x-auto overscroll-x-contain px-5 scroll-pl-5 pb-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden m-0 list-none'
-        aria-label='Produits du partenaire'
+        aria-label='Produits du partenaire' data-species-rail-inset
       >
         {allProducts.map((product) => {
           const imageUrl = sanitizeImageUrl(product.image_url)
@@ -72,7 +72,7 @@ export function SpeciesLinkedProducts({ producers }: SpeciesLinkedProductsProps)
         })}
       </ul>
 
-      <div className='px-5'>
+      <div className='px-5' data-species-rail-inset>
         <Link
           href={`/producers/${mainProducer.producerSlug}`}
           className='mt-1 flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] py-2.5 text-sm font-semibold text-white/55 active:bg-white/[0.07]'

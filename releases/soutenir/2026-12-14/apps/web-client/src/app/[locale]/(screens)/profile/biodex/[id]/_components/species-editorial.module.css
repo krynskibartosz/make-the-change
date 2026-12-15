@@ -119,3 +119,46 @@
 .keyFacts { margin-block:1.15rem; }
 .keyFacts h3 { font-weight:740;font-size:.96rem;margin-block-end:.65rem; }
 .carnetLinkPhoto { flex:none;inline-size:3.75rem;block-size:2.8rem;object-fit:cover;border-radius:.32rem; }
+
+/* The desktop keeps the original inline reading rhythm; phones read one group at a time. */
+@media (min-width:64rem) {
+  .ecologyList,.ecologyList > li { display:inline; }
+}
+
+@media (width < 64rem) {
+  .ecologyIndexLabel,.ecologySeparator { display:none; }
+  .ecologyFacts {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    margin-block-start:1rem;
+    font-family:var(--font-inter,Inter),system-ui,sans-serif;
+  }
+  .ecologyFacts > div + div {
+    border-block-start:1px solid var(--chapter-rule);
+    margin-block-start:1.05rem;
+    padding-block-start:1rem;
+  }
+  .ecologyFacts dt { font-size:1rem;line-height:1.35;margin-block-end:.45rem; }
+  .ecologyFacts dd { font-size:.9375rem;line-height:1.52; }
+  .ecologyList { list-style:disc outside;margin:0;padding-inline-start:1.1em; }
+  .ecologyList > li + li { margin-block-start:.26em; }
+  .ecologyList > li::marker { color:var(--chapter-focus); }
+
+  .ecologyChapter:focus-visible { outline:0; }
+  .ecologyChapter:focus-visible > h2 {
+    text-decoration:underline .085em var(--chapter-focus);
+    text-underline-offset:.18em;
+  }
+
+  /* These two rails are already inside the carnet’s gutter. */
+  .carnetRelated > :global([data-species-related-rail="species"]) { margin-inline:0; }
+  .carnetRelated > :global([data-species-related-rail="products"]) > :global([data-species-rail-inset]) {
+    padding-inline:0;
+    scroll-padding-inline-start:0;
+  }
+  .carnetRelated > :global([data-species-related-rail]) > ul a:focus-visible {
+    outline:2px solid var(--chapter-focus);
+    outline-offset:-2px;
+    border-radius:.6rem;
+  }
+}
