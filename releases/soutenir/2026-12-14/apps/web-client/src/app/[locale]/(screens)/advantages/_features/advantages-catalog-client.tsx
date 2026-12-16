@@ -50,7 +50,7 @@ export function AdvantagesCatalogClient({ advantages, filter, locale }: Props) {
             <ul data-mtc-advantage-grid className="m-0 list-none p-0">
               {advantages.map((advantage) => (
                 <li key={advantage.id}>
-                  {advantage.status === 'coming_soon' ? <UpcomingAdvantageCard advantage={advantage} /> :
+                  {advantage.status === 'coming_soon' ? <UpcomingAdvantageCard advantage={advantage} locale={locale} /> :
                     advantage.type === 'experience' ? <AvailableExperienceCard advantage={advantage} locale={locale} /> :
                       <AvailableAdvantageCard advantage={advantage} locale={locale} />}
                 </li>

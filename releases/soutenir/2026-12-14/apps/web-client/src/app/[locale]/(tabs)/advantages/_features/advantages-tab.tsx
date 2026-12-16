@@ -172,7 +172,7 @@ export function AdvantagesOffers({ data, locale, membership }: { data: Advantage
             <ul className="m-0 list-none p-0">
               {upcomingAdvantages.map((advantage) => (
                 <li key={advantage.id}>
-                  <UpcomingAdvantageCard advantage={advantage} />
+                  <UpcomingAdvantageCard advantage={advantage} locale={locale} />
                 </li>
               ))}
             </ul>
