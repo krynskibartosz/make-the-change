@@ -1,0 +1,22 @@
+.thumbnail,.catalogue,.detail { display:inline-grid; flex:none; color:hsl(var(--foreground)); min-inline-size:0; }
+.thumbnail { inline-size:2.25rem; }
+.catalogue { inline-size:min(100%,4.5rem); }
+.detail { inline-size:min(100%,8rem); max-inline-size:100%; align-self:start; }
+.tile {
+  position:relative; display:grid; overflow:hidden; place-items:center;
+  inline-size:100%; aspect-ratio:1; border-radius:.45rem;
+  border:1px solid color-mix(in srgb,hsl(var(--foreground)) 29%,hsl(var(--background)));
+  background:color-mix(in srgb,hsl(var(--foreground)) 7%,hsl(var(--background)));
+}
+.detail .tile { aspect-ratio:3/2; }
+.tile svg {
+  inline-size:55%; block-size:55%; fill:none; stroke:currentColor; stroke-width:1.55;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+.photo { object-fit:cover; }
+.caption {
+  margin-block-start:.24rem; max-inline-size:100%;
+  color:currentColor; font-size:.685rem; line-height:1.15;
+  text-align:center; overflow-wrap:anywhere;
+}
+@media(min-width:640px){.catalogue{inline-size:min(100%,5.75rem)}}

@@ -1,6 +1,7 @@
 'use client'
 
 import { PendingMark } from '@/components/lisiaro/loading-states'
+import { SupportRewardVisual, hasSupportRewardVisual } from '@/components/lisiaro/support-reward-visual'
 import { useStripeSandboxCheckout } from '@/lib/lisiaro/stripe-sandbox-client'
 import { verifySupportWindow } from '@/app/[locale]/(screens)/projects/_actions/verify-support-window'
 import { useFlowStepFocus } from '@/hooks/use-flow-step-focus'
@@ -16,7 +17,7 @@ import {
   FieldLabel,
   Input,
 } from '@make-the-change/core/ui'
-import { Activity, ArrowLeft, Bug, Camera, CheckCircle2, ChevronRight, Cloud, Droplet, Droplets, Fish, Flower2, Gift, Grid3X3, Leaf, Lock, Mail, MapPin, PackageCheck, TreePine, Waves } from 'lucide-react'
+import { Activity, ArrowLeft, Bug, Camera, CheckCircle2, ChevronRight, Cloud, Droplet, Droplets, Fish, Flower2, Gift, Grid3X3, Leaf, Lock, Mail, MapPin, TreePine, Waves } from 'lucide-react'
 import { DesktopCheckoutHeader } from '../../_components/shared/desktop-checkout-header'
 import { MobileSheet } from '../../_components/shared/mobile-sheet'
 import { motion } from 'framer-motion'
@@ -149,12 +150,14 @@ function NextStepLine({
 function AfterSupportBlock({
   summary,
   selectedTier,
+  rewardVisual,
   species,
   onOpenRewards,
   onOpenTracking,
 }: {
   summary: SupportCheckoutSummary
   selectedTier: SupportRewardTier | null
+  rewardVisual: React.ReactNode
   species: ProjectSpecies[]
   onOpenRewards: () => void
   onOpenTracking: () => void
@@ -203,9 +206,7 @@ function AfterSupportBlock({
             onClick={onOpenRewards}
             className="flex w-full items-center gap-3 border-b border-white/[0.06] px-4 py-3.5 text-left active:bg-white/[0.03]"
           >
-            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/[0.055] text-lime-300">
-              <PackageCheck className="h-4 w-4" />
-            </div>
+            {rewardVisual}
             <div className="min-w-0 flex-1">
               <p className="text-[13px] font-black text-white">{summary.rewardStatusLabel}</p>
               <p className="mt-0.5 text-[11px] leading-snug text-white/40">
@@ -286,11 +287,13 @@ function AfterSupportBlock({
 function IncludedSummary({
   summary,
   selectedTier,
+  rewardVisual,
   species,
   onOpen,
 }: {
   summary: SupportCheckoutSummary
   selectedTier: SupportRewardTier | null
+  rewardVisual: React.ReactNode
   species: ProjectSpecies[]
   onOpen: () => void
 }) {
@@ -311,9 +314,7 @@ function IncludedSummary({
         </div>
         {selectedTier?.rewardLabel ? (
           <div className="flex items-start gap-3">
-            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-white/[0.055] text-lime-300">
-              <PackageCheck className="h-3.5 w-3.5" />
-            </div>
+            {rewardVisual}
             <div className="min-w-0 flex-1">
               <p className="text-[13px] font-black text-white">{summary.rewardStatusLabel}</p>
               <p className="text-[11px] leading-snug text-white/40">
@@ -364,6 +365,7 @@ function RewardsSheet({
   onClose,
   summary,
   selectedTier,
+  rewardVisual,
   species,
   amount,
 }: {
@@ -371,6 +373,7 @@ function RewardsSheet({
   onClose: () => void
   summary: SupportCheckoutSummary
   selectedTier: SupportRewardTier | null
+  rewardVisual: React.ReactNode
   species: ProjectSpecies[]
   amount: number
 }) {
@@ -402,7 +405,7 @@ function RewardsSheet({
             Contrepartie
           </p>
           <div className="mt-2 flex items-center gap-2.5">
-            <PackageCheck className="h-5 w-5 text-lime-300" />
+            {rewardVisual}
             <p className="text-[15px] font-black text-white">{summary.rewardStatusLabel}</p>
           </div>
           <p className="mt-1 text-sm leading-relaxed text-white/50">
@@ -705,6 +708,9 @@ export function ProjectSupportOneFlow({
     }),
     [amountEur, selectedTier, renounceReward],
   )
+  const includedRewardVisual = hasSupportRewardVisual(selectedTier) && checkoutSummary.rewardLabel
+    ? <SupportRewardVisual slug={project.slug} reward={selectedTier} locale={locale} />
+    : null
   const checkoutSpecies: ProjectSpecies[] = []
 
   const impactItems = useMemo(() => buildProjectImpactItems({
@@ -1165,9 +1171,12 @@ export function ProjectSupportOneFlow({
                           )}
                         >
                           <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="text-sm font-black text-white">{tier.title}</p>
-                              <p className="mt-1 text-[12px] leading-relaxed text-white/45">{tier.description}</p>
+                            <div className="flex min-w-0 items-start gap-2">
+                              <SupportRewardVisual slug={project.slug} reward={tier} locale={locale} />
+                              <div className="min-w-0 [overflow-wrap:anywhere]">
+                                <p className="text-sm font-black text-white">{tier.title}</p>
+                                <p className="mt-1 text-[12px] leading-relaxed text-white/45">{tier.description}</p>
+                              </div>
                             </div>
                             <span className="shrink-0 text-base font-black tabular-nums text-lime-300">
                               {formatAmountNumber(tier.amount)} €
@@ -1257,6 +1266,7 @@ export function ProjectSupportOneFlow({
 
               <AfterSupportBlock
                 summary={checkoutSummary}
+                rewardVisual={includedRewardVisual}
                 selectedTier={selectedTier}
                 species={checkoutSpecies}
                 onOpenRewards={() => setSheet('rewards')}
@@ -1298,6 +1308,7 @@ export function ProjectSupportOneFlow({
               {/* Ce qui est inclus — liste plate */}
               <IncludedSummary
                 summary={checkoutSummary}
+                rewardVisual={includedRewardVisual}
                 selectedTier={selectedTier}
                 species={checkoutSpecies}
                 onOpen={() => setSheet('rewards')}
@@ -1479,7 +1490,16 @@ export function ProjectSupportOneFlow({
               presentation === 'page' ? 'pt-2' : '',
             )}
           >
-            {isMockDataSource ? <DemoCheckoutSuccess slug={project.slug} coverImage={project.coverImage} amount={formatAmountNumber(amountEur)} /> : (
+            {isMockDataSource ? <DemoCheckoutSuccess
+              slug={project.slug}
+              coverImage={project.coverImage}
+              amount={formatAmountNumber(amountEur)}
+              reward={checkoutSummary.rewardLabel ? (
+                <div className="flex items-center justify-center gap-2 [overflow-wrap:anywhere]">
+                  {includedRewardVisual}<span>{checkoutSummary.rewardLabel}</span>
+                </div>
+              ) : null}
+            /> : (
             <div className="relative flex flex-col items-center overflow-x-hidden px-4 pt-16 pb-6 [@media(max-height:800px)]:pt-10 [@media(max-height:800px)]:pb-4">
 
               <motion.h1
@@ -1566,7 +1586,7 @@ export function ProjectSupportOneFlow({
                   </div>
                   {checkoutSummary.rewardLabel ? (
                     <div className="flex items-center gap-3 rounded-xl bg-white/[0.04] px-3.5 py-2.5">
-                      <PackageCheck className="h-4 w-4 shrink-0 text-lime-300" />
+                      {includedRewardVisual}
                       <p className="text-[13px] font-black text-white">Contrepartie en préparation</p>
                       <p className="ml-auto text-[10.5px] text-white/35">{checkoutSummary.rewardLabel}</p>
                     </div>
@@ -1651,6 +1671,7 @@ export function ProjectSupportOneFlow({
         items={impactItems}
       />
       <RewardsSheet
+        rewardVisual={includedRewardVisual}
         isOpen={sheet === 'rewards'}
         onClose={() => setSheet(null)}
         summary={checkoutSummary}

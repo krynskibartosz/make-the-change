@@ -1,6 +1,7 @@
 import { isContributionType, isSupportType } from './_utils/project-type-guards'
 import { producerSupportTierCopy } from './_utils/producer-support-copy'
 import { knownRewardImage } from '@/lib/media/product-media-role'
+import { SupportRewardVisual, hasSupportRewardVisual } from '@/components/lisiaro/support-reward-visual'
 import { projectHeroMedia } from '@/lib/media/project-media-roles'
 import { PublishedEditorialDetails } from '@/components/lisiaro/published-editorial-details'
 import type { CatalogueItem } from '@/lib/lisiaro/lisiaro-data'
@@ -229,8 +230,8 @@ function OverviewUseCaseRow({
 
 function EditorialRewardRow({
   href,
-  imageSrc,
-  imageAlt,
+  visual,
+  visualLayout,
   eyebrow,
   title,
   description,
@@ -241,8 +242,8 @@ function EditorialRewardRow({
   badgeLabel,
 }: {
   href: string
-  imageSrc?: string | null
-  imageAlt?: string
+  visual?: ReactNode
+  visualLayout?: 'photo' | 'illustration'
   eyebrow: string
   title: string
   description: string
@@ -256,20 +257,10 @@ function EditorialRewardRow({
     <Link
       href={href}
       data-project-reward-row
-      data-project-reward-layout={imageSrc ? 'photo' : 'text'}
-      className={`group grid gap-4 border-b border-white/[0.08] px-4 py-5 transition-colors hover:bg-white/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-lime-400/60 sm:items-center sm:px-5 ${imageSrc ? 'grid-cols-[72px_minmax(0,1fr)] sm:grid-cols-[92px_minmax(0,1fr)_auto]' : 'grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto]'}`}
+      data-project-reward-layout={visualLayout ?? 'text'}
+      className={`group grid gap-4 border-b border-white/[0.08] px-4 py-5 transition-colors hover:bg-white/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-lime-400/60 sm:items-center sm:px-5 ${visual ? 'grid-cols-[72px_minmax(0,1fr)] sm:grid-cols-[92px_minmax(0,1fr)_auto]' : 'grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto]'}`}
     >
-      {imageSrc ? (
-        <div data-project-reward-media className="relative grid h-[72px] w-[72px] place-items-center overflow-hidden rounded-lg bg-white/[0.04] sm:h-[92px] sm:w-[92px]">
-          <Image
-            src={imageSrc}
-            alt={imageAlt ?? title}
-            fill
-            sizes="(max-width: 639px) 72px, 92px"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
-          />
-        </div>
-      ) : null}
+      {visual ? <div data-project-reward-media>{visual}</div> : null}
 
       <div data-project-reward-copy className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
@@ -297,7 +288,7 @@ function EditorialRewardRow({
         ) : null}
       </div>
 
-      <div data-project-reward-action className={`flex items-center justify-between border-t border-white/[0.06] pt-3 sm:col-span-1 sm:block sm:border-0 sm:pt-0 sm:text-right ${imageSrc ? 'col-span-2' : 'col-span-1'}`}>
+      <div data-project-reward-action className={`flex items-center justify-between border-t border-white/[0.06] pt-3 sm:col-span-1 sm:block sm:border-0 sm:pt-0 sm:text-right ${visual ? 'col-span-2' : 'col-span-1'}`}>
         <p className="hidden text-2xl font-black tabular-nums text-lime-300 sm:block">{amount}</p>
         <span className="inline-flex items-center gap-1 text-[12px] font-black text-white/50 transition-colors group-hover:text-white sm:mt-3">
           {ctaLabel}
@@ -720,7 +711,6 @@ export async function ProjectQuickView({
             <EditorialRewardRow
               key={option.id}
               href={getDonationOptionHref(project.slug, option.id)}
-              imageSrc={null}
               eyebrow="Contribution"
               title={option.name}
               description={
@@ -742,7 +732,6 @@ export async function ProjectQuickView({
           <>
             <EditorialRewardRow
               href={supportPath}
-              imageSrc={null}
               eyebrow={faqLabels.rewardNone}
               title={locale === 'en' ? 'Custom amount' : locale === 'nl' ? 'Vrij bedrag' : 'Montant au choix'}
               description="Vous choisissez votre montant, sans livraison. Les nouvelles du terrain restent accessibles sur la fiche du projet."
@@ -760,12 +749,12 @@ export async function ProjectQuickView({
               <EditorialRewardRow
                 key={tier.id}
                 href={getSupportTierHref(project.slug, tier)}
-                imageSrc={
-                  tier.rewardType === 'none'
-                    ? null
-                    : knownRewardImage(project.slug, tier)
-                }
-                imageAlt={tier.rewardLabel ?? tier.title}
+                visual={hasSupportRewardVisual(tier)
+                  ? <SupportRewardVisual slug={project.slug} reward={tier} locale={locale} variant="catalogue" />
+                  : null}
+                visualLayout={hasSupportRewardVisual(tier)
+                  ? knownRewardImage(project.slug, tier) ? 'photo' : 'illustration'
+                  : undefined}
                 eyebrow={tier.rewardType === 'physical' ? faqLabels.rewardPhysical : tier.rewardType === 'experience' ? faqLabels.rewardExperience : faqLabels.rewardNone}
                 title={project.is_mock === true ? producerSupportTierCopy(tier, locale).title : tier.title}
                 description={tier.description}

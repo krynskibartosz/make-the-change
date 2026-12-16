@@ -1,12 +1,11 @@
 'use client'
 
-import { LisiaroDomainIcon } from '@/components/lisiaro/domain-icon'
+import { SupportRewardVisual } from '@/components/lisiaro/support-reward-visual'
 
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import { ArrowRight, Info, Package } from 'lucide-react'
+import { ArrowRight, Info } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import { support } from '@make-the-change/core'
-import { MOCK_PROJECT_ANTSIRABE_SLUG, MOCK_PROJECT_MANAKARA_SLUG } from '@/lib/mock/mock-ids'
 import type { SupportRewardTier } from '@/types/project'
 import { useStripeSandboxCheckout } from '@/lib/lisiaro/stripe-sandbox-client'
 import { verifySupportWindow } from '@/app/[locale]/(screens)/projects/_actions/verify-support-window'
@@ -66,20 +65,7 @@ const strings = {
   },
 } as const
 
-const boxMiel = '/new-product-img-to-integrate/ilanga-collection-3-miels.webp'
 const stableTiers: SupportRewardTier[] = []
-function RewardVisual({ tier, slug }: { tier: SupportRewardTier; slug: string }) {
-  if (tier.rewardType === 'experience' || tier.rewardType === 'digital') {
-    return <span className={styles.media}><LisiaroDomainIcon name="experience" size={20} /></span>
-  }
-  if (tier.rewardType !== 'physical') return null
-  return <span aria-hidden className={styles.media}>
-    {tier.id === 'box-miel' && tier.rewardLabel === 'Box miel Ilanga' &&
-      (slug === MOCK_PROJECT_ANTSIRABE_SLUG || slug === MOCK_PROJECT_MANAKARA_SLUG)
-      ? <img src={boxMiel} alt="" width={36} height={36} />
-      : <Package size={18} />}
-  </span>
-}
 
 export function CompactSupportDemo({ project, initialTierId, initialAmount, onClose, headingRef, fixedStripeTestHref }: {
   project: { slug: string; name: string; type: Parameters<typeof support.getSupportRules>[0]; coverImage?: string | null; supportRewardTiers?: SupportRewardTier[] | null }
@@ -186,7 +172,7 @@ export function CompactSupportDemo({ project, initialTierId, initialAmount, onCl
           </label>
           {tiers.map(item=><label key={item.id} className={styles.option}>
             <input type="radio" name="compact-support-tier" value={item.id} checked={selected===item.id} onChange={()=>select(item.id)} />
-            <span className={styles.label}><RewardVisual tier={item} slug={project.slug}/><span><strong>{producerSupportTierCopy(item, language).title}</strong><small>{item.rewardType==='physical'?t.item:item.rewardType==='experience'||item.rewardType==='digital'?t.experience:t.none}</small></span></span>
+            <span className={styles.label}><SupportRewardVisual reward={item} slug={project.slug} locale={language} /><span><strong>{producerSupportTierCopy(item, language).title}</strong><small>{item.rewardType==='physical'?t.item:item.rewardType==='experience'||item.rewardType==='digital'?t.experience:t.none}</small></span></span>
             <strong>{money.format(item.amount)}</strong>
           </label>)}
           {!selected&&error&&<p id="compact-support-error" role="alert" className={styles.error}>{error}</p>}
@@ -200,6 +186,11 @@ export function CompactSupportDemo({ project, initialTierId, initialAmount, onCl
             <div className={styles.presets}>{[50,75,100,150].filter(n=>n>=min&&n<=max).slice(0,3).map(n=><button key={n} type="button" aria-pressed={amount===n} onClick={()=>{setDraft(String(n));setError('')}}>{money.format(n)}</button>)}</div>
             <p id="compact-support-amount-error" role="alert" className={styles.error}>{error}</p>
           </> : tier ? <>
+            {hasReward && keep && (
+              <span className={styles.selectedVisual}>
+                <SupportRewardVisual reward={tier} slug={project.slug} locale={language} variant="detail" />
+              </span>
+            )}
             <h3>{hasReward ? rewardName : t.none}</h3>
             {hasReward && <><label className={styles.keep}><input type="checkbox" checked={keep} onChange={e=>{ const include = e.currentTarget.checked; setRewardChoice(prev => ({ ...prev, [tier.id]: include })) }}/>{t.include}</label><p>{t.unchanged}</p></>}
           </> : <p>{t.noSelection}</p>}
@@ -209,7 +200,7 @@ export function CompactSupportDemo({ project, initialTierId, initialAmount, onCl
         <div className={styles.grid}>
           <dl className={styles.recap}>
             <div><dt>{t.option}</dt><dd>{tierCopy?.title ?? t.free}</dd></div>
-            <div><dt>{t.reward}</dt><dd>{hasReward && keep && tier ? <RewardVisual tier={tier} slug={project.slug}/> : null}
+            <div><dt>{t.reward}</dt><dd><SupportRewardVisual reward={tier} slug={project.slug} locale={language} included={hasReward && keep} />
               {hasReward ? <span>{rewardName} · {keep ? t.included : t.removed}{experience && keep ? <small className={styles.rewardNote}>{t.experience} · {t.noReservation}</small> : null}</span> : t.noReward}
             </dd></div>
           </dl>
@@ -224,7 +215,13 @@ export function CompactSupportDemo({ project, initialTierId, initialAmount, onCl
         {!stripe.enabled && <FixedStripeTestOption href={fixedStripeTestHref} locale={language} />}
         <button className={styles.secondary + " " + styles.edit} type="button" onClick={goChoose} disabled={submitting}>{t.back}</button>
       </>}
-      {complete && <div className={styles.result}>{project.coverImage&&<img src={project.coverImage} width={116} height={116} alt=""/>}<p>{experience && keep ? t.noReservation + ' ' : ''}{t.noAfter}</p></div>}
+      {complete && <div className={styles.result}>
+        <SupportRewardVisual reward={tier} slug={project.slug} locale={language} included={hasReward && keep} />
+        <div>
+          {hasReward && keep && <p className={styles.resultName}>{rewardName}</p>}
+          <p>{experience && keep ? t.noReservation + ' ' : ''}{t.noAfter}</p>
+        </div>
+      </div>}
     </div>
     <footer className={styles.foot}>
       {!complete && <p className={styles.footNote}><Info size={16} aria-hidden="true" />{t.noPay}</p>}
