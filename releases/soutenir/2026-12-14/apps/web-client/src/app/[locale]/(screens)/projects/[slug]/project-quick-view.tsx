@@ -561,7 +561,7 @@ export async function ProjectQuickView({
 
       {producerHref ? (
         <Link
-          href={producerHref}
+          href={process.env.MTC_LISIARO_PREVIEW === '1' && process.env.MTC_APP_SURFACE === 'support' && project.slug ? { pathname: producerHref, query: { projet: project.slug } } : producerHref}
           className="group flex w-full cursor-pointer items-center gap-4 py-4 transition-all duration-200 hover:bg-white/[0.03] active:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-lime-400/60"
         >
           {producerLogoMark(48)}

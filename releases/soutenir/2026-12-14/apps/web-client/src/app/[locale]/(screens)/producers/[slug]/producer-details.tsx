@@ -25,7 +25,8 @@ import { PartnerMethodPlate } from './_components/partner-method-plate'
 import { CtaFinal } from './_components/cta-final'
 import { MissionSection } from './_components/mission-section'
 import { ProducerAdvantagesSection } from './_components/producer-advantages-section'
-import { ProducerChapterNav } from './_components/producer-chapter-nav'
+import { ProducerChapterNav, ProducerMobileChapterNav } from './_components/producer-chapter-nav'
+import { mobileProducerChapters } from './_components/producer-mobile-chapters'
 import { ProducerHero } from './_components/producer-hero'
 import { ProductsSection } from './_components/products-section'
 import { ProjectsSection } from './_components/projects-section'
@@ -45,9 +46,10 @@ type ProducerDetailsProps = {
   producer: PublicProducer
   producerAdvantages: Advantage[]
   enablePhotoGallery?: boolean
+  enableMobileChapters?: boolean
 }
 
-export function ProducerDetails({ producer, producerAdvantages, enablePhotoGallery = false }: ProducerDetailsProps) {
+export function ProducerDetails({ producer, producerAdvantages, enablePhotoGallery = false, enableMobileChapters = false }: ProducerDetailsProps) {
   const locale = useLocale()
   const desktop = partnerWords(locale)
   const galleryPhotos = enablePhotoGallery ? partnerGalleryPhotos(producer.slug, producer.visualAssets?.story, locale) : []
@@ -80,6 +82,12 @@ export function ProducerDetails({ producer, producerAdvantages, enablePhotoGalle
     { id: 'producer-products', label: 'Les produits', desktopLabel: producer.products.length ? desktop.shop : desktop.programs, show: Boolean(producer.products.length || producer.partnerCatalogOverview?.families.length) },
   ].filter(chapter => chapter.show)
 
+  const mobileChapters = enableMobileChapters ? mobileProducerChapters(locale, chapters.length, {
+    practices: Boolean(producer.proofCards?.length),
+    projects: producer.projects.length > 0,
+    products: producer.products.length > 0,
+  }) : []
+
   return (
     <div className="lz-producer bg-[#0B0F15] text-white pb-8" data-partner-carnet data-partner-slug={producer.slug}>
       {/* 1. Hero immersif */}
@@ -95,7 +103,9 @@ export function ProducerDetails({ producer, producerAdvantages, enablePhotoGalle
         trustLine={trustLine}
         featuredProject={featuredProject}
         hasProjects={producer.projects.length > 0}
+        overviewAnchor={mobileChapters.length > 0}
       />
+      {mobileChapters.length > 0 ? <ProducerMobileChapterNav chapters={mobileChapters} locale={locale} /> : null}
       <PartnerFacts producer={producer} locale={locale} officialSite={isTrilogy ? 'https://www.trilogyoceanrestoration.org/' : undefined} />
 
       <div className="lz-producer-layout mx-auto mt-6 w-full max-w-[70rem] md:mt-10 md:px-6 lg:px-10">
