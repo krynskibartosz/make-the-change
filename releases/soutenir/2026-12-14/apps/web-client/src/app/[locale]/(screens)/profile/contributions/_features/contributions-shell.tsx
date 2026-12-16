@@ -4,6 +4,7 @@ import { ChevronLeft } from 'lucide-react'
 import '../contributions-desktop.css'
 import type { PropsWithChildren, ReactNode } from 'react'
 import { useEffect } from 'react'
+import { useRestoreSupportPosition } from './history-support-link'
 import { useRouter } from '@/i18n/navigation'
 
 type ContributionsShellProps = PropsWithChildren<{
@@ -13,6 +14,7 @@ type ContributionsShellProps = PropsWithChildren<{
 
 export function ContributionsShell({ title = 'Historique', children, desktop }: ContributionsShellProps) {
   const router = useRouter()
+  useRestoreSupportPosition()
 
   const handleBack = () => {
     if (typeof window !== 'undefined' && window.history.length > 1) {

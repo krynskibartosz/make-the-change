@@ -1106,7 +1106,9 @@ export async function ProjectQuickView({
             contributionCtaLabel={reef?.supportLabel ?? t('detail.cta_contribute')}
             fieldNotebookAnchor={reef || (inlineSupport && !carnetEligible) ? followUpAnchor : undefined}
             fieldRestorationAnchor={reef ? reefRestorationAnchor : undefined}
-            supportCtaLabel={apiaryTrial?.action ?? 'Choisir une contrepartie'}
+            supportCtaLabel={apiaryTrial?.action ?? (project.is_mock === true && !isContributionProject
+              ? locale === 'nl' ? 'Bekijk de opties voor steun' : locale === 'en' ? 'See support options' : 'Voir les options de soutien'
+              : 'Choisir une contrepartie')}
             desktopSupportCtaLabel={apiaryTrial?.action ?? (locale === 'nl' ? 'Kies hoe je steunt' : locale === 'en' ? 'Choose how to support' : 'Choisir un soutien')}
             desktopFunding={fundingPanel}
             mobileFundingNote={project.is_mock && !isFundingClosed ? simulatedSupportLabel : undefined}

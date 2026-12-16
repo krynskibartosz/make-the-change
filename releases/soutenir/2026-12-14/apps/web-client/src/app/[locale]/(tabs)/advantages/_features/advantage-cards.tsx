@@ -1,6 +1,7 @@
 import { NavigationPending } from '@/components/lisiaro/navigation-pending'
 import { ArrowRight, ChevronRight } from 'lucide-react'
-import { CurrencyAmount } from '@/components/currency'
+import { ImpactCreditValue } from '@/components/currency/impact-credit-value'
+import { impactCopy, benefitTitle } from '@/components/currency/impact-credit-copy'
 import { Link } from '@/i18n/navigation'
 import { photoSrcSet } from '@/lib/media/photo-srcset'
 import type { Advantage } from '@/app/[locale]/(screens)/advantages/_features/mock-advantages'
@@ -34,21 +35,17 @@ export function AvailableAdvantageCard({ advantage, locale }: { advantage: Advan
           {advantage.partner}
         </span>
         <span className="mt-1.5 block text-lg font-bold leading-snug text-white" data-mtc-advantage-title>
-          {advantage.title}
+          {benefitTitle(advantage, locale)}
         </span>
         <span data-benefit-desktop data-benefit-fact>{discountFact(advantage, locale, copy)}</span>
         <span data-benefit-desktop data-benefit-card-line>
-          <CurrencyAmount kind="impactCredits" value={advantage.priceCredits} showLabel />
+          <ImpactCreditValue value={advantage.priceCredits} locale={locale} />
           <span>{copy.seeDiscount} <ArrowRight size={15} aria-hidden /></span>
         </span>
         <span data-benefit-handheld className="mt-2 flex flex-wrap items-center gap-1.5 text-sm font-black text-lime-300" data-lisiaro-benefit-cost>
-          <span>Débloquer la remise</span>
+          <span>{copy.seeDiscount}</span>
           <span aria-hidden="true">·</span>
-          <CurrencyAmount
-            kind="impactCredits"
-            value={advantage.priceCredits}
-            className="text-sm font-black"
-          />
+          <ImpactCreditValue value={advantage.priceCredits} locale={locale} />
         </span>
       </span>
     <NavigationPending /></Link>
@@ -57,7 +54,6 @@ export function AvailableAdvantageCard({ advantage, locale }: { advantage: Advan
 
 export function AvailableExperienceCard({ advantage, locale }: { advantage: Advantage; locale: string }) {
   const copy = desktopCopy(locale)
-  const availableSlots = advantage.slots?.filter((s) => s.status !== 'full').length ?? 0
 
   return (
     <Link data-lz-pending-link=""
@@ -74,7 +70,7 @@ export function AvailableExperienceCard({ advantage, locale }: { advantage: Adva
           className="h-full w-full object-cover"
         />
         <span className="absolute left-2 top-2 rounded-full bg-black/50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white/75 backdrop-blur-sm">
-          <span data-benefit-handheld>Expérience</span><span data-benefit-desktop data-benefit-badge>{copy.experience}</span>
+          <span data-benefit-handheld>{copy.experience}</span><span data-benefit-desktop data-benefit-badge>{copy.experience}</span>
         </span>
       </div>
       <span className="mt-5 block px-1" data-mtc-advantage-copy>
@@ -83,7 +79,7 @@ export function AvailableExperienceCard({ advantage, locale }: { advantage: Adva
           {advantage.partner}
         </span>
         <span className="mt-1.5 block text-lg font-bold leading-snug text-white" data-mtc-advantage-title>
-          {advantage.title}
+          {benefitTitle(advantage, locale)}
         </span>
         {advantage.details && (
           <span data-benefit-fact className="mt-1 block text-[12px] font-medium text-white/45">
@@ -91,24 +87,14 @@ export function AvailableExperienceCard({ advantage, locale }: { advantage: Adva
           </span>
         )}
         <span data-benefit-desktop data-benefit-card-line>
-          <CurrencyAmount kind="impactCredits" value={advantage.priceCredits} showLabel />
+          <ImpactCreditValue value={advantage.priceCredits} locale={locale} />
           <span>{copy.seeExperience} <ArrowRight size={15} aria-hidden /></span>
         </span>
         <span data-benefit-handheld className="mt-2 flex flex-wrap items-center gap-1.5 text-sm font-black text-lime-300" data-lisiaro-benefit-cost>
-          <span>Réserver</span>
+          <span>{impactCopy(locale).cost}</span>
           <span aria-hidden="true">·</span>
-          <CurrencyAmount
-            kind="impactCredits"
-            value={advantage.priceCredits}
-            className="text-sm font-black"
-          />
+          <ImpactCreditValue value={advantage.priceCredits} locale={locale} />
         </span>
-        {availableSlots > 0 && (
-          <span data-benefit-handheld className="mt-1 block text-[12px] font-medium text-white/40">
-            {availableSlots} créneau{availableSlots > 1 ? 'x' : ''} disponible
-            {availableSlots > 1 ? 's' : ''}
-          </span>
-        )}
       </span>
     <NavigationPending /></Link>
   )
@@ -151,7 +137,7 @@ export function UpcomingAdvantageCard({ advantage }: { advantage: Advantage }) {
           {advantage.partner}
         </span>
         <span className="mt-1 block text-sm font-bold leading-snug text-white">
-          {advantage.title}
+          {benefitTitle(advantage, locale)}
         </span>
         <span className="mt-1 block text-[12px] font-medium leading-snug text-white/48">
           Dates et réservation à confirmer.

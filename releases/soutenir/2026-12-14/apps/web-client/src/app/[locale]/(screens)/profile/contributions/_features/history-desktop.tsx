@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { ArrowRight, BookOpen, ChevronDown, FlaskConical } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
+import { HistorySupportLink, useRestoreSupportFilter } from './history-support-link'
 import { HistoryThumbnail } from './history-thumbnail'
 import { EmptyArt } from '@/components/lisiaro/empty-art'
 import { SupportDesktopBreadcrumb, SupportDesktopNavigation } from '@/app/[locale]/_components/support-desktop-navigation'
@@ -90,6 +91,7 @@ export function HistoryDesktop({
   const language = locale === 'en' || locale === 'nl' ? locale : 'fr'
   const t = COPY[language]
   const [filter, setFilter] = useState<Filter>('all')
+  useRestoreSupportFilter('desktop', setFilter)
   const [expanded, setExpanded] = useState<string|null>(null)
   const sorted = [...entries].sort((a,b) => Date.parse(b.date) - Date.parse(a.date))
   const visible = filter === 'all' ? sorted : sorted.filter(entry => entry.kind === filter)
@@ -133,17 +135,23 @@ export function HistoryDesktop({
               const isOpen = expanded === key
               const amount = entry.euros > 0 ? amounts.format(entry.euros) : entry.points > 0 ? `${units.format(entry.points)} ${t.credits}` : t.noAmount
               const date = Number.isFinite(Date.parse(entry.date)) ? dates.format(new Date(entry.date)) : null
-              return <li key={key} className="lz-h-entry">
-                <button type="button" className="lz-h-row" aria-expanded={isOpen} aria-controls={`lz-history-${key}`} onClick={()=>setExpanded(isOpen?null:key)}>
+              const row = <>
                   <HistoryThumbnail kind={entry.kind} src={entry.thumbnail} />
                   <span className="lz-h-entry-text">
                     <strong>{entry.title || t.fallback}</strong>
                     <span className="lz-h-meta">{t.entryKinds[KINDS.indexOf(entry.kind)]}{date&&<> <span aria-hidden="true">·</span> <time dateTime={entry.date}>{date}</time></>}</span>
                   </span>
                   <span className="lz-h-entry-value"><strong>{amount}</strong><span className="lz-h-status" data-simulated={entry.simulated || undefined}>{entry.simulated?t.simulation:t.example}</span></span>
-                  <ChevronDown size={16} aria-hidden="true" className="lz-h-expand" />
-                </button>
-                <div id={`lz-history-${key}`} hidden={!isOpen} className="lz-h-entry-detail">{entry.simulated?t.simulationDetail:t.exampleDetail}</div>
+              </>
+              return <li key={key} className="lz-h-entry">
+                {entry.kind === 'support' ? <HistorySupportLink supportId={entry.id} surface="desktop" filter={filter} className="lz-h-row no-underline">
+                  {row}<ArrowRight size={16} aria-hidden="true" className="lz-h-expand" />
+                </HistorySupportLink> : <>
+                  <button type="button" className="lz-h-row" aria-expanded={isOpen} aria-controls={`lz-history-${key}`} onClick={()=>setExpanded(isOpen?null:key)}>
+                    {row}<ChevronDown size={16} aria-hidden="true" className="lz-h-expand" />
+                  </button>
+                  <div id={`lz-history-${key}`} hidden={!isOpen} className="lz-h-entry-detail">{entry.simulated?t.simulationDetail:t.exampleDetail}</div>
+                </>}
               </li>
             })}
           </ul> : !activityUnavailable && <div className={filter==='all' ? 'lz-h-empty text-center' : 'lz-h-empty'}>

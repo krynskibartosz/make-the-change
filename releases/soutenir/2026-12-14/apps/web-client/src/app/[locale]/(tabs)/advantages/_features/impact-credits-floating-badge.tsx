@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
-import { formatCompact } from '@/lib/formatters'
-import { CurrencyIcon } from '@/components/currency'
+import { useLocale } from 'next-intl'
+import { ImpactCreditValue } from '@/components/currency/impact-credit-value'
 
 export function ImpactCreditsFloatingBadge({ impactCredits }: { impactCredits: number }) {
+  const locale = useLocale()
   const [visible, setVisible] = useState(false)
   const sentinelRef = useRef<HTMLDivElement>(null)
 
@@ -30,16 +31,14 @@ export function ImpactCreditsFloatingBadge({ impactCredits }: { impactCredits: n
       <Link
         href="/advantages/balance"
         prefetch={false}
-        aria-label={`Solde : ${impactCredits} Crédits Impact`}
+        aria-hidden={!visible}
+        tabIndex={visible ? 0 : -1}
         className={cn(
           'fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] left-1/2 z-50 flex h-9 -translate-x-1/2 items-center gap-1.5 rounded-full border lisiaro-header-credits px-3 transition-all duration-300',
           visible ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
       >
-        <CurrencyIcon kind="impactCredits" className="h-3.5 w-3.5" />
-        <span className="text-xs font-semibold tabular-nums">
-          {formatCompact(impactCredits)}
-        </span>
+        <ImpactCreditValue value={impactCredits} locale={locale} className="text-xs font-semibold" />
       </Link>
     </div>
   )

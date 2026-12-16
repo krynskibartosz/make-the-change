@@ -4,8 +4,8 @@ import { PendingMark } from '@/components/lisiaro/loading-states'
 import '@/styles/soutenir-commerce-desktop.css'
 
 import { photoSrcSet } from '@/lib/media/photo-srcset'
-import { ArrowLeft, Calendar, Check, ChevronRight, Info, Sparkles } from 'lucide-react'
-import { useState, useTransition } from 'react'
+import { ArrowLeft, Check, ChevronRight, Sparkles, X } from 'lucide-react'
+import { type RefObject, useRef, useState, useTransition } from 'react'
 import { useLocale } from 'next-intl'
 import type {
   Advantage,
@@ -15,16 +15,19 @@ import {
   redeemAdvantageAction,
   reserveExperienceAction,
 } from '@/app/[locale]/(screens)/products/_features/mock-commerce-actions'
-import { CurrencyAmount } from '@/components/currency'
+import { ImpactCreditValue } from '@/components/currency/impact-credit-value'
+import { impactCopy, sampleDate, benefitTitle } from '@/components/currency/impact-credit-copy'
 import { OrganizationLogo } from '@/components/lisiaro/organization-logo'
-import { MobileSheet } from '@/components/ui/mobile-sheet'
+import { Dialog, DialogBackdrop, DialogClose, DialogDescription, DialogPopup, DialogPortal, DialogTitle } from '@make-the-change/core/ui'
 import { Link, useRouter } from '@/i18n/navigation'
-import { buildExperienceCalendarUrl } from '../../_features/experience-calendar'
+import { ExperienceLocation } from './experience-location'
 import { ExperienceSlotPicker } from './experience-slot-picker'
 import './experience-desktop.css'
 import './discount-desktop.css'
 import './advantage-desktop.css'
 import './benefit-photo-light.css'
+
+type TrialLocation = { city: string; address?: string }
 
 type Props = {
   advantage: Advantage
@@ -51,6 +54,7 @@ export function AdvantageDetail({
 }: Props) {
   const router = useRouter()
   const locale = useLocale()
+  const t = impactCopy(locale)
   const [isConfirming, setIsConfirming] = useState(false)
   const [redemptionError, setRedemptionError] = useState('')
   const [unlocked, setUnlocked] = useState(initialUnlocked)
@@ -63,11 +67,15 @@ export function AdvantageDetail({
   )
   const [isConfirmSheetOpen, setIsConfirmSheetOpen] = useState(false)
   const [reservationError, setReservationError] = useState('')
+  const reviewTrigger = useRef<HTMLButtonElement>(null)
+  const reviewHeading = useRef<HTMLHeadingElement>(null)
+  const receiptHeading = useRef<HTMLHeadingElement>(null)
   const [reservationId, setReservationId] = useState<string | null>(initialReservationId ?? null)
   const [reservedSlotId, setReservedSlotId] = useState<string | null>(initialReservedSlotId ?? null)
 
   const isSoon = advantage.status === 'coming_soon'
   const isExperience = advantage.type === 'experience'
+  const trialLocation = { city: advantage.location, ...(advantage.address ? { address: advantage.address } : {}) }
   const isDiscount = advantage.type === 'discount'
   const discountBps = advantage.simulationDiscountBps
   const discountPercent = isDiscount && typeof discountBps === 'number' && discountBps > 0 && discountBps <= 10000
@@ -110,10 +118,11 @@ export function AdvantageDetail({
   }
 
   function confirmReservation() {
-    if (!selectedSlotId) return
+    if (!selectedSlotId || !hasEnoughImpactCredits || isPending || isReserved) return
     setReservationError('')
     startTransition(async () => {
-      const result = await reserveExperienceAction(advantage.id, selectedSlotId)
+      const result = await reserveExperienceAction(advantage.id, selectedSlotId).catch(() => null)
+      if (!result) { setReservationError(t.errors.failed); return }
       if (result.ok) {
         setReservationId(result.reservationId)
         setReservedSlotId(selectedSlotId)
@@ -121,13 +130,7 @@ export function AdvantageDetail({
         setIsConfirmSheetOpen(false)
         router.refresh()
       } else {
-        const messages = {
-          auth: 'Ta session a expiré. Reconnecte-toi pour continuer.',
-          insufficient: 'Ton solde ne suffit plus pour ce créneau.',
-          invalid: 'Cette expérience n’est plus disponible.',
-          slot_not_found: 'Ce créneau n’est plus disponible. Choisis-en un autre.',
-          already_reserved: 'Tu as déjà enregistré une réservation pour cette expérience.',
-        }
+        const messages = t.errors
         setReservationError(messages[result.error])
       }
     })
@@ -165,47 +168,38 @@ export function AdvantageDetail({
           <div className="mtc-cover-fade absolute inset-0 bg-gradient-to-t from-[#0B0F15] via-[#0B0F15]/20 to-transparent" />
           {advantage.isTemporaryVisual && <span data-adv-desktop data-adv-image-note>{experienceCopy.visual}</span>}
           <span data-mtc-media className="absolute bottom-4 left-4 rounded-full bg-black/70 px-3 py-1 text-[10px] font-black uppercase text-lime-300">
-            {advantage.imageBadge ? `${advantage.imageBadge} · Réduction partenaire` : 'Expérience'}
+            {isExperience ? t.experience : discountCopy.kicker}
           </span>
         </div>
         </div>
 
         <div data-mtc-purchase-summary>
         <div data-experience-intro={isExperience ? "" : undefined} data-discount-intro={isDiscount ? "" : undefined} className="px-4 pt-5">
-          {isExperience && <p className="lz-experience-kicker">Expérience partenaire</p>}
+          {isExperience && <p className="lz-experience-kicker">{t.experience}</p>}
           {isDiscount && <p className="lz-discount-kicker">{discountCopy.kicker}</p>}
-          <h1 className="text-[25px] font-black leading-tight text-white">{advantage.title}</h1>
+          <h1 className="text-[25px] font-black leading-tight text-white">{benefitTitle(advantage, locale)}</h1>
           {isExperience && advantage.description && <p data-adv-desktop data-adv-lead>{advantage.description}</p>}
           {advantage.details && (
             <p data-experience-detail className="mt-2 text-[13px] font-medium text-white/50">{advantage.details}</p>
           )}
           <div data-experience-wallet={isExperience ? "" : undefined} data-discount-mobile-cost={isDiscount ? "" : undefined} className="mt-3">
-            <CurrencyAmount
-              kind="impactCredits"
-              value={advantage.priceCredits}
-              className="text-[18px] font-black"
-            />
-            {isExperience && <span className="lz-experience-credit-label">Crédits Impact</span>}
+            {isExperience && <p className="lz-experience-kicker">{t.cost}</p>}
+            <ImpactCreditValue value={advantage.priceCredits} locale={locale} className="text-[18px] font-black" />
+            {isExperience && !isReserved && <p className="mt-2 text-sm leading-relaxed">{t.warning}</p>}
           </div>
-          {isConnected && (
-            <p data-discount-balance={isDiscount ? "" : undefined} className="mt-2 text-[12px] font-medium text-white/45">
-              {isReserved ? (
-                <span className="inline-flex items-center gap-1.5 text-lime-300/70">
-                  <Check className="h-3 w-3" aria-hidden="true" />
-                  Réservé · solde restant : {balance.toLocaleString('fr-FR')} CI
-                </span>
-              ) : (
-                <>Solde disponible : {balance.toLocaleString('fr-FR')} Crédits Impact</>
-              )}
+          {isConnected && !isReserved && (
+            <p data-discount-balance={isDiscount ? "" : undefined} className="mt-2 text-sm font-medium">
+              {t.before} : <ImpactCreditValue value={balance} locale={locale} />
             </p>
           )}
+          {isExperience && <Link href="/advantages/balance" prefetch={false} className="inline-flex min-h-11 items-center underline">{t.help}</Link>}
         </div>
 
         {isSoon && (
           <div data-experience-soon={isExperience ? "" : undefined} data-discount-soon={isDiscount ? "" : undefined} className="mx-4 mt-5 flex gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
             <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-lime-300" aria-hidden="true" />
             <p className="text-sm font-semibold text-white/60">
-              {isExperience ? "Bientôt disponible. Aucun Crédit Impact ne sera débité avant confirmation d’un créneau." :
+              {isExperience ? t.soon :
                 "Remise actuellement indisponible. Aucun crédit ne peut être utilisé pour cette offre."}
             </p>
           </div>
@@ -245,9 +239,11 @@ export function AdvantageDetail({
           <ChevronRight className="h-4 w-4 text-white/25" aria-hidden="true" />
         </Link>
 
+        {isExperience && <div data-lz-experience-location className="px-4 pt-4"><ExperienceLocation location={trialLocation} locale={locale} /></div>}
+
         <div data-experience-booking={isExperience ? "" : undefined} data-discount-offer={isDiscount ? "" : undefined} className="lz-experience-booking">
-          {isExperience && <p className="lz-experience-kicker">{isReserved || isSoon ? 'Réservation' : experienceCopy.panel}</p>}
-          {isExperience && !isSoon && !isReserved && <p data-adv-desktop data-adv-disclaimer>{experienceCopy.disclaimer}</p>}
+          {isExperience && <p className="lz-experience-kicker">{t.trial}</p>}
+          {isExperience && !isSoon && !isReserved && <p data-adv-desktop data-adv-disclaimer>{t.warning}</p>}
           {isDiscount && !isSoon && (
             <div className="lz-discount-value">
               <p className="lz-discount-kicker">{discountCopy.offer}</p>
@@ -258,7 +254,7 @@ export function AdvantageDetail({
             </div>
           )}
         <div data-mtc-purchase-slots className="px-4 pt-7 [&:empty]:hidden">
-          {isExperience && !isReserved && advantage.slots && advantage.slots.length > 0 && (
+          {isExperience && !isSoon && !isReserved && isConnected && hasEnoughImpactCredits && advantage.slots && advantage.slots.length > 0 && (
             <ExperienceSlotPicker
               slots={advantage.slots}
               selectedSlotId={selectedSlotId}
@@ -267,13 +263,15 @@ export function AdvantageDetail({
           )}
 
           {isExperience && !isSoon && !isReserved && !advantage.slots?.length && (
-            <p className="lz-experience-unavailable">{experienceCopy.empty}</p>
+            <p className="lz-experience-unavailable">{t.unavailable}</p>
           )}
           {isExperience && isReserved && (
             <ReservationSuccess
-              reservationId={reservationId}
+              locale={locale}
+              balance={balance}
               slot={reservedSlot}
-              advantage={advantage}
+              location={trialLocation}
+              titleRef={receiptHeading}
             />
           )}
         </div>
@@ -284,42 +282,31 @@ export function AdvantageDetail({
           <div className="flex w-full justify-center rounded-2xl bg-white/5 py-4 text-[15px] font-black text-white/30">
             Bientôt disponible
           </div>
-        ) : isExperience && isReserved && reservedSlot ? (
-          <a
-            href={buildExperienceCalendarUrl(reservedSlot, advantage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] py-4 text-[15px] font-black text-white"
-          >
-            <Calendar className="h-4 w-4" aria-hidden="true" />
-            Ajouter au calendrier
-          </a>
+        ) : isExperience && isReserved ? (
+          <Link href="/advantages/balance" prefetch={false} className="flex min-h-11 justify-center rounded-xl border py-3 font-bold">{t.wallet}</Link>
         ) : isExperience && !isConnected ? (
           <Link
             href={`/login?returnTo=${encodeURIComponent(returnToExperience)}`}
             className="flex w-full justify-center rounded-2xl bg-lime-300 py-4 text-[15px] font-black text-[#0B0F15]"
           >
-            <span data-adv-legacy>Se connecter pour réserver</span>
-            <span data-adv-desktop>{experienceCopy.login}</span>
+            {t.login}
           </Link>
-        ) : isExperience && !selectedSlotId ? (
-          <div className="flex w-full flex-col items-center gap-0.5 rounded-2xl bg-white/5 py-4">
-            <span className="text-[15px] font-black text-white/30">Sélectionner un créneau</span>
-            <span className="text-[11px] font-medium text-white/20">pour continuer</span>
-          </div>
         ) : isExperience && !hasEnoughImpactCredits ? (
-          <div className="text-center text-[14px] font-bold text-white/50">
-            Solde insuffisant · {missing.toLocaleString('fr-FR')} CI manquants
+          <div className="text-center text-sm font-bold">
+            <p>{t.zero}</p>
+            <ImpactCreditValue value={missing} locale={locale} />
+            <Link href="/advantages" className="ml-3 inline-flex min-h-11 items-center underline">{t.other}</Link>
           </div>
+        ) : isExperience && !selectedSlotId ? (
+          <p className="rounded-xl py-4 text-center text-sm font-bold">{t.choose}</p>
         ) : isExperience ? (
-          <button
-            type="button"
-            onClick={() => { setReservationError(''); setIsConfirmSheetOpen(true) }}
-            className="flex w-full justify-center rounded-2xl bg-lime-300 py-4 text-[15px] font-black text-[#0B0F15]"
-          >
-            <span data-adv-legacy>Réserver · {advantage.priceCredits.toLocaleString('fr-FR')} CI</span>
-            <span data-adv-desktop>{experienceCopy.action} · {creditCost} CI</span>
-          </button>
+          <div>
+            <p className="mb-2 text-center text-sm">{t.after} : <ImpactCreditValue value={balance - advantage.priceCredits} locale={locale} /></p>
+            <button ref={reviewTrigger} type="button" onClick={() => { setReservationError(''); setIsConfirmSheetOpen(true) }}
+              className="flex min-h-11 w-full justify-center rounded-2xl bg-lime-300 py-4 text-[15px] font-black text-[#0B0F15]">
+              {t.review}
+            </button>
+          </div>
         ) : unlocked && advantage.productSlug && !initialUsed ? (
           <Link
             href={`/products/${advantage.productSlug}`}
@@ -341,14 +328,14 @@ export function AdvantageDetail({
           </Link>
         ) : !hasEnoughImpactCredits ? (
           <div className="text-center text-[14px] font-bold text-white/50">
-            Solde insuffisant · {missing.toLocaleString('fr-FR')} CI manquants
+            {t.zero} · <ImpactCreditValue value={missing} locale={locale} />
           </div>
         ) : isConfirming ? (
           <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
             <p className="text-center text-[13px] font-black text-white">Confirmer l'utilisation</p>
             <p className="mt-1 text-center text-[12px] text-white/50">
-              -{advantage.priceCredits.toLocaleString('fr-FR')} CI · solde restant :{' '}
-              {(balance - advantage.priceCredits).toLocaleString('fr-FR')} CI
+              <ImpactCreditValue value={-advantage.priceCredits} locale={locale} /> · {t.after} :{' '}
+              <ImpactCreditValue value={balance - advantage.priceCredits} locale={locale} />
             </p>
             <div className="mt-3 flex gap-2">
               <button
@@ -378,7 +365,6 @@ export function AdvantageDetail({
           </button>
         ) : null}
       </footer>
-          {isExperience && !isSoon && !isReserved && <p data-adv-legacy className="lz-experience-disclosure">Réservation d’essai, sans blocage d’un créneau réel.</p>}
           {isDiscount && <p className="lz-discount-disclosure">{discountCopy.simulation}</p>}
           {isDiscount && advantage.productSlug && !unlocked && !initialUsed && <Link data-adv-desktop data-adv-product href={`/products/${advantage.productSlug}`}>{experienceCopy.product} ↗</Link>}
         </div>
@@ -387,15 +373,15 @@ export function AdvantageDetail({
 
         <div data-mtc-purchase-description className="flex flex-col gap-7 px-4 pt-7">
           <section>
-            <h2 className="text-base font-black text-white"><span data-adv-legacy>Ce que tu obtiens</span><span data-adv-desktop>{isExperience ? experienceCopy.visit : locale === 'fr' ? 'Ce que la remise couvre' : discountCopy.offer}</span></h2>
+            <h2 className="text-base font-black text-white">{isExperience ? t.visit : discountCopy.offer}</h2>
             <p className="mt-2 text-[14px] font-medium leading-relaxed text-white/60">
               {advantage.whatYouGet}
             </p>
           </section>
           <section>
-            <h2 className="text-base font-black text-white"><span data-adv-legacy>Comment ça marche</span><span data-adv-desktop>{experienceCopy.steps}</span></h2>
+            <h2 className="text-base font-black text-white">{t.steps}</h2>
             <ol className="mt-3 flex flex-col gap-3 pl-0">
-              {advantage.howItWorks.map((step, index) => (
+              {(isExperience && advantage.isTemporaryVisual ? t.list : advantage.howItWorks).map((step, index) => (
                 <li key={step} className="flex items-start gap-3">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-lime-300/15 text-[11px] font-black text-lime-300">
                     {index + 1}
@@ -406,9 +392,9 @@ export function AdvantageDetail({
             </ol>
           </section>
           <section>
-            <h2 className="text-base font-black text-white"><span data-adv-legacy>Conditions</span><span data-adv-desktop>{experienceCopy.terms}</span></h2>
+            <h2 className="text-base font-black text-white">{t.terms}</h2>
             <ul className="mt-2 flex flex-col gap-1 pl-0">
-              {advantage.conditions.map((condition) => (
+              {(isExperience && advantage.isTemporaryVisual ? t.termsList : advantage.conditions).map((condition) => (
                 <li key={condition} className="text-[13px] font-medium text-white/45">
                   · {condition}
                 </li>
@@ -420,168 +406,91 @@ export function AdvantageDetail({
 
 
 
-      <MobileSheet
-        isOpen={isConfirmSheetOpen}
-        onClose={() => setIsConfirmSheetOpen(false)}
-        title="Confirmer la réservation"
+      <Dialog
+        open={isConfirmSheetOpen}
+        onOpenChange={value => { if (!value && !isPending) setIsConfirmSheetOpen(false) }}
       >
-        {selectedSlot && (
-          <ReservationConfirmContent
-            slot={selectedSlot}
-            advantage={advantage}
-            balance={balance}
-            isPending={isPending}
-            error={reservationError}
-            onConfirm={confirmReservation}
-            onCancel={() => setIsConfirmSheetOpen(false)}
-          />
-        )}
-      </MobileSheet>
+        <DialogPortal>
+          <DialogBackdrop className="fixed inset-0 z-[110] bg-black/70" />
+          <DialogPopup
+            data-mtc-ui
+            initialFocus={reviewHeading}
+            finalFocus={() => receiptHeading.current ?? reviewTrigger.current ?? true}
+            className="fixed inset-x-0 bottom-0 z-[120] mx-auto max-h-[92dvh] max-w-lg overflow-y-auto overscroll-contain rounded-t-2xl border border-white/10 bg-background px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 text-foreground shadow-2xl sm:inset-x-4 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:px-6"
+          >
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <DialogTitle ref={reviewHeading} tabIndex={-1} className="text-xl font-black">{t.reviewTitle}</DialogTitle>
+              <DialogClose aria-label={t.close} disabled={isPending} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border">
+                <X size={18} aria-hidden="true" />
+              </DialogClose>
+            </div>
+            <DialogDescription className="mb-3 rounded-xl bg-white/[0.07] p-3 text-sm font-medium">{t.warning}</DialogDescription>
+            {selectedSlot && <ReservationConfirmContent
+              slot={selectedSlot}
+              advantage={advantage}
+              balance={balance}
+              locale={locale}
+              location={trialLocation}
+              isPending={isPending}
+              error={reservationError}
+              onConfirm={confirmReservation}
+              onCancel={() => setIsConfirmSheetOpen(false)}
+            />}
+          </DialogPopup>
+        </DialogPortal>
+      </Dialog>
     </div>
   )
 }
 
-function ReservationSuccess({
-  reservationId,
-  slot,
-  advantage,
-}: {
-  reservationId: string | null
+function ReservationSuccess({ locale, balance, slot, location, titleRef }: {
+  locale: string
+  balance: number
   slot: ExperienceSlot | null
-  advantage: Advantage
+  location: TrialLocation
+  titleRef: RefObject<HTMLHeadingElement | null>
 }) {
-  return (
-    <div className="flex flex-col gap-3">
-      <div className="rounded-2xl border border-lime-300/20 bg-lime-300/[0.07] px-4 py-4">
-        <div className="flex items-start gap-3">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lime-300/20">
-            <Check className="h-4 w-4 text-lime-300" aria-hidden="true" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-[13px] font-black text-lime-300">Réservation d’essai enregistrée</p>
-            {slot && (
-              <p className="mt-1 text-[13px] font-medium text-white/70">
-                {slot.dateLabel} · {slot.timeLabel}
-              </p>
-            )}
-            <p className="mt-0.5 text-[12px] font-medium text-white/45">
-              {advantage.address ?? advantage.location}
-            </p>
-            {reservationId && (
-              <p className="mt-2 text-[11px] font-medium text-white/30">Réf. {reservationId}</p>
-            )}
-            <p className="mt-2 text-[11px] font-medium text-white/35">
-              Aucun créneau réel n’a été bloqué.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {slot && (
-        <a
-          href={buildExperienceCalendarUrl(slot, advantage)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] px-4 py-3 transition-opacity active:opacity-70"
-        >
-          <Calendar className="h-4 w-4 shrink-0 text-white/40" aria-hidden="true" />
-          <span className="flex-1 text-[14px] font-semibold text-white/70">
-            Ajouter au calendrier
-          </span>
-          <ChevronRight className="h-4 w-4 text-white/25" aria-hidden="true" />
-        </a>
-      )}
-    </div>
-  )
+  const t = impactCopy(locale)
+  const date = slot && sampleDate(slot, locale)
+  return <section data-lz-credit-receipt className="space-y-2 rounded-2xl border border-lime-300/20 bg-lime-300/[0.07] p-4">
+    <h2 ref={titleRef} tabIndex={-1} className="flex items-center gap-2 text-base font-black"><Check size={18} aria-hidden="true" />{t.saved}</h2>
+    <p>{t.after} : <ImpactCreditValue value={balance} locale={locale} /></p>
+    {date && slot && <p>{t.time} : <time dateTime={slot.startsAt}>{date.date}</time> · {date.time}</p>}
+    <Link href="/advantages/balance" prefetch={false} className="inline-flex min-h-11 items-center underline">{t.wallet}</Link>
+    <ExperienceLocation location={location} locale={locale} />
+    <p>{t.past}</p>
+  </section>
 }
 
-function ReservationConfirmContent({
-  slot,
-  advantage,
-  balance,
-  isPending,
-  error,
-  onConfirm,
-  onCancel,
-}: {
+function ReservationConfirmContent({ slot, advantage, balance, locale, location, isPending, error, onConfirm, onCancel }: {
   slot: ExperienceSlot
   advantage: Advantage
   balance: number
+  locale: string
+  location: TrialLocation
   isPending: boolean
   error: string
   onConfirm: () => void
   onCancel: () => void
 }) {
-  const balanceAfter = balance - advantage.priceCredits
-
-  return (
-    <div className="flex flex-col gap-5 pb-2 pt-1">
-      <div className="flex items-start gap-3 rounded-xl bg-white/[0.04] px-4 py-3">
-        <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-white/40" aria-hidden="true" />
-        <div>
-          <p className="text-[14px] font-black text-white">{slot.dateLabel}</p>
-          <p className="text-[12px] font-medium text-white/55">{slot.timeLabel}</p>
-          <p className="mt-0.5 text-[12px] font-medium text-white/40">
-            {advantage.address ?? advantage.location}
-          </p>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-2 rounded-xl bg-white/[0.04] px-4 py-3">
-        <div className="flex items-center justify-between">
-          <span className="text-[13px] font-medium text-white/55">Solde actuel</span>
-          <span className="text-[13px] font-black text-white/70">
-            {balance.toLocaleString('fr-FR')} CI
-          </span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-[13px] font-medium text-white/55">Coût</span>
-          <span className="text-[13px] font-black text-amber-300">
-            − {advantage.priceCredits.toLocaleString('fr-FR')} CI
-          </span>
-        </div>
-        <div className="my-1 border-t border-white/[0.06]" />
-        <div className="flex items-center justify-between">
-          <span className="text-[13px] font-medium text-white/55">Solde après</span>
-          <span className="text-[13px] font-black text-lime-300">
-            {balanceAfter.toLocaleString('fr-FR')} CI
-          </span>
-        </div>
-      </div>
-
-      <div className="flex items-start gap-2">
-        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/25" aria-hidden="true" />
-        <p className="text-[11px] font-medium leading-relaxed text-white/35">
-          Cette réservation est simulée. La confirmation met à jour ton solde dans Lisiaro, sans bloquer de créneau réel.
-        </p>
-      </div>
-
-      {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
-      <div className="flex gap-2">
-        <button
-          type="button"
-          onClick={onCancel}
-          disabled={isPending}
-          className="flex-1 rounded-xl border border-white/10 py-3.5 text-[14px] font-bold text-white/65 disabled:opacity-50"
-        >
-          Annuler
-        </button>
-        <button
-          type="button"
-          onClick={onConfirm}
-          disabled={isPending}
-          className="flex-1 rounded-xl bg-lime-300 py-3.5 text-[14px] font-black text-[#0B0F15] disabled:opacity-60"
-        >
-          {isPending ? (
-            <span className="flex items-center justify-center gap-2">
-              <PendingMark />
-              Réservation...
-            </span>
-          ) : (
-            `Confirmer · ${advantage.priceCredits.toLocaleString('fr-FR')} CI`
-          )}
-        </button>
-      </div>
+  const t = impactCopy(locale)
+  const { date, time } = sampleDate(slot, locale)
+  const remaining = balance - advantage.priceCredits
+  const amounts = [[t.before, balance], [t.used, -advantage.priceCredits], [t.after, remaining]] as const
+  return <div data-lz-credit-review className="flex flex-col gap-3 pb-2">
+    <div><p className="font-bold">{benefitTitle(advantage, locale)}</p><p><time dateTime={slot.startsAt}>{date}</time> · {time}</p></div>
+    <ExperienceLocation location={location} locale={locale} />
+    <dl className="space-y-1 rounded-xl bg-white/[0.04] p-3 text-sm">
+      {amounts.map(([label, amount]) => <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 py-1 last:border-t last:font-black">
+        <dt>{label}</dt><dd><ImpactCreditValue value={amount} locale={locale} /></dd>
+      </div>)}
+    </dl>
+    {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+    <div className="flex flex-wrap gap-2">
+      <button type="button" onClick={onCancel} disabled={isPending} className="min-h-11 flex-1 rounded-xl border px-3 py-2 text-sm font-bold">{t.cancel}</button>
+      <button type="button" onClick={onConfirm} disabled={isPending || remaining < 0} className="min-h-11 flex-1 rounded-xl bg-lime-300 px-3 py-2 text-sm font-black text-[#0B0F15] disabled:opacity-60">
+        {isPending ? <><PendingMark /> {t.pending}</> : t.confirm}
+      </button>
     </div>
-  )
+  </div>
 }

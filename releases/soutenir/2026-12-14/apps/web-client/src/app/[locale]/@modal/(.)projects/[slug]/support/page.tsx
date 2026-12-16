@@ -2,8 +2,7 @@ import { stripeTestPaymentHrefForSoutenir } from '@/app/[locale]/(site)/revue-st
 import { ProjectCompleted } from '@/components/lisiaro/project-completed'
 import { notFound } from 'next/navigation'
 import { getLocale } from 'next-intl/server'
-import { FullScreenSlideModal } from '@/app/[locale]/@modal/_components/full-screen-slide-modal'
-import { ProjectSupportOneFlow } from '@/app/[locale]/(screens)/projects/[slug]/support/_components/project-support-one-flow'
+import { ProducerSupportPresentation } from '@/app/[locale]/(screens)/projects/[slug]/support/_components/producer-support-presentation'
 import { getPublicProjectBySlug } from '@/app/[locale]/(screens)/projects/[slug]/project-detail-data'
 import { getSpeciesForProject } from '@/app/[locale]/(screens)/projects/_api/project-species.service'
 import { getLocalizedContent } from '@/lib/utils'
@@ -49,33 +48,26 @@ export default async function InterceptedProjectSupportPage({
   const projectSpecies = await getSpeciesForProject(project.slug, project.id)
 
   return (
-    <FullScreenSlideModal
-      className="mtc-checkout-route-dialog"
-      accessibleLabel={getLocalizedContent(project.name_i18n, locale, project.name_default)}
-      fallbackHref={`/projects/${project.slug}`}
-      headerMode="close"
-      refreshOnClose={true}
-    >
-      <ProjectSupportOneFlow
-        project={{
-          id: project.id,
-          slug: project.slug,
-          name: getLocalizedContent(project.name_i18n, locale, project.name_default),
-          type: project.type,
-          coverImage: project.hero_image_url,
-          currentFunding: project.current_funding,
-          targetBudget: project.target_budget,
-          expectedImpact: project.expected_impact,
-          supportRewardTiers: project.support_reward_tiers,
-        }}
-        presentation="modal"
-        fixedStripeTestHref={stripeTestPaymentHrefForSoutenir(process.env)}
-        isAuthenticated={false}
-        initialAmount={toOptionalAmount(query.amount)}
-        initialTierId={toOptionalString(query.tier)}
-        discoveredSpeciesId={projectSpecies[0]?.id ?? null}
-        species={projectSpecies}
-      />
-    </FullScreenSlideModal>
+    <ProducerSupportPresentation
+      isMockProject={project.is_mock === true}
+      project={{
+        id: project.id,
+        slug: project.slug,
+        name: getLocalizedContent(project.name_i18n, locale, project.name_default),
+        type: project.type,
+        coverImage: project.hero_image_url,
+        currentFunding: project.current_funding,
+        targetBudget: project.target_budget,
+        expectedImpact: project.expected_impact,
+        supportRewardTiers: project.support_reward_tiers,
+      }}
+      presentation="modal"
+      fixedStripeTestHref={stripeTestPaymentHrefForSoutenir(process.env)}
+      isAuthenticated={false}
+      initialAmount={toOptionalAmount(query.amount)}
+      initialTierId={toOptionalString(query.tier)}
+      discoveredSpeciesId={projectSpecies[0]?.id ?? null}
+      species={projectSpecies}
+    />
   )
 }

@@ -227,6 +227,7 @@ export default async function ContributionsPage() {
         userOrders={userOrders}
         demo={isMockDataSource}
         supportTrial={isSupportTrial}
+        supportDetail={process.env.MTC_APP_SURFACE === 'support'}
         activityUnavailable={activityUnavailable}
         historyAvailable={historyAvailable}
       />

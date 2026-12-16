@@ -2,7 +2,8 @@ import { IllustratedEmptyState, illustratedEmptyCopy } from '@/components/lisiar
 import '@/styles/soutenir-commerce-desktop.css'
 import './advantages-editorial.css'
 import { ArrowRight, ChevronRight, Crown, ShoppingBag, Ticket } from 'lucide-react'
-import { CurrencyAmount } from '@/components/currency'
+import { ImpactCreditValue } from '@/components/currency/impact-credit-value'
+import { impactCopy } from '@/components/currency/impact-credit-copy'
 import { Link } from '@/i18n/navigation'
 import type { AdvantagesData } from './advantages-data'
 import { ImpactCreditsFloatingBadge } from './impact-credits-floating-badge'
@@ -22,12 +23,12 @@ export function AdvantagesShell({ locale, wallet, badges, children }: { locale: 
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-9 px-4" data-mtc-advantages-inner>
         <header className="px-1 pt-2" data-mtc-advantages-heading>
           <div data-lisiaro-benefit-intro>
-          <p className="mtc-desktop-kicker">Lisiaro · Avantages</p>
+          <p className="mtc-desktop-kicker">Lisiaro · {impactCopy(locale).unit}</p>
           <h1 className="text-[26px] font-black tracking-tight text-white">
             {locale === 'en' ? 'Partner benefits' : locale === 'nl' ? 'Partnervoordelen' : 'Avantages partenaires'}
           </h1>
           <p className="mt-2 text-[15px] font-medium leading-relaxed text-white/60">
-            <span data-benefit-handheld>Soutiens des projets, reçois des Crédits Impact et utilise-les pour débloquer des avantages partenaires.</span>
+            <span data-benefit-handheld>{copy.intro}</span>
             <span data-benefit-desktop>{copy.intro}</span>
           </p>
           <Link data-benefit-handheld
@@ -57,14 +58,24 @@ export function AdvantagesWallet({ locale, isConnected, impactCredits }: Viewer 
 
   const copy = desktopCopy(locale)
   return (
+    <>
+    <div data-benefit-handheld>
+      <Link href="/advantages/balance" data-lz-mobile-benefit-balance
+        className="mt-4 inline-flex min-h-11 max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-border px-3 py-2 text-sm font-bold">
+        <span>{isConnected ? impactCopy(locale).before : impactCopy(locale).help}</span>
+        {isConnected && <ImpactCreditValue value={impactCredits} locale={locale} />}
+        <ArrowRight size={16} aria-hidden="true" />
+      </Link>
+    </div>
     <aside data-lisiaro-benefit-balance>
             <span className="lz-benefit-ticket"><Ticket size={21} strokeWidth={1.75} aria-hidden /></span>
             <div data-benefit-wallet-copy>
               <h2>{isConnected ? copy.balanceTitle : copy.walletTitle}</h2>
-              {isConnected ? <p><CurrencyAmount kind="impactCredits" value={impactCredits} tone="inherit" showLabel /></p> : <p>{copy.walletNote}</p>}
+              {isConnected ? <p><ImpactCreditValue value={impactCredits} locale={locale} /></p> : <p>{copy.walletNote}</p>}
               <Link href="/advantages/balance" data-lz-pending-link="">{isConnected ? balanceCopy[2] : balanceCopy[3]} <ArrowRight size={16} aria-hidden /><NavigationPending /></Link>
             </div>
           </aside>
+    </>
   )
 }
 
@@ -169,7 +180,7 @@ export function AdvantagesOffers({ data, locale, membership }: { data: Advantage
         )}
 
         <p data-lisiaro-benefit-note className="pb-2 text-center text-[11px] font-medium leading-relaxed text-white/25">
-          Les Crédits Impact ne peuvent être ni échangés ni convertis en argent.
+          {impactCopy(locale).gain}
         </p>
 
   </>

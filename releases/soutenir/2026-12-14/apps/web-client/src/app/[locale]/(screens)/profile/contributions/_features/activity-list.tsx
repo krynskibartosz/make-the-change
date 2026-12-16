@@ -8,6 +8,7 @@ import { Link } from '@/i18n/navigation'
 import { formatDate } from '@/lib/utils'
 import { HistoryThumbnail } from './history-thumbnail'
 import { historyProjectThumbnail } from './history-thumbnail-source'
+import { HistorySupportLink, useRestoreSupportFilter } from './history-support-link'
 import { ActivityFilter } from './activity-filter'
 import {
   adaptNormalizedSupportToProducerSupport,
@@ -98,12 +99,14 @@ type ActivityListProps = {
   userOrders: NormalizedOrder[]
   demo: boolean
   supportTrial?: boolean
+  supportDetail?: boolean
   historyAvailable: boolean
   activityUnavailable?: boolean
 }
 
-export function ActivityList({ userSupports, userDonations, userOrders, demo, supportTrial, historyAvailable, activityUnavailable }: ActivityListProps) {
+export function ActivityList({ userSupports, userDonations, userOrders, demo, supportTrial, supportDetail, historyAvailable, activityUnavailable }: ActivityListProps) {
   const [filter, setFilter] = useState<FilterType>('all')
+  useRestoreSupportFilter('mobile', setFilter)
   const locale = useLocale()
   const emptyCopy = supportEmptyCopy(locale)
   const demoText = locale==='en' ? {example:'Trial example',simulated:'Simulated',sampleOrder:'Sample order',trialOrder:'Simulated order',intro:'Examples and simulations for this demo profile. No real payment or delivery.'}
@@ -181,9 +184,9 @@ export function ActivityList({ userSupports, userDonations, userOrders, demo, su
               const statusLabel = demo ? (supportItem.status==='simulated' ? demoText.simulated : demoText.example) : support.statusLabel
 
               const content = (
-                <Link
+                <HistorySupportLink
                   className="lz-h-mobile-row group flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-white/[0.03]"
-                  href={`/transactions/${support.id}?type=support`}
+                  supportId={supportItem.id} surface="mobile" filter={filter} enabled={supportDetail ?? false}
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-4">
                     {supportTrial ? <HistoryThumbnail kind="support" src={historyProjectThumbnail(supportItem.project)} /> : support.project.coverImageUrl ? (
@@ -217,7 +220,7 @@ export function ActivityList({ userSupports, userDonations, userOrders, demo, su
                       {statusLabel}
                     </span>
                   </div>
-                </Link>
+                </HistorySupportLink>
               )
 
               return <div key={supportItem.id}>{content}</div>

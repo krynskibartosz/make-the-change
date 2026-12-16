@@ -4,13 +4,15 @@ import '@/app/[locale]/(tabs)/advantages/_features/advantages-editorial.css'
 import { AvailableAdvantageCard, AvailableExperienceCard, UpcomingAdvantageCard, desktopCopy } from '@/app/[locale]/(tabs)/advantages/_features/advantage-cards'
 import './advantages-catalog.css'
 
-import { CurrencyAmount } from '@/components/currency'
+import { ImpactCreditValue } from '@/components/currency/impact-credit-value'
+import { impactCopy, benefitTitle } from '@/components/currency/impact-credit-copy'
 import { getPathname, Link } from '@/i18n/navigation'
 import type { Advantage, AdvantageType } from './mock-advantages'
 
-function typeLabel(type: AdvantageType): string | null {
-  if (type === 'discount') return 'Réduction'
-  if (type === 'experience') return 'Expérience'
+function typeLabel(type: AdvantageType, locale: string): string | null {
+  const t = desktopCopy(locale)
+  if (type === 'discount') return t.discount
+  if (type === 'experience') return t.experience
   return null
 }
 
@@ -40,6 +42,7 @@ export function AdvantagesCatalogClient({ advantages, filter, locale }: Props) {
         <section data-lisiaro-benefit-available aria-label={copy.discover}>
           <div className="lz-benefit-catalog-strip">
             <p data-benefit-trial>{copy.trial}</p>
+            <a href={getPathname({ locale, href: "/advantages/balance" })}>{impactCopy(locale).help}</a>
             {/* Reset to the canonical document, not another parallel-slot catalogue over this one. */}
             {filtered && <a href={getPathname({ locale, href:'/advantages/catalog' })}>{empty.allBenefits}</a>}
           </div>
@@ -65,7 +68,7 @@ export function AdvantagesCatalogClient({ advantages, filter, locale }: Props) {
 
     <div data-mtc-wide-benefit-archive className="px-4 pb-24 pt-6">
       <p className="mb-6 text-[14px] font-medium leading-relaxed text-white/50">
-        Tous les avantages disponibles avec tes Crédits Impact.
+        {copy.intro}
       </p>
 
       {advantages.length === 0 ? (
@@ -81,7 +84,7 @@ export function AdvantagesCatalogClient({ advantages, filter, locale }: Props) {
         <ul data-mtc-wide-grid className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-6 p-0">
           {advantages.map((advantage) => (
             <li key={advantage.id}>
-              <AdvantageCard advantage={advantage} />
+              <AdvantageCard advantage={advantage} locale={locale} />
             </li>
           ))}
         </ul>
@@ -90,9 +93,9 @@ export function AdvantagesCatalogClient({ advantages, filter, locale }: Props) {
   </>)
 }
 
-function AdvantageCard({ advantage }: { advantage: Advantage }) {
+function AdvantageCard({ advantage, locale }: { advantage: Advantage; locale: string }) {
   const href = getHref(advantage)
-  const label = typeLabel(advantage.type)
+  const label = typeLabel(advantage.type, locale)
 
   return (
     <Link data-lz-commerce-card="advantage"
@@ -113,7 +116,7 @@ function AdvantageCard({ advantage }: { advantage: Advantage }) {
         {advantage.status === 'coming_soon' && (
           <div data-lz-commerce-soon className="absolute bottom-2 left-2">
             <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white/70 backdrop-blur-sm">
-              Bientôt
+              {desktopCopy(locale).soon}
             </span>
           </div>
         )}
@@ -128,13 +131,9 @@ function AdvantageCard({ advantage }: { advantage: Advantage }) {
             {advantage.partner}
           </span>
         )}
-        <h3 className="line-clamp-2 text-sm font-semibold text-white">{advantage.title}</h3>
+        <h3 className="line-clamp-2 text-sm font-semibold text-white">{benefitTitle(advantage, locale)}</h3>
         <div className="mt-1">
-          <CurrencyAmount
-            kind="impactCredits"
-            value={advantage.priceCredits}
-            className="text-sm font-bold"
-          />
+          <ImpactCreditValue value={advantage.priceCredits} locale={locale} className="text-sm font-bold" />
         </div>
       </div>
     </Link>

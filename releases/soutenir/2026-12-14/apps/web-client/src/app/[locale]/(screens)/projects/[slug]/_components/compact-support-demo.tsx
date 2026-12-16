@@ -11,6 +11,7 @@ import { useStripeSandboxCheckout } from '@/lib/lisiaro/stripe-sandbox-client'
 import { verifySupportWindow } from '@/app/[locale]/(screens)/projects/_actions/verify-support-window'
 import styles from './compact-support-demo.module.css'
 import { FixedStripeTestOption } from './fixed-stripe-test-option'
+import { MobileProducerSupportView } from './mobile-producer-support-view'
 import { parseProducerSupportAmount } from '../_utils/producer-support-amount'
 import { producerSupportTierCopy } from '../_utils/producer-support-copy'
 
@@ -67,13 +68,14 @@ const strings = {
 
 const stableTiers: SupportRewardTier[] = []
 
-export function CompactSupportDemo({ project, initialTierId, initialAmount, onClose, headingRef, fixedStripeTestHref }: {
+export function CompactSupportDemo({ project, initialTierId, initialAmount, onClose, headingRef, fixedStripeTestHref, mobilePresentation }: {
   project: { slug: string; name: string; type: Parameters<typeof support.getSupportRules>[0]; coverImage?: string | null; supportRewardTiers?: SupportRewardTier[] | null }
   initialTierId?: string
   initialAmount?: number
   onClose: () => void
   headingRef?: RefObject<HTMLHeadingElement | null>
   fixedStripeTestHref?: string
+  mobilePresentation?: 'page' | 'modal'
 }) {
   const language = useLocale()
   const stripe = useStripeSandboxCheckout()
@@ -105,12 +107,14 @@ export function CompactSupportDemo({ project, initialTierId, initialAmount, onCl
   useEffect(()=>{
     // Leave initial autofocus to the enclosing dialog; subsequent steps
     // announce their heading and start the single inner scroller at the top.
+    if(mobilePresentation) return
     if(scrollRef.current) scrollRef.current.scrollTop=0
     if(stage!=='choose') titleRef.current?.focus({ preventScroll:true })
-  },[stage,titleRef])
+  },[stage,titleRef,mobilePresentation])
   useEffect(()=>{
     // The compact body is loaded lazily; Base UI may already have focused
     // Close. Move to the heading only if the visitor has not focused a choice.
+    if(mobilePresentation) return
     const request = requestAnimationFrame(() => {
       const title = titleRef.current
       const dialog = title?.closest('[role="dialog"]')
@@ -121,7 +125,7 @@ export function CompactSupportDemo({ project, initialTierId, initialAmount, onCl
       }
     })
     return ()=>cancelAnimationFrame(request)
-  },[headingRef,titleRef])
+  },[headingRef,titleRef,mobilePresentation])
   const select = (value:string) => { setSelected(value);setError('') }
   const goChoose = () => { setStage('choose');setError('');requestAnimationFrame(()=>titleRef.current?.focus({preventScroll:true})) }
   const next = async () => {
@@ -152,6 +156,17 @@ export function CompactSupportDemo({ project, initialTierId, initialAmount, onCl
   const complete = stage==='done'
   const submitting = pending || stripe.pending
   const display = amount===null ? '' : money.format(amount)
+  if (mobilePresentation && !stripe.enabled) {
+    return <MobileProducerSupportView
+      presentation={mobilePresentation} name={project.name} slug={project.slug} locale={language}
+      tiers={tiers} stage={stage} selected={selected} draft={draft} amount={amount} min={min} max={max}
+      keep={keep} error={error} busy={submitting} fixedStripeTestHref={fixedStripeTestHref}
+      titleRef={titleRef} freeRef={freeRef} optionsRef={optionsRef}
+      select={select} changeAmount={value=>{setDraft(value);setError('')}}
+      changeReward={include=>{if(tier)setRewardChoice(prev=>({...prev,[tier.id]:include}))}}
+      format={value=>money.format(value)} goChoose={goChoose} next={next} onClose={onClose}
+    />
+  }
   return <div className={styles.frame} data-lz-compact-support data-mtc-checkout="support" data-mtc-checkout-demo="" data-mtc-checkout-stage={stage==='choose'?'impact':stage==='review'?'payment':'success'}>
     <header className={styles.head}>
       <div className={styles.context}><span>{t.simulation}</span><p>{project.name}</p></div>
