@@ -131,7 +131,7 @@ export function LisiaroAccueilFinal() {
 <p className={"bio-intro"}>{"Le BioDex relie les espèces aux milieux et aux projets de Lisiaro."}</p>
 </div>
 <div className={"bio-feature"}>
-<figure className={"bio-portrait"}><div className={"bio-art"}><img src={"/images/lisiaro/carnet-v1/abeille-650.webp"} width={"1100"} height={"1100"} alt={"Une abeille malgache est posée sur des fleurs blanches."} loading={"lazy"} decoding={"async"} srcSet={"/images/lisiaro/carnet-v1/abeille-400.webp 400w, /images/lisiaro/carnet-v1/abeille-650.webp 650w, /images/lisiaro/carnet-v1/abeille-950.webp 950w"} sizes={"(max-width: 760px) calc(100vw - 36px), 615px"} /></div><figcaption className={"bio-specimen"}><strong>{"Abeille mellifère malgache"}</strong><i lang={"la"}>{"Apis mellifera unicolor"}</i></figcaption></figure>
+<figure className={"bio-portrait"}><div className={"bio-art"}><img src={"/images/lisiaro/carnet-v1/abeille-650.webp"} width={"1100"} height={"1100"} alt={"Une abeille malgache est posée sur des fleurs blanches."} loading={"lazy"} decoding={"async"} srcSet={"/images/lisiaro/carnet-v1/abeille-400.webp 400w, /images/lisiaro/carnet-v1/abeille-650.webp 650w, /images/lisiaro/carnet-v1/abeille-950.webp 950w"} sizes={"(max-width: 760px) 100vw, 615px"} /></div><figcaption className={"bio-specimen"}><strong>{"Abeille mellifère malgache"}</strong><i lang={"la"}>{"Apis mellifera unicolor"}</i></figcaption></figure>
 <div className={"bio-reading"}>
 <p className={"kicker bio-terrain"}>{"Autour des ruchers · Madagascar"}</p>
 <h3>{"Que transporte une abeille de fleur en fleur ?"}</h3>

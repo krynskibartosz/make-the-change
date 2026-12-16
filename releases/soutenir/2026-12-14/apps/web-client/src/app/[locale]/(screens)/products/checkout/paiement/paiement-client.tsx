@@ -1,5 +1,6 @@
 'use client'
 
+import { CommerceFlowMobileAction } from '../_components/commerce-flow-mobile-frame'
 import { CommerceFlowContext } from '../_components/commerce-flow-header'
 
 import { useStripeSandboxCheckout } from '@/lib/lisiaro/stripe-sandbox-client'
@@ -202,29 +203,31 @@ export function PaiementClient({ quote, customer, isConnected, locale, simulatio
         </p>
       </div>
 
-      <div data-lz-review-actions className="fixed inset-x-0 bottom-0 border-t border-white/5 bg-[#0B0F15]/80 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-lg lg:static lg:mt-4 lg:border-0 lg:!bg-transparent lg:p-0 lg:backdrop-blur-none">
-        {!quote.available && <p role="status" className="mb-3 text-center text-sm text-amber-300">Simulation indisponible. Reviens au panier pour vérifier les articles.</p>}
-        {(error || stripe.error) && (
-          <p role="alert" aria-live="polite" className="mb-3 text-center text-sm font-medium text-red-400">
-            {stripe.error || error}
-          </p>
-        )}
-        {simulationWithoutDetails && <p data-lz-review-mobile-total className="mb-2 flex justify-between gap-3 text-sm font-bold text-foreground lg:hidden"><span>{copy.total}</span><span>{formatEuro(summary.totalEur)}</span></p>}
-        <button
-          type="button"
-          data-lz-commerce-primary
-          disabled={isPending || stripe.pending || !quote.available}
-          onClick={handleSimulate}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-lime-300 py-4 text-[15px] font-black text-[#0B0F15] disabled:opacity-70"
-        >
-          {(isPending || stripe.pending) ? (
-            <PendingMark />
-          ) : (
-            <FlaskConical className="h-4 w-4" aria-hidden="true" />
+      <CommerceFlowMobileAction>
+        <div data-lz-review-actions className="fixed inset-x-0 bottom-0 border-t border-white/5 bg-[#0B0F15]/80 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-lg lg:static lg:mt-4 lg:border-0 lg:!bg-transparent lg:p-0 lg:backdrop-blur-none">
+          {!quote.available && <p role="status" className="mb-3 text-center text-sm text-amber-300">Simulation indisponible. Reviens au panier pour vérifier les articles.</p>}
+          {(error || stripe.error) && (
+            <p role="alert" aria-live="polite" className="mb-3 text-center text-sm font-medium text-red-400">
+              {stripe.error || error}
+            </p>
           )}
-          {isPending || stripe.pending ? copy.pending : stripe.enabled ? stripe.label : copy.simulate}
-        </button>
-      </div>
+          {simulationWithoutDetails && <p data-lz-review-mobile-total className="mb-2 flex justify-between gap-3 text-sm font-bold text-foreground lg:hidden"><span>{copy.total}</span><span>{formatEuro(summary.totalEur)}</span></p>}
+          <button
+            type="button"
+            data-lz-commerce-primary
+            disabled={isPending || stripe.pending || !quote.available}
+            onClick={handleSimulate}
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-lime-300 py-4 text-[15px] font-black text-[#0B0F15] disabled:opacity-70"
+          >
+            {(isPending || stripe.pending) ? (
+              <PendingMark />
+            ) : (
+              <FlaskConical className="h-4 w-4" aria-hidden="true" />
+            )}
+            {isPending || stripe.pending ? copy.pending : stripe.enabled ? stripe.label : copy.simulate}
+          </button>
+        </div>
+      </CommerceFlowMobileAction>
       </div>
     </div>
   )

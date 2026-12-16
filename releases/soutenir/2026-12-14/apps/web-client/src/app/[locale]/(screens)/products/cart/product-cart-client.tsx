@@ -1,5 +1,6 @@
 'use client'
 
+import { CommerceFlowMobileAction } from '../checkout/_components/commerce-flow-mobile-frame'
 import { CommerceFlowContext } from '../checkout/_components/commerce-flow-header'
 
 import { indicativeVisualLabel, isIndicativeHoneyPackshot } from '@/lib/media/product-media-role'
@@ -338,23 +339,25 @@ export function ProductCartClient({
 
       {simulationWithoutDetails && <p className="mt-3 text-sm text-muted-foreground">{stripe.enabled ? stripe.notice : copy.noDetails}</p>}
       {quote.unappliedCostlierDiscount && <p className="mt-3 text-sm text-muted-foreground">{copy.disadvantage}</p>}
-      <div data-lz-commerce-action-panel className="fixed inset-x-0 bottom-0 border-t border-white/5 bg-[#0B0F15]/80 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-lg">
-        <div className="flex items-center gap-3">
-          <div data-lz-cart-repeated-total className="shrink-0">
-            <p className="text-[11px] font-medium text-white/45">Total TTC simulé</p>
-            <p className="text-base font-black text-white">{formatEuro(summary.totalEur)}</p>
+      <CommerceFlowMobileAction>
+        <div data-lz-commerce-action-panel className="fixed inset-x-0 bottom-0 border-t border-white/5 bg-[#0B0F15]/80 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-lg">
+          <div className="flex items-center gap-3">
+            <div data-lz-cart-repeated-total className="shrink-0">
+              <p className="text-[11px] font-medium text-white/45">Total TTC simulé</p>
+              <p className="text-base font-black text-white">{formatEuro(summary.totalEur)}</p>
+            </div>
+            <button
+              type="button"
+              data-lz-commerce-primary
+              disabled={!quote.available || isPending}
+              onClick={() => router.push(`/${locale}/products/checkout/${simulationWithoutDetails ? "paiement" : "infos"}`)}
+              className="flex-1 rounded-2xl bg-lime-300 py-4 text-[15px] font-black text-[#0B0F15] disabled:opacity-50"
+            >
+              {simulationWithoutDetails ? (isConnected ? copy.next : copy.guest) : "Continuer la simulation"}
+            </button>
           </div>
-          <button
-            type="button"
-            data-lz-commerce-primary
-            disabled={!quote.available || isPending}
-            onClick={() => router.push(`/${locale}/products/checkout/${simulationWithoutDetails ? "paiement" : "infos"}`)}
-            className="flex-1 rounded-2xl bg-lime-300 py-4 text-[15px] font-black text-[#0B0F15] disabled:opacity-50"
-          >
-            {simulationWithoutDetails ? (isConnected ? copy.next : copy.guest) : "Continuer la simulation"}
-          </button>
         </div>
-      </div>
+      </CommerceFlowMobileAction>
       </div>
     </div>
   )

@@ -34,6 +34,29 @@ html[data-lisiaro="support"] [data-product-atmosphere]>.mtc-cover-fade {
   /* Imitate the existing photo shade; stop it at the frame's inner edge. */
   inset:var(--product-mount-pad);border-radius:clamp(.25rem,.8vw,.65rem);pointer-events:none;
 }
+/* Sur téléphone, le visuel botanique rejoint le fond du titre, sans monture
+   apparente sous le dégradé. Les packshots gardent leur cadre et leur contain. */
+@media (width < 48rem) {
+  html[data-lisiaro="support"] [data-lisiaro-product-detail] [data-product-atmosphere][data-pdp-botanical] {
+    --pdp-botanical-edge:var(--lz-canvas,#131f1a);
+    padding:0;
+    border:0;
+    background:var(--pdp-botanical-edge);
+  }
+  html.light[data-lisiaro="support"] [data-lisiaro-product-detail] [data-pdp-botanical] {
+    --pdp-botanical-edge:var(--mtc-paper,#f6f3eb);
+  }
+  html[data-lisiaro="support"] [data-lisiaro-product-detail] [data-pdp-botanical]>:is(img,.mtc-cover-fade) {
+    position:absolute;
+    inset:0;
+    inline-size:100%;
+    block-size:100%;
+    border-radius:0;
+  }
+  html[data-lisiaro="support"] [data-lisiaro-product-detail] [data-pdp-botanical]>.mtc-cover-fade {
+    background-image:linear-gradient(to top,var(--pdp-botanical-edge),transparent 54%);
+  }
+}
 html.dark[data-lisiaro="support"] [data-lisiaro-product-detail] {
   background:var(--lz-canvas,#131f1a);
 }

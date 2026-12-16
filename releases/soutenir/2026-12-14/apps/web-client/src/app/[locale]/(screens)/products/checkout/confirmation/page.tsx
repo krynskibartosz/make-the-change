@@ -1,4 +1,5 @@
 import { CommerceFlowHeader } from '../_components/commerce-flow-header'
+import { CommerceFlowMobileFrame } from '../_components/commerce-flow-mobile-frame'
 import { isMockDataSource } from '@/lib/mock/data-source'
 import { redirect } from 'next/navigation'
 import { Screen } from '@/app/[locale]/(screens)/_components/screen'
@@ -23,13 +24,14 @@ export default async function CheckoutConfirmationPage({ params }: Props) {
 
   return (
     <Screen className="bg-background" contentClassName="lz-commerce-flow">
-      <CommerceFlowHeader locale={locale} stage="done" back="shop" />
-      <ConfirmationClient
-        simulationWithoutDetails={isMockDataSource}
-        completedOrder={checkoutSession.completedOrder}
-        isConnected={Boolean(viewerSession)}
-        locale={locale}
-      />
+      <CommerceFlowMobileFrame stage="done" locale={locale} header={<CommerceFlowHeader locale={locale} stage="done" back="shop" />}>
+        <ConfirmationClient
+          simulationWithoutDetails={isMockDataSource}
+          completedOrder={checkoutSession.completedOrder}
+          isConnected={Boolean(viewerSession)}
+          locale={locale}
+        />
+      </CommerceFlowMobileFrame>
     </Screen>
   )
 }

@@ -1,4 +1,5 @@
 import { CommerceFlowHeader } from '../checkout/_components/commerce-flow-header'
+import { CommerceFlowMobileFrame } from '../checkout/_components/commerce-flow-mobile-frame'
 import { isMockDataSource } from '@/lib/mock/data-source'
 import { Screen } from '@/app/[locale]/(screens)/_components/screen'
 import { getCurrentMockCart } from '@/lib/mock/mock-commerce-server'
@@ -27,15 +28,16 @@ export default async function ProductCartPage({ params }: Props) {
 
   return (
     <Screen className="bg-background" contentClassName="lz-commerce-flow">
-      <CommerceFlowHeader locale={locale} stage="cart" back="shop" />
-      <ProductCartClient
-        initialCart={cart}
-        quote={quote}
-        suggestedProducts={suggestedProducts}
-        simulationWithoutDetails={isMockDataSource}
-        isConnected={Boolean(session)}
-        locale={locale}
-      />
+      <CommerceFlowMobileFrame stage="cart" locale={locale} header={<CommerceFlowHeader locale={locale} stage="cart" back="shop" />}>
+        <ProductCartClient
+          initialCart={cart}
+          quote={quote}
+          suggestedProducts={suggestedProducts}
+          simulationWithoutDetails={isMockDataSource}
+          isConnected={Boolean(session)}
+          locale={locale}
+        />
+      </CommerceFlowMobileFrame>
     </Screen>
   )
 }

@@ -1,0 +1,126 @@
+/* Only the cart, review and success screens opt in. Desktop keeps the existing grid. */
+[data-lz-commerce-mobile-frame], [data-lz-commerce-mobile-scroll] { display: contents; }
+[data-lz-commerce-mobile-footer] { display: none; }
+
+@media (width < 64rem) {
+  html[data-lisiaro="support"] [data-mtc-wide-screen-scroll].lz-commerce-flow:has(> [data-lz-commerce-mobile-frame]) {
+    block-size: 100dvh;
+    max-block-size: 100%;
+    min-block-size: 0;
+    overflow: hidden;
+    padding-block: 0;
+    scroll-padding-block: 0;
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    block-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame] > [data-lz-commerce-chrome] {
+    min-inline-size: 0;
+    background: var(--lz-canvas, hsl(var(--background)));
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame] [data-lz-commerce-rail] {
+    padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame] > [data-lz-commerce-mobile-scroll] {
+    display: block;
+    min-block-size: 0;
+    min-inline-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: .75rem;
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-scroll]:focus-visible {
+    outline: 2px solid var(--lz-focus, hsl(var(--ring)));
+    outline-offset: -2px;
+  }
+
+  /* Replace the old guessed clearance. The action now has its own measured grid row. */
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame] [data-lz-cart-desktop],
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame] [data-lz-checkout="review"] {
+    padding-block-end: 1rem;
+    min-block-size: 0;
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame] [data-lz-checkout="done"] {
+    min-block-size: 0;
+    padding-block: 1rem;
+    overflow-wrap: anywhere;
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame] [data-lz-checkout-close] {
+    padding-block-start: 1rem;
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame] [data-lz-checkout-close]:empty { display: none; }
+
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame] :is([data-lz-commerce-action-panel], [data-lz-review-actions]) {
+    position: static;
+    inset: auto;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame] [data-lz-commerce-mobile-scroll] :is([data-lz-commerce-action-panel], [data-lz-review-actions]) {
+    margin-block-start: 1rem;
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-footer]:not(:empty) {
+    display: block;
+    min-inline-size: 0;
+    border-block-start: 1px solid var(--lz-line, hsl(var(--border)));
+    color: var(--lz-text, hsl(var(--foreground)));
+    background: var(--lz-canvas, hsl(var(--background)));
+    padding-block: .6rem max(.7rem, env(safe-area-inset-bottom, 0px));
+    padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame] [data-lz-commerce-mobile-footer] [data-lz-commerce-action-panel] > div {
+    flex-wrap: wrap;
+    gap: .375rem .75rem;
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-footer] [data-lz-cart-repeated-total] { flex: 1 1 7rem; min-inline-size: 0; }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-footer] [data-lz-cart-repeated-total] p:first-child { color: var(--lz-muted, hsl(var(--muted-foreground))); }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-footer] [data-lz-cart-repeated-total] p:last-child {
+    color: var(--lz-text, hsl(var(--foreground)));
+    font-variant-numeric: tabular-nums;
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-footer] [data-lz-commerce-action-panel] [data-lz-commerce-primary] { flex: 2 1 10rem; }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-footer] :is([data-lz-commerce-primary], [data-lz-commerce-return]) {
+    min-block-size: 3rem;
+    min-inline-size: 0;
+    padding: .65rem .85rem;
+    border-radius: .65rem;
+    background: var(--lz-action, hsl(var(--primary)));
+    color: var(--lz-on-action, hsl(var(--primary-foreground)));
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-footer] [data-lz-commerce-return] {
+    display: grid;
+    place-content: center;
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-footer] :is(a, button):focus-visible {
+    outline: 2px solid var(--lz-focus, hsl(var(--ring)));
+    outline-offset: 3px;
+  }
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame]:has(> [data-lz-commerce-mobile-footer]:empty) > [data-lz-commerce-mobile-scroll] {
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* The optional host badge is outside the app; reserve its actual area only when present. */
+@media (width < 48rem) {
+  html[data-lisiaro="support"][data-lz-netlify-badge] [data-lz-commerce-mobile-footer]:not(:empty) {
+    padding-block-end: max(.7rem, calc(env(safe-area-inset-bottom, 0px) + var(--lz-netlify-badge-clearance, 4rem)));
+  }
+  html[data-lisiaro="support"][data-lz-netlify-badge] [data-lz-commerce-mobile-frame]:has(> [data-lz-commerce-mobile-footer]:empty) > [data-lz-commerce-mobile-scroll] {
+    padding-block-end: calc(env(safe-area-inset-bottom, 0px) + var(--lz-netlify-badge-clearance, 4rem));
+  }
+}
+
+/* On very short viewports, the action is kept inside the keyboard-scrollable pane. */
+@media (width < 64rem) and (height < 32rem) {
+  html[data-lisiaro="support"] [data-lz-commerce-mobile-frame] > [data-lz-commerce-mobile-footer] { display: none; }
+}
