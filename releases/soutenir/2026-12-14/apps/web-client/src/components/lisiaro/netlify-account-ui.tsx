@@ -174,22 +174,7 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false, g
     {status && <p data-lisiaro-login-error data-lisiaro-auth-feedback={status === 'sent' ? 'info' : 'error'}>{t[status]}</p>}
   </div>
 
-  const Fields = capture ? 'div' : 'form'
-  const fieldProps = capture ? { 'data-lisiaro-auth-capture-fields': '' } : { method: 'post', onSubmit: submit }
-  return <NetlifyAuthShell locale={language} mode={view} title={t[view]} compact={compact}
-    description={registering ? t.intro : design.description}>
-    {capture && <p data-lisiaro-auth-hint>{{
-      fr: 'Aperçu de l’interface · aucun compte créé, aucune donnée envoyée.',
-      en: 'Interface preview · no account is created and no data is sent.',
-      nl: 'Voorbeeld · geen account wordt aangemaakt en er worden geen gegevens verzonden.',
-    }[language]}</p>}
-    {(capture || googleAvailable) && <div data-lisiaro-auth-providers>
-      {googleControl}
-      <p data-lisiaro-auth-divider>{t.orEmail}</p>
-    </div>}
-    {(status === 'googleUnavailable' || status === 'expired' || status === 'sent') && statusNotice}
-    {diagnostic}
-    <Fields {...fieldProps}>
+  const fields = <>
       <label htmlFor={emailId}>{t.email}</label>
       <input id={emailId} name="email" type="email" disabled={capture} autoComplete="username" maxLength={254} required />
       <label htmlFor={passwordId}>{t.password}</label>
@@ -207,7 +192,23 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false, g
       </>}
       {status !== 'googleUnavailable' && status !== 'expired' && status !== 'sent' && statusNotice}
       <button data-lisiaro-login-submit type={capture ? "button" : "submit"} disabled={capture || busy}>{busy ? (registering ? design.registerPending : design.pending) : t[view]}</button>
-    </Fields>
+  </>
+  return <NetlifyAuthShell locale={language} mode={view} title={t[view]} compact={compact}
+    description={registering ? t.intro : design.description}>
+    {capture && <p data-lisiaro-auth-hint>{{
+      fr: 'Aperçu de l’interface · aucun compte créé, aucune donnée envoyée.',
+      en: 'Interface preview · no account is created and no data is sent.',
+      nl: 'Voorbeeld · geen account wordt aangemaakt en er worden geen gegevens verzonden.',
+    }[language]}</p>}
+    {(capture || googleAvailable) && <div data-lisiaro-auth-providers>
+      {googleControl}
+      <p data-lisiaro-auth-divider>{t.orEmail}</p>
+    </div>}
+    {(status === 'googleUnavailable' || status === 'expired' || status === 'sent') && statusNotice}
+    {diagnostic}
+    {capture
+      ? <div data-lisiaro-auth-capture-fields>{fields}</div>
+      : <form method="post" onSubmit={submit}>{fields}</form>}
     <p data-lisiaro-login-new>{registering ? design.accountHere : design.newHere}{' '}<a href={'/' + language + (capture ? '/apercu-compte/' : '/') + other}>{t[other]}</a></p>
     {groupedLinks}
   </NetlifyAuthShell>
