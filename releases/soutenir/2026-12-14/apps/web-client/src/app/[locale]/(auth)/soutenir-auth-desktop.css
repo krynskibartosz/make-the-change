@@ -458,7 +458,7 @@ body[data-mtc-surface="support"] [data-mtc-auth-form-area] > div:has([data-lisia
   color: var(--lz-muted, hsl(var(--muted-foreground)));
   line-height: 1.5;
 }
-[data-lisiaro-login-page] form { display: grid; min-width: 0; }
+[data-lisiaro-login-page] :is(form, [data-lisiaro-auth-capture-fields]) { display: grid; min-width: 0; }
 [data-lisiaro-login-page] label { margin-bottom: .375rem; font-size: .9rem; font-weight: 650; }
 [data-lisiaro-login-page] label:not(:first-child) { margin-top: .875rem; }
 [data-lisiaro-login-page] input {

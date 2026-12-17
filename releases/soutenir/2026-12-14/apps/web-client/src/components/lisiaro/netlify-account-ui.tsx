@@ -59,8 +59,8 @@ const action = 'min-h-12 rounded-lg bg-primary px-4 font-semibold text-primary-f
 
 
 
-export function NetlifyAccountForm({ locale, view, confirmationFailed = false, googleAllowed = false, googleFailed = false, compact = false }: {
-  locale: string; view: 'login' | 'register'; confirmationFailed?: boolean; googleAllowed?: boolean; googleFailed?: boolean; compact?: boolean
+export function NetlifyAccountForm({ locale, view, confirmationFailed = false, googleAllowed = false, googleFailed = false, compact = false, capture = false }: {
+  locale: string; view: 'login' | 'register'; confirmationFailed?: boolean; googleAllowed?: boolean; googleFailed?: boolean; compact?: boolean; capture?: boolean
 }) {
   const language = localeCode(locale)
   const t = copy[language]
@@ -70,21 +70,21 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false, g
   const [googleReady, setGoogleReady] = useState(false)
   const [googleDiagnostic, setGoogleDiagnostic] = useState<GoogleDiagnosticCode | null>(null)
   useEffect(() => {
-    if (view !== 'login' || !googleFailed || !netlifyIdentityAvailable(window.location.host)) return
+    if (capture || view !== 'login' || !googleFailed || !netlifyIdentityAvailable(window.location.host)) return
     try {
       const code = takeGoogleDiagnostic(sessionStorage, Date.now())
       if (code) setGoogleDiagnostic(code)
     } catch { /* diagnostics must not interfere with login */ }
-  }, [view, googleFailed])
+  }, [view, googleFailed, capture])
   const googleAvailable = googleAllowed && googleReady
   useEffect(() => {
-    if (!googleAllowed || !netlifyIdentityAvailable(window.location.host)) return
+    if (capture || !googleAllowed || !netlifyIdentityAvailable(window.location.host)) return
     let mounted = true
     void getSettings().then(settings => {
       if (mounted) setGoogleReady(allowsNetlifyGoogle(settings))
     }).catch(() => { /* preserve the password form if provider discovery fails */ })
     return () => { mounted = false }
-  }, [googleAllowed])
+  }, [googleAllowed, capture])
   const diagnosticLabel = language === 'en' ? 'Troubleshooting code'
     : language === 'nl' ? 'Diagnosecode' : 'Code de diagnostic'
   const diagnostic = googleFailed && status === 'googleUnavailable' && googleDiagnostic
@@ -93,7 +93,7 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false, g
   const other = registering ? 'login' : 'register'
 
   function startGoogle() {
-    if (busy || !googleAvailable || !netlifyIdentityAvailable(window.location.host)) return
+    if (capture || busy || !googleAvailable || !netlifyIdentityAvailable(window.location.host)) return
     try {
       clearGoogleDiagnostic(sessionStorage)
       setGoogleDiagnostic(null)
@@ -109,7 +109,7 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false, g
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (busy || !netlifyIdentityAvailable(window.location.host)) return
+    if (capture || busy || !netlifyIdentityAvailable(window.location.host)) return
     const form = event.currentTarget
     const data = new FormData(form)
     const email = String(data.get('email') ?? '').trim()
@@ -157,7 +157,7 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false, g
     }
   }
 
-  const googleControl = googleAvailable && <button type="button" onClick={startGoogle} disabled={busy}
+  const googleControl = (capture || googleAvailable) && <button type="button" onClick={capture ? undefined : startGoogle} disabled={capture || busy}
     className={googleStyle.googleButton}>
     <img src="/images/lisiaro/auth/google.svg" alt="" width={20} height={20} />
     {t.google}
@@ -174,34 +174,41 @@ export function NetlifyAccountForm({ locale, view, confirmationFailed = false, g
     {status && <p data-lisiaro-login-error data-lisiaro-auth-feedback={status === 'sent' ? 'info' : 'error'}>{t[status]}</p>}
   </div>
 
+  const Fields = capture ? 'div' : 'form'
+  const fieldProps = capture ? { 'data-lisiaro-auth-capture-fields': '' } : { method: 'post', onSubmit: submit }
   return <NetlifyAuthShell locale={language} mode={view} title={t[view]} compact={compact}
     description={registering ? t.intro : design.description}>
-    {googleAvailable && <div data-lisiaro-auth-providers>
+    {capture && <p data-lisiaro-auth-hint>{{
+      fr: 'Aperçu de l’interface · aucun compte créé, aucune donnée envoyée.',
+      en: 'Interface preview · no account is created and no data is sent.',
+      nl: 'Voorbeeld · geen account wordt aangemaakt en er worden geen gegevens verzonden.',
+    }[language]}</p>}
+    {(capture || googleAvailable) && <div data-lisiaro-auth-providers>
       {googleControl}
       <p data-lisiaro-auth-divider>{t.orEmail}</p>
     </div>}
     {(status === 'googleUnavailable' || status === 'expired' || status === 'sent') && statusNotice}
     {diagnostic}
-    <form method="post" onSubmit={submit}>
+    <Fields {...fieldProps}>
       <label htmlFor={emailId}>{t.email}</label>
-      <input id={emailId} name="email" type="email" autoComplete="username" maxLength={254} required />
+      <input id={emailId} name="email" type="email" disabled={capture} autoComplete="username" maxLength={254} required />
       <label htmlFor={passwordId}>{t.password}</label>
       <div data-lisiaro-login-password>
-        <input id={passwordId} name="password" type={showPassword ? 'text' : 'password'}
+        <input id={passwordId} name="password" disabled={capture} type={showPassword ? 'text' : 'password'}
           autoComplete={registering ? 'new-password' : 'current-password'} maxLength={registering ? 72 : 256}
           aria-describedby={registering ? 'netlify-password-hint' : undefined} required />
-        <button type="button" aria-controls={passwordId} aria-label={(showPassword ? design.hide : design.show) + ': ' + t.password}
+        <button type="button" disabled={capture} aria-controls={passwordId} aria-label={(showPassword ? design.hide : design.show) + ': ' + t.password}
           onClick={() => setShowPassword(!showPassword)}>{showPassword ? design.hide : design.show}</button>
       </div>
       {registering && <>
         <p id="netlify-password-hint" data-lisiaro-auth-hint>{t.passwordHelp}</p>
         <label htmlFor="netlify-register-repeat">{t.repeat}</label>
-        <input id="netlify-register-repeat" name="repeat" type="password" autoComplete="new-password" maxLength={72} required />
+        <input id="netlify-register-repeat" name="repeat" type="password" disabled={capture} autoComplete="new-password" maxLength={72} required />
       </>}
       {status !== 'googleUnavailable' && status !== 'expired' && status !== 'sent' && statusNotice}
-      <button data-lisiaro-login-submit type="submit" disabled={busy}>{busy ? (registering ? design.registerPending : design.pending) : t[view]}</button>
-    </form>
-    <p data-lisiaro-login-new>{registering ? design.accountHere : design.newHere}{' '}<a href={'/' + language + '/' + other}>{t[other]}</a></p>
+      <button data-lisiaro-login-submit type={capture ? "button" : "submit"} disabled={capture || busy}>{busy ? (registering ? design.registerPending : design.pending) : t[view]}</button>
+    </Fields>
+    <p data-lisiaro-login-new>{registering ? design.accountHere : design.newHere}{' '}<a href={'/' + language + (capture ? '/apercu-compte/' : '/') + other}>{t[other]}</a></p>
     {groupedLinks}
   </NetlifyAuthShell>
 }
