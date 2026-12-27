@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { getLocale } from 'next-intl/server'
+import { redirect } from '@/i18n/navigation'
 import { Screen } from '@/app/[locale]/(screens)/_components/screen'
 import { TransactionReceipt } from '@/app/[locale]/(screens)/profile/contributions/_features/transaction-receipt'
 import { Link } from '@/i18n/navigation'
@@ -18,6 +20,10 @@ export default async function TransactionPage({ params, searchParams }: Props) {
   const { id } = await params
   const { type } = await searchParams
   if (!id || (type !== 'support' && type !== 'donation' && type !== 'order')) notFound()
+
+  if (type === 'support' && process.env.MTC_APP_SURFACE === 'support') {
+    redirect({href:`/profile/contributions/support/${encodeURIComponent(id)}`,locale:await getLocale()})
+  }
 
   return (
     <Screen className="bg-[#0B0F15] text-white">

@@ -19,7 +19,7 @@ const copy = {
     member: 'Explorez le carnet, des exemples d’activité et les espèces liées aux projets de terrain.',
     trial: 'Session d’essai – aucune activité réelle', trialNote: 'Cette session n’utilise ni votre nom ni votre photo.',
     metrics: 'Indicateurs de la simulation', metricNote: 'Ces chiffres illustrent le fonctionnement du profil. Ils ne mesurent pas votre impact.',
-    bees: 'Abeilles associées (est.)', harvest: 'Récolte estimée', carbon: 'CO₂ associé', credits: 'Crédits Impact simulés',
+    bees: 'Abeilles associées (est.)', harvest: 'Récolte estimée', carbon: 'CO₂ associé', credits: 'Crédits Impact de simulation',
     history: 'Historique d’essai', balanceTrial: 'Portefeuille de simulation', trialSupport: 'Consultez des exemples de soutiens.', trialBenefits: 'Découvrez les offres et le portefeuille de simulation.',
     progress: 'Progression personnelle', progressNote: 'Cette session ne suit pas de progression réelle. Les fiches ci-dessous sont accessibles à tous.',
     login: 'Se connecter', projects: 'Découvrir les projets', settings: 'Paramètres', profile: 'Espace personnel',

@@ -1,5 +1,6 @@
 'use client'
 
+import { CommerceFlowMobileAction } from '../_components/commerce-flow-mobile-frame'
 import { CommerceFlowContext } from '../_components/commerce-flow-header'
 
 import '@/styles/soutenir-commerce-desktop.css'
@@ -91,12 +92,14 @@ export function ConfirmationClient({ completedOrder, isConnected, locale, simula
             </Link>
           </>
         )}
-        <Link
-          href={`/${locale}/products`} data-lz-commerce-return
-          className={simulationWithoutDetails ? "block rounded-2xl bg-primary py-4 text-center text-sm font-bold text-primary-foreground" : "block rounded-2xl border border-white/10 py-4 text-center text-sm font-bold text-white/70"}
-        >
-          {copy.shop}
-        </Link>
+        <CommerceFlowMobileAction>
+          <Link
+            href={`/${locale}/products`} data-lz-commerce-return
+            className={simulationWithoutDetails ? "block rounded-2xl bg-primary py-4 text-center text-sm font-bold text-primary-foreground" : "block rounded-2xl border border-white/10 py-4 text-center text-sm font-bold text-white/70"}
+          >
+            {copy.shop}
+          </Link>
+        </CommerceFlowMobileAction>
         {simulationWithoutDetails && !isConnected && (
           <section aria-label={copy.account} className="mt-2 rounded-xl border border-border p-4 text-left">
             <h2 className="text-sm font-bold text-foreground">{copy.account}</h2>

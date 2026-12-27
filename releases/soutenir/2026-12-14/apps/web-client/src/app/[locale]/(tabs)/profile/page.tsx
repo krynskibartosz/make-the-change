@@ -1,3 +1,4 @@
+import { getNetlifyMember } from '@/lib/lisiaro/netlify-account'
 import { getCurrentMember } from '@/lib/lisiaro/member-session'
 import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -17,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ProfilePage() {
+  if (await getNetlifyMember()) redirect('/' + await getLocale() + '/member/netlify-account')
   if (await getCurrentMember()) redirect('/' + await getLocale() + '/member/profile')
   const profile = isMockDataSource ? await getCurrentProfile() : null
   const branded = process.env.MTC_LISIARO_PREVIEW === '1' && process.env.MTC_APP_SURFACE !== 'learn'

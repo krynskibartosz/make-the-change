@@ -1,6 +1,7 @@
 import { NavigationPending } from '@/components/lisiaro/navigation-pending'
 import { ArrowRight, ChevronRight } from 'lucide-react'
-import { CurrencyAmount } from '@/components/currency'
+import { ImpactCreditValue } from '@/components/currency/impact-credit-value'
+import { impactCopy, benefitTitle } from '@/components/currency/impact-credit-copy'
 import { Link } from '@/i18n/navigation'
 import { photoSrcSet } from '@/lib/media/photo-srcset'
 import type { Advantage } from '@/app/[locale]/(screens)/advantages/_features/mock-advantages'
@@ -34,21 +35,17 @@ export function AvailableAdvantageCard({ advantage, locale }: { advantage: Advan
           {advantage.partner}
         </span>
         <span className="mt-1.5 block text-lg font-bold leading-snug text-white" data-mtc-advantage-title>
-          {advantage.title}
+          {benefitTitle(advantage, locale)}
         </span>
         <span data-benefit-desktop data-benefit-fact>{discountFact(advantage, locale, copy)}</span>
         <span data-benefit-desktop data-benefit-card-line>
-          <CurrencyAmount kind="impactCredits" value={advantage.priceCredits} showLabel />
+          <ImpactCreditValue value={advantage.priceCredits} locale={locale} />
           <span>{copy.seeDiscount} <ArrowRight size={15} aria-hidden /></span>
         </span>
         <span data-benefit-handheld className="mt-2 flex flex-wrap items-center gap-1.5 text-sm font-black text-lime-300" data-lisiaro-benefit-cost>
-          <span>Débloquer la remise</span>
+          <span>{copy.seeDiscount}</span>
           <span aria-hidden="true">·</span>
-          <CurrencyAmount
-            kind="impactCredits"
-            value={advantage.priceCredits}
-            className="text-sm font-black"
-          />
+          <ImpactCreditValue value={advantage.priceCredits} locale={locale} />
         </span>
       </span>
     <NavigationPending /></Link>
@@ -57,7 +54,6 @@ export function AvailableAdvantageCard({ advantage, locale }: { advantage: Advan
 
 export function AvailableExperienceCard({ advantage, locale }: { advantage: Advantage; locale: string }) {
   const copy = desktopCopy(locale)
-  const availableSlots = advantage.slots?.filter((s) => s.status !== 'full').length ?? 0
 
   return (
     <Link data-lz-pending-link=""
@@ -74,7 +70,7 @@ export function AvailableExperienceCard({ advantage, locale }: { advantage: Adva
           className="h-full w-full object-cover"
         />
         <span className="absolute left-2 top-2 rounded-full bg-black/50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white/75 backdrop-blur-sm">
-          <span data-benefit-handheld>Expérience</span><span data-benefit-desktop data-benefit-badge>{copy.experience}</span>
+          <span data-benefit-handheld>{copy.experience}</span><span data-benefit-desktop data-benefit-badge>{copy.experience}</span>
         </span>
       </div>
       <span className="mt-5 block px-1" data-mtc-advantage-copy>
@@ -83,7 +79,7 @@ export function AvailableExperienceCard({ advantage, locale }: { advantage: Adva
           {advantage.partner}
         </span>
         <span className="mt-1.5 block text-lg font-bold leading-snug text-white" data-mtc-advantage-title>
-          {advantage.title}
+          {benefitTitle(advantage, locale)}
         </span>
         {advantage.details && (
           <span data-benefit-fact className="mt-1 block text-[12px] font-medium text-white/45">
@@ -91,24 +87,14 @@ export function AvailableExperienceCard({ advantage, locale }: { advantage: Adva
           </span>
         )}
         <span data-benefit-desktop data-benefit-card-line>
-          <CurrencyAmount kind="impactCredits" value={advantage.priceCredits} showLabel />
+          <ImpactCreditValue value={advantage.priceCredits} locale={locale} />
           <span>{copy.seeExperience} <ArrowRight size={15} aria-hidden /></span>
         </span>
         <span data-benefit-handheld className="mt-2 flex flex-wrap items-center gap-1.5 text-sm font-black text-lime-300" data-lisiaro-benefit-cost>
-          <span>Réserver</span>
+          <span>{impactCopy(locale).cost}</span>
           <span aria-hidden="true">·</span>
-          <CurrencyAmount
-            kind="impactCredits"
-            value={advantage.priceCredits}
-            className="text-sm font-black"
-          />
+          <ImpactCreditValue value={advantage.priceCredits} locale={locale} />
         </span>
-        {availableSlots > 0 && (
-          <span data-benefit-handheld className="mt-1 block text-[12px] font-medium text-white/40">
-            {availableSlots} créneau{availableSlots > 1 ? 'x' : ''} disponible
-            {availableSlots > 1 ? 's' : ''}
-          </span>
-        )}
       </span>
     <NavigationPending /></Link>
   )
@@ -116,9 +102,9 @@ export function AvailableExperienceCard({ advantage, locale }: { advantage: Adva
 
 
 export function desktopCopy(locale: string) {
-  if (locale === 'en') return { intro:'Explore partner experiences and discounts you can try with Impact Credits.', walletTitle:'Impact Credits', balanceTitle:'Your balance', walletNote:'Use credits for benefits, not as money.', discover:'Explore benefits', trial:'Trial only: no purchase or real booking.', shop:'Partner shop · pay in euros', experience:'Experience', discount:'Discount', seeExperience:'View the experience', seeDiscount:'View the offer', eligible:'off the eligible product', general:'Discount on the eligible product' }
-  if (locale === 'nl') return { intro:'Ontdek ervaringen en kortingen die je met Impactcredits kunt proberen.', walletTitle:'Impactcredits', balanceTitle:'Je saldo', walletNote:'Voor voordelen, niet inwisselbaar voor geld.', discover:'Ontdek de voordelen', trial:'Enkel een proef: geen aankoop of echte reservering.', shop:'Partnerwinkel · betalen in euro', experience:'Ervaring', discount:'Korting', seeExperience:'Bekijk de ervaring', seeDiscount:'Bekijk het aanbod', eligible:'korting op het geselecteerde product', general:'Korting op het geselecteerde product' }
-  return { intro:'Découvre des expériences et des remises à essayer avec tes Crédits Impact.', walletTitle:'Crédits Impact', balanceTitle:'Ton solde', walletNote:'Utilise-les pour les avantages, pas comme de l’argent.', discover:'À découvrir', trial:'Parcours d’essai : aucun achat ni réservation réelle.', shop:'Boutique partenaire · acheter en euros', experience:'Expérience', discount:'Remise', seeExperience:'Voir la visite', seeDiscount:'Voir la remise', eligible:'sur le produit éligible', general:'Remise sur le produit éligible' }
+  if (locale === 'en') return { intro:'Explore partner experiences and discounts you can try with Impact Credits.', walletTitle:'Impact Credits', balanceTitle:'Your balance', walletNote:'Use credits for benefits, not as money.', discover:'Explore benefits', trial:'Trial only: no purchase or real booking.', shop:'Partner shop · pay in euros', experience:'Experience', discount:'Discount', soon:'Coming soon', seeExperience:'View the experience', seeDiscount:'View the offer', eligible:'off the eligible product', general:'Discount on the eligible product' }
+  if (locale === 'nl') return { intro:'Ontdek ervaringen en kortingen die je met Impactcredits kunt proberen.', walletTitle:'Impactcredits', balanceTitle:'Je saldo', walletNote:'Voor voordelen, niet inwisselbaar voor geld.', discover:'Ontdek de voordelen', trial:'Enkel een proef: geen aankoop of echte reservering.', shop:'Partnerwinkel · betalen in euro', experience:'Ervaring', discount:'Korting', soon:'Binnenkort', seeExperience:'Bekijk de ervaring', seeDiscount:'Bekijk het aanbod', eligible:'korting op het geselecteerde product', general:'Korting op het geselecteerde product' }
+  return { intro:'Découvre des expériences et des remises à essayer avec tes Crédits Impact.', walletTitle:'Crédits Impact', balanceTitle:'Ton solde', walletNote:'Utilise-les pour les avantages, pas comme de l’argent.', discover:'À découvrir', trial:'Parcours d’essai : aucun achat ni réservation réelle.', shop:'Boutique partenaire · acheter en euros', experience:'Expérience', discount:'Remise', soon:'Bientôt', seeExperience:'Voir la visite', seeDiscount:'Voir la remise', eligible:'sur le produit éligible', general:'Remise sur le produit éligible' }
 }
 
 function discountFact(advantage: Advantage, locale:string, copy:ReturnType<typeof desktopCopy>) {
@@ -127,7 +113,7 @@ function discountFact(advantage: Advantage, locale:string, copy:ReturnType<typeo
   return `−${new Intl.NumberFormat(locale,{style:'percent',maximumFractionDigits:2}).format(bps/10000)} ${copy.eligible}`
 }
 
-export function UpcomingAdvantageCard({ advantage }: { advantage: Advantage }) {
+export function UpcomingAdvantageCard({ advantage, locale }: { advantage: Advantage; locale: string }) {
   return (
     <Link data-lz-pending-link=""
       href={`/advantages/${advantage.id}`}
@@ -143,7 +129,7 @@ export function UpcomingAdvantageCard({ advantage }: { advantage: Advantage }) {
           className="h-full w-full object-cover"
         />
         <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2 py-1 text-[9px] font-bold uppercase text-white/75">
-          Bientôt
+          {desktopCopy(locale).soon}
         </span>
       </div>
       <span className="min-w-0 flex-1">
@@ -151,7 +137,7 @@ export function UpcomingAdvantageCard({ advantage }: { advantage: Advantage }) {
           {advantage.partner}
         </span>
         <span className="mt-1 block text-sm font-bold leading-snug text-white">
-          {advantage.title}
+          {benefitTitle(advantage, locale)}
         </span>
         <span className="mt-1 block text-[12px] font-medium leading-snug text-white/48">
           Dates et réservation à confirmer.

@@ -386,3 +386,248 @@ body[data-mtc-surface="support"] [data-mtc-auth-glow] { display: none; }
 @media (min-width: 64rem) {
   [data-mtc-auth-layout] [data-lisiaro-trial-entry] [data-trial-visual] { display: none; }
 }
+
+/* Netlify account forms can be taller than a short phone viewport. */
+body[data-mtc-surface="support"] [data-mtc-auth-form-area]:has([data-lisiaro-netlify-account]) {
+  justify-content: flex-start;
+  justify-content: safe center;
+}
+
+body[data-mtc-surface="support"] [data-mtc-auth-form-area]:has([data-lisiaro-netlify-account]) > :is(a, div:not([data-mtc-auth-glow])) {
+  flex-shrink: 0;
+}
+
+/* Canonical Netlify login only; registration, recovery and trial keep their shells. */
+body[data-mtc-surface="support"] [data-mtc-auth-layout]:has([data-lisiaro-login-page]) {
+  display: block;
+  height: auto;
+  min-height: 100dvh;
+  background: var(--lz-canvas, hsl(var(--background)));
+}
+body[data-mtc-surface="support"] [data-mtc-auth-layout]:has([data-lisiaro-login-page]) [data-mtc-auth-story],
+body[data-mtc-surface="support"] [data-mtc-auth-form-area]:has([data-lisiaro-login-page]) > a,
+body[data-mtc-surface="support"] [data-lisiaro-login-page] + a {
+  display: none;
+}
+body[data-mtc-surface="support"] [data-mtc-auth-form-area]:has([data-lisiaro-login-page]),
+body[data-mtc-surface="support"] [data-mtc-auth-form-area] > div:has([data-lisiaro-login-page]) {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  animation: none;
+}
+[data-lisiaro-login-page] {
+  display: grid;
+  min-height: 100dvh;
+  align-content: center;
+  color: var(--lz-text, hsl(var(--foreground)));
+}
+[data-lisiaro-login-page] section {
+  width: min(100%, 30.375rem);
+  min-width: 0;
+  margin-inline: auto;
+  padding: 2rem clamp(1.25rem, 5vw, 2.5rem) max(2rem, env(safe-area-inset-bottom));
+}
+[data-lisiaro-login-page] [data-lisiaro-login-brand] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 1.65rem;
+}
+[data-lisiaro-login-page] header { margin-bottom: 1.4rem; }
+[data-lisiaro-login-page] [data-lisiaro-login-kicker] {
+  margin-bottom: .6rem;
+  color: var(--lz-muted, hsl(var(--muted-foreground)));
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+[data-lisiaro-login-page] h1 {
+  margin: 0;
+  font: 500 clamp(2.35rem, 6vw, 3.75rem)/1.07 var(--font-lisiaro-serif, Georgia, serif);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+[data-lisiaro-login-page] [data-lisiaro-login-description] {
+  margin-top: .65rem;
+  color: var(--lz-muted, hsl(var(--muted-foreground)));
+  line-height: 1.5;
+}
+[data-lisiaro-login-page] :is(form, [data-lisiaro-auth-capture-fields]) { display: grid; min-width: 0; }
+[data-lisiaro-login-page] label { margin-bottom: .375rem; font-size: .9rem; font-weight: 650; }
+[data-lisiaro-login-page] label:not(:first-child) { margin-top: .875rem; }
+[data-lisiaro-login-page] input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: .55rem .75rem;
+  border: 1px solid var(--lz-control, hsl(var(--border)));
+  border-radius: .6rem;
+  background: var(--lz-surface, hsl(var(--card)));
+  color: inherit;
+  font-size: 1rem;
+}
+[data-lisiaro-login-password] { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+[data-lisiaro-login-password] input { flex: 1 1 7rem; }
+[data-lisiaro-login-password] button {
+  min-height: 2.75rem;
+  padding-inline: .5rem;
+  color: inherit;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+[data-lisiaro-login-page] [data-lisiaro-login-error] {
+  margin-top: .8rem;
+  padding: .7rem;
+  border: 1px solid var(--lz-control, hsl(var(--border)));
+  border-radius: .55rem;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+[data-lisiaro-login-submit] {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 1rem;
+  padding: .65rem .85rem;
+  border-radius: .6rem;
+  background: var(--lz-action, hsl(var(--primary)));
+  color: var(--lz-on-action, hsl(var(--primary-foreground)));
+  font-weight: 750;
+}
+[data-lisiaro-login-submit]:disabled { opacity: .8; cursor: progress; }
+[data-lisiaro-login-page] [data-lisiaro-login-new] { margin-top: .4rem; font-size: .92rem; }
+[data-lisiaro-login-page] :is([data-lisiaro-login-new], [data-lisiaro-login-other]) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+[data-lisiaro-login-page] [data-lisiaro-login-new] a { font-weight: 700; }
+[data-lisiaro-login-other] {
+  display: grid;
+  justify-items: start;
+  margin-top: .55rem;
+  padding-top: .45rem;
+  border-top: 1px solid var(--lz-line, hsl(var(--border)));
+  font-size: .9rem;
+}
+[data-lisiaro-login-other] [data-lisiaro-login-guest] { gap: .55rem; font-weight: 650; }
+[data-lisiaro-login-page] :is(a, button, input):focus-visible {
+  outline: 2px solid var(--lz-focus, hsl(var(--ring)));
+  outline-offset: 3px;
+}
+[data-lisiaro-login-field] {
+  display: grid;
+  align-content: end;
+  width: min(calc(100% - 2.5rem), 30.375rem);
+  min-height: clamp(5.5rem, 19vw, 10rem);
+  margin: 0 auto max(1.25rem, env(safe-area-inset-bottom));
+  padding: .6rem;
+  border-radius: .7rem;
+  color: #fffdf5;
+  background: #273c32 url('/images/connexion/lisiaro-connexion-geste-apicole-tablette-580.avif') center 53% / cover no-repeat;
+  background-image: image-set(url('/images/connexion/lisiaro-connexion-geste-apicole-tablette-580.avif') 1x, url('/images/connexion/lisiaro-connexion-geste-apicole-tablette-820.avif') 2x);
+}
+[data-lisiaro-login-field] figcaption {
+  justify-self: start;
+  max-width: 100%;
+  padding: .25rem .5rem;
+  border-radius: .25rem;
+  background: #15231b;
+  color: #fffdf5;
+  font-size: .73rem;
+  line-height: 1.4;
+  font-weight: 650;
+}
+@media (min-width: 61.3125rem) {
+  [data-lisiaro-login-page] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    min-height: 100dvh;
+    padding-inline: clamp(1.25rem, 3vw, 3rem);
+    align-content: stretch;
+    align-items: center;
+  }
+  [data-lisiaro-login-page] section {
+    grid-area: 1 / 2;
+    align-self: start;
+    margin-block-start: clamp(2rem, 11vh, 7.5rem);
+  }
+  [data-lisiaro-login-field] {
+    grid-area: 1 / 1;
+    align-self: stretch;
+    min-height: min(35rem, 72vh);
+    width: 100%;
+    margin: 1.5rem 0;
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+}
+
+@media (min-width: 61.3125rem) and (min-height: 30rem) {
+  [data-lisiaro-login-field] {
+    background-image: url('/images/connexion/lisiaro-connexion-geste-apicole-portrait-720.avif');
+    background-image: image-set(url('/images/connexion/lisiaro-connexion-geste-apicole-portrait-720.avif') 1x, url('/images/connexion/lisiaro-connexion-geste-apicole-portrait-1046.avif') 2x);
+  }
+}
+
+/* Keep provider branding separate from the editorial Lisiaro form. */
+[data-lisiaro-auth-providers] { min-width: 0; }
+[data-lisiaro-auth-divider] {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-block: .85rem;
+  color: var(--lz-muted, hsl(var(--muted-foreground)));
+  font-size: .85rem;
+  line-height: 1.4;
+  text-align: center;
+}
+[data-lisiaro-auth-divider]::before, [data-lisiaro-auth-divider]::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--lz-line, hsl(var(--border)));
+}
+[data-lisiaro-auth-hint] { margin-top: .35rem; font-size: .8rem; color: var(--lz-muted, hsl(var(--muted-foreground))); }
+[data-lisiaro-login-page] [data-lisiaro-auth-feedback="info"] { margin: .25rem 0 .95rem; }
+[data-lisiaro-login-page] details { font-size: .82rem; margin-block: .35rem; }
+[data-lisiaro-login-page] summary { min-height: 2.75rem; align-content: center; cursor: pointer; }
+[data-lisiaro-login-page] summary:focus-visible { outline: 2px solid var(--lz-focus, hsl(var(--ring))); outline-offset: 3px; }
+[data-lisiaro-auth-progress] { display: flex; align-items: baseline; gap: .65rem; line-height: 1.55; }
+[data-lisiaro-auth-progress] span { flex: 0 0 .5rem; block-size: .5rem; border-radius: 50%; background: currentColor; }
+[data-lisiaro-login-page][data-lisiaro-auth-compact] { grid-template-columns: minmax(0,1fr); min-height: 0; padding: 0; }
+[data-lisiaro-login-page][data-lisiaro-auth-compact] > section { grid-area: 1 / 1; margin-block-start: 0; padding-block: .65rem 1rem; }
+@media (max-width: 40rem) {
+  [data-lisiaro-login-page] { align-content: start; }
+  [data-lisiaro-login-page] section { padding-block: 1.1rem 1rem; }
+  [data-lisiaro-login-page] [data-lisiaro-login-brand] { margin-bottom: .75rem; }
+  [data-lisiaro-login-page] header { margin-bottom: .85rem; }
+  [data-lisiaro-login-page] [data-lisiaro-login-kicker] { margin-bottom: .35rem; }
+  [data-lisiaro-login-page] [data-lisiaro-login-description] { margin-top: .45rem; }
+  [data-lisiaro-login-page] label:not(:first-child) { margin-top: .65rem; }
+  [data-lisiaro-auth-divider] { margin-block: .6rem; }
+}
+
+@media (max-width: 22.5rem) {
+  [data-lisiaro-login-page][data-lisiaro-auth-mode="register"] h1 {
+    font-size: clamp(1.875rem, 8.5vw, 2rem);
+    letter-spacing: -.035em;
+  }
+}
+
+@media (min-width: 48rem) {
+  body[data-mtc-surface="support"] .mtc-auth-dialog:has([data-lisiaro-auth-compact]) {
+    width: min(32rem, calc(100vw - 3rem));
+  }
+  body[data-mtc-surface="support"] .mtc-auth-dialog > [data-modal-scroll-root]:has([data-lisiaro-auth-compact]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mtc-auth-dialog [data-lisiaro-auth-compact] > section {
+    padding-block-start: 1.65rem;
+  }
+}

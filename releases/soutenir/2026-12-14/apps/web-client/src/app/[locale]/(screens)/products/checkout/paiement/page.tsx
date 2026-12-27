@@ -1,4 +1,5 @@
 import { CommerceFlowHeader } from '../_components/commerce-flow-header'
+import { CommerceFlowMobileFrame } from '../_components/commerce-flow-mobile-frame'
 import { isMockDataSource } from '@/lib/mock/data-source'
 import { redirect } from 'next/navigation'
 import { Screen } from '@/app/[locale]/(screens)/_components/screen'
@@ -30,14 +31,15 @@ export default async function CheckoutPaiementPage({ params }: Props) {
 
   return (
     <Screen className="bg-background" contentClassName="lz-commerce-flow">
-      <CommerceFlowHeader locale={locale} stage="review" back={isMockDataSource ? "cart" : "info"} />
-      <PaiementClient
-        quote={quote}
-        simulationWithoutDetails={isMockDataSource}
-        customer={checkoutSession.customer}
-        isConnected={Boolean(viewerSession)}
-        locale={locale}
-      />
+      <CommerceFlowMobileFrame stage="review" locale={locale} header={<CommerceFlowHeader locale={locale} stage="review" back={isMockDataSource ? "cart" : "info"} />}>
+        <PaiementClient
+          quote={quote}
+          simulationWithoutDetails={isMockDataSource}
+          customer={checkoutSession.customer}
+          isConnected={Boolean(viewerSession)}
+          locale={locale}
+        />
+      </CommerceFlowMobileFrame>
     </Screen>
   )
 }

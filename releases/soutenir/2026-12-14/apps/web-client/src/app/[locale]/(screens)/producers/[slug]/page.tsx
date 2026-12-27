@@ -49,6 +49,7 @@ export default async function ProducerDetailPage({ params, searchParams }: Produ
   const desktopPartnerContext = origin?.slug && origin.name_default
     ? { project: { slug: origin.slug, title: origin.name_default } }
     : {}
+  const supportMobileChapters = process.env.MTC_LISIARO_PREVIEW === '1' && process.env.MTC_APP_SURFACE === 'support'
   const producerAdvantages = filterAdvantagesByProducerSlug(await overlayLisiaroBenefitList(getMockAdvantages()), producer.slug)
 
   return (
@@ -57,13 +58,14 @@ export default async function ProducerDetailPage({ params, searchParams }: Produ
       desktopCanonical
       desktopPartnerContext={desktopPartnerContext}
       title={producer.name_default}
-      fallbackHref="/producers"
+      fallbackHref={supportMobileChapters && origin?.slug ? `/projects/${encodeURIComponent(origin.slug)}` : "/producers"}
+      preferFallbackHref={supportMobileChapters}
       headerMode="dynamic"
       detailHeaderThumbnail={isSupportProjectMediaEnabled() && producer.visualAssets?.logo?.startsWith('/images/producteurs/')
         ? { src: producer.visualAssets.logo, kind: 'partner' } : undefined}
       contentClassName="overflow-y-auto"
     >
-      <ProducerDetails producer={producer} producerAdvantages={producerAdvantages} enablePhotoGallery={process.env.MTC_LISIARO_PREVIEW === '1' && process.env.MTC_APP_SURFACE === 'support'} />
+      <ProducerDetails producer={producer} producerAdvantages={producerAdvantages} enablePhotoGallery={supportMobileChapters} enableMobileChapters={supportMobileChapters} />
     </FullScreenSlideModal>
   )
 }

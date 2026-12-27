@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Check, Info } from 'lucide-react'
 import { getImageProps } from 'next/image'
 import { sanitizeImageUrl } from '@/lib/image-url'
@@ -17,7 +18,7 @@ export function DemoCheckoutNotice({ confirmation = false }: { confirmation?: bo
   )
 }
 
-export function DemoCheckoutSuccess({ slug, amount, coverImage, recordedInStudio = false }: { slug: string; amount: string; coverImage?: string | null; recordedInStudio?: boolean }) {
+export function DemoCheckoutSuccess({ slug, amount, coverImage, recordedInStudio = false, reward }: { slug: string; amount: string; coverImage?: string | null; recordedInStudio?: boolean; reward?: ReactNode }) {
   const cover = sanitizeImageUrl(coverImage)
   const desktopImage = cover?.startsWith('/') && !cover.startsWith('//')
     ? getImageProps({ src: cover, alt: '', width: 1040, height: 720, sizes: '(min-width: 64rem) 44vw, 1px' }).props
@@ -36,6 +37,7 @@ export function DemoCheckoutSuccess({ slug, amount, coverImage, recordedInStudio
       <p className="text-sm font-semibold text-lime-300">Aucun paiement</p>
       <h2 className="text-3xl font-black tracking-tight text-white">Parcours terminé</h2>
       <p className="text-base text-white/70">Aucun paiement de {amount} € n’a été effectué. Aucun e-mail n’a été envoyé et aucun avantage n’a été activé.</p>
+      {reward}
       {recordedInStudio && <p data-lisiaro-pilot-recorded className="text-sm text-white/70">Cet essai apparaît dans le suivi local du projet dans Studio.</p>}
       <Link href={`/projects/${slug}`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-lime-400 px-5 py-2 font-bold text-black">Retour au projet</Link>
       <p className="text-sm text-white/60">Les nouvelles du terrain et les espèces liées restent accessibles depuis la fiche du projet.</p>

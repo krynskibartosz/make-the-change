@@ -1,3 +1,4 @@
+import { stripeTestPaymentHrefForSoutenir } from '@/app/[locale]/(site)/revue-stripe/payment-link'
 import { projectDetailHeaderThumbnail } from '@/lib/media/project-media-roles'
 import { localizeCatalogueCopy } from '@/lib/lisiaro/localized-catalogue'
 import { ProjectCheckoutOverlay } from '@/app/[locale]/(screens)/projects/[slug]/_components/project-checkout-overlay'
@@ -177,6 +178,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
       >
         {project.support_closed_at && <ProjectCompleted date={project.support_closed_at} slug={slug} />}
       <ProjectCheckoutOverlay
+        fixedStripeTestHref={stripeTestPaymentHrefForSoutenir(process.env)}
         enabled={process.env.MTC_LISIARO_PREVIEW === '1' && !project.support_closed_at}
         checkout={{
           id: project.id,
