@@ -1,3 +1,4 @@
+import React from 'react'
 import Image from 'next/image'
 import { knownRewardImage } from '@/lib/media/product-media-role'
 import styles from './support-reward-visual.module.css'
