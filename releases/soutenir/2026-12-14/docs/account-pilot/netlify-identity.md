@@ -1,0 +1,7 @@
+# Lisiaro Soutenir: comptes Netlify
+
+- Enable Identity on the Soutenir Netlify site only. Set registration to **Open**, keep email confirmation on (disable **autoconfirm**). Copy the public URL into any site URL setting, never a Vercel or preview URL.
+- Set `MTC_SUPPORT_NETLIFY_IDENTITY_ENABLED=1` in the Netlify site build/function runtime and deploy. `MTC_APP_SURFACE=support` and `NEXT_PUBLIC_MTC_DATA_SOURCE=mock` remain unchanged. The feature fails closed on any other host. No provider API key or SMTP secret is needed.
+- The landing layout accepts only the email confirmation callback. Check FR/EN/NL links, two different inboxes and separate browser contexts. Do not copy tokens or passwords into logs. Check redirect to a server-verified profile, reload and second session separation, invalid password/link, logout and no Studio access. Verify demo and simulated checkout remain unchanged.
+- `isNetlifyMemberOwner()` is a server-only extension for a future owner asset. Configure `MTC_SUPPORT_NETLIFY_OWNER_USER_ID` with the verified Netlify Identity subject only; the private photo endpoint must independently call it and return private, no-store responses. Do not expose a server identifier or email via browser configuration.
+- Roll back the app switch via removing `MTC_SUPPORT_MEMBER_MODE` and redeploying. If signup must also close at the provider, set **Invite only**/disable sign-in separately; do not delete Identity users during rollback.

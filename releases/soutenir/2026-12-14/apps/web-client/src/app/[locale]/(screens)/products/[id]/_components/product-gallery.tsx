@@ -65,7 +65,12 @@ export function ProductGallery({
 
   return (
     <div data-product-photo-light={photoTone} data-lz-organic-light>
-    <div data-mtc-purchase-cover data-product-atmosphere={photoTone} className="relative aspect-[4/3] max-h-[360px] w-full overflow-hidden border-b border-white/10 bg-white/5">
+    <div
+      data-mtc-purchase-cover
+      data-product-atmosphere={photoTone}
+      data-pdp-botanical={botanical ? '' : undefined}
+      className="relative aspect-[4/3] max-h-[360px] w-full overflow-hidden border-b border-white/10 bg-white/5"
+    >
       {coverImage ? (
         <img
           key={coverImage}

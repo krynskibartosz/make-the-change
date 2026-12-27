@@ -33,6 +33,7 @@ type ProducerHeroProps = {
   editorialIdentity?: EditorialIdentity
   trustLine?: string
   hasProjects: boolean
+  overviewAnchor?: boolean
   featuredProject?: { href: string; name: string }
 }
 
@@ -48,6 +49,7 @@ export function ProducerHero({
   trustLine,
   featuredProject,
   hasProjects,
+  overviewAnchor = false,
 }: ProducerHeroProps) {
   const locale = useLocale()
   const imageRef = useRef<HTMLImageElement>(null)
@@ -119,7 +121,7 @@ export function ProducerHero({
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <p className="lz-producer-kicker">{locale === 'en' ? 'Field partner' : locale === 'nl' ? 'Partner op het terrein' : 'Partenaire de terrain'}</p>
-            <h1 className={`${typo.heroTitle} md:text-4xl lg:text-5xl`}>{editorialIdentity?.shortName || name}</h1>
+            <h1 id={overviewAnchor ? "producer-overview" : undefined} tabIndex={overviewAnchor ? -1 : undefined} className={`${typo.heroTitle} md:text-4xl lg:text-5xl`}>{editorialIdentity?.shortName || name}</h1>
 
             {displayTagline && <p className={`mt-1.5 ${typo.heroSubtitle}`}>{displayTagline}</p>}
 

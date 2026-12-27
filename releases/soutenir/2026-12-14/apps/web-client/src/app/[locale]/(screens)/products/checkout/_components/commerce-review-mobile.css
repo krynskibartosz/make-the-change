@@ -1,5 +1,8 @@
-/* Mobile product checkout only. Keep the bottom actions visible and independent. */
+/* Mobile product checkout only. Keep the provider badge visible and independent. */
 @media (width < 64rem) {
+  html[data-lisiaro="support"][data-lz-netlify-badge] [data-mtc-wide-screen-scroll].lz-commerce-flow:has([data-lz-review-actions]) {
+    --lz-review-clearance: var(--lz-netlify-badge-clearance, 4rem);
+  }
   html[data-lisiaro="support"] [data-mtc-wide-screen-scroll].lz-commerce-flow:has([data-lz-review-actions]) {
     scroll-padding-block-end: calc(10rem + var(--lz-review-clearance, 0rem) + env(safe-area-inset-bottom, 0px));
   }
@@ -101,6 +104,9 @@
 
 /* Apply the same clearance to the preceding cart, including short viewports. */
 @media (width < 64rem) {
+  html[data-lisiaro="support"][data-lz-netlify-badge] [data-lz-cart-desktop] {
+    --lz-review-clearance: var(--lz-netlify-badge-clearance, 4rem);
+  }
   html[data-lisiaro="support"] [data-lz-cart-desktop]:has([data-lz-commerce-action-panel]) {
     padding-block-end: calc(8rem + var(--lz-review-clearance, 0rem) + env(safe-area-inset-bottom, 0px));
   }

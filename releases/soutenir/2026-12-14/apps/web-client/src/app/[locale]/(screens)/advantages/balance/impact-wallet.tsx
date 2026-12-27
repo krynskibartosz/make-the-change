@@ -5,6 +5,8 @@ import { getSupportPilotProfile } from '@/lib/support-pilot/session'
 import '@/styles/soutenir-commerce-desktop.css'
 import { ArrowUpRight, CircleHelp } from 'lucide-react'
 import { getLocale } from 'next-intl/server'
+import { ImpactCreditValue } from '@/components/currency/impact-credit-value'
+import { benefitTitle } from '@/components/currency/impact-credit-copy'
 import { ImpactCreditIcon } from '@/components/currency/impact-credit-icon'
 import { cn } from '@/lib/utils'
 import { Link } from '@/i18n/navigation'
@@ -36,7 +38,7 @@ export async function ImpactWallet() {
   const verified = isMockDataSource && supportVerifiedAccountEnabled ? await getSupportPilotProfile() : null
   if (verified) {
     const note = locale === 'en' ? 'A real Impact Credits balance is not available in this version.'
-      : locale === 'nl' ? 'Een echt Impacttegoed is niet beschikbaar in deze versie.'
+      : locale === 'nl' ? 'Een echt saldo met Impactcredits is niet beschikbaar in deze versie.'
       : 'Cette version ne propose pas encore de solde réel de Crédits Impact.'
     return <section className={styles.wallet} data-impact-wallet>
       <header className={styles.heading}>
@@ -94,7 +96,7 @@ export async function ImpactWallet() {
             {session ? (
               <>
                 <h2 className={styles.ticketLabel}>{t.balance}</h2>
-                <p className={styles.amount}>{format.format(balance)} <span>{t.units}</span></p>
+                <p className={styles.amount}><ImpactCreditValue value={balance} locale={locale} /></p>
               </>
             ) : (
               <>
@@ -141,8 +143,8 @@ export async function ImpactWallet() {
                     ) : <span className={styles.offerPlaceholder}><ImpactCreditIcon size={28} /></span>}
                     <div className={styles.offerCopy}>
                       <p className={styles.offerType}>{offer.type === 'discount' ? t.discount : t.experience} · {offer.partner}</p>
-                      <h3>{offer.title}</h3>
-                      <p className={styles.offerCost}>{format.format(offer.priceCredits)} {t.units}</p>
+                      <h3>{benefitTitle(offer, locale)}</h3>
+                      <p className={styles.offerCost}><ImpactCreditValue value={offer.priceCredits} locale={locale} /></p>
                       <span className={styles.offerState}>{state}</span>
                     </div>
                     <ArrowUpRight className={styles.offerArrow} size={19} aria-hidden="true" />

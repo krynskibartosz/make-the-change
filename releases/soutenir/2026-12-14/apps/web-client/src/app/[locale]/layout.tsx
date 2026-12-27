@@ -1,3 +1,5 @@
+import { NetlifyAccountCallback } from '@/components/lisiaro/netlify-account-callback'
+import { netlifyIdentityEnabled } from '@/lib/lisiaro/netlify-account'
 import { defaultLocale, isLocale, locales, type Locale } from '@make-the-change/core/i18n'
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
@@ -18,6 +20,7 @@ import '@/styles/lisiaro-preview.css'
 import '@/styles/soutenir-desktop-navigation.css'
 import '@/styles/soutenir-surface.css'
 import '@/styles/soutenir-loading.css'
+import '@/styles/netlify-mobile-badge-clearance.css'
 
 const brandedPreview = process.env.MTC_LISIARO_PREVIEW === '1'
 const appName = brandedPreview ? (process.env.MTC_APP_SURFACE === 'learn' ? 'Lisiaro Atlas' : 'Lisiaro') : 'Make the Change'
@@ -93,11 +96,13 @@ export default async function LocaleLayout({ children, modal, params }: LocaleLa
         ? <div id="lisiaro-page-layer" className="contents">{children}</div>
         : children}
       {modal}
+      {netlifyIdentityEnabled && <NetlifyAccountCallback locale={locale} />}
     </>
   )
   return (
     <html
       lang={locale}
+      data-lz-netlify-badge={brandedPreview && process.env.NEXT_PUBLIC_LISIARO_RESERVE_BADGE === "1" ? "" : undefined}
       suppressHydrationWarning
       className="m-0 p-0 w-full h-full"
       data-lisiaro={process.env.MTC_LISIARO_PREVIEW === '1' ? (process.env.MTC_APP_SURFACE === 'learn' ? 'learn' : 'support') : undefined}

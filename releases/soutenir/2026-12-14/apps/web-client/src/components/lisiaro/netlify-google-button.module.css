@@ -1,0 +1,35 @@
+@font-face {
+  font-family: "Google Sans";
+  src: url("/images/lisiaro/auth/google-sans-medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+.googleButton {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #747775;
+  border-radius: 4px;
+  color: #1f1f1f;
+  display: flex;
+  font: 500 14px / 20px "Google Sans", Arial, sans-serif;
+  gap: 10px;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 8px 12px;
+  width: 100%;
+}
+
+.googleButton:not(:disabled):hover {
+  background: #f8faff;
+}
+
+.googleButton:focus-visible {
+  outline: 2px solid #416fe2;
+  outline-offset: 3px;
+}
+
+.googleButton:disabled {
+  opacity: .7;
+}
